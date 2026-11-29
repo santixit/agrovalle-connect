@@ -22,25 +22,43 @@
         <a href="#catalogo-seccion">Catálogo</a>
         <a id="carrito-link" href="#carrito-seccion" hidden>Mi carrito <span id="carrito-count">0</span></a>
         <a href="#precios-seccion">Precios regionales</a>
-        <a href="#acceso-seccion">Mi cuenta</a>
+        <a id="nav-account-link" href="#acceso-seccion">Mi cuenta</a>
       </nav>
     </div>
   </header>
   <main>
     <section id="inicio-seccion" class="home-hero" aria-labelledby="inicio-titulo">
-      <h1 id="inicio-titulo">Compra cosechas frescas directo del productor</h1>
-      <p>Agricultores del Valle del Cauca publican sus cosechas; tú las reservas sin intermediarios y sigues la entrega.</p>
+      <div class="home-copy">
+        <p class="eyebrow">✳ DEL CAMPO VALLECAUCANO, CON ORGULLO</p>
+        <h1 id="inicio-titulo">Lo que nace en<br>el Valle<br><span>nos conecta.</span></h1>
+        <p>Una cosecha tiene muchas manos detrás. AgroValle las conecta con comercios y familias que valoran lo nuestro.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración de montañas, cultivos y el sol del Valle del Cauca">
+        <svg viewBox="0 0 520 390" aria-hidden="true" focusable="false">
+          <defs><clipPath id="landscape"><path d="M45 94Q48 45 104 40h313q58 6 58 61v187q0 57-58 57H103q-59 0-59-58z"/></clipPath><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4d58a"/><stop offset="1" stop-color="#fff2cf"/></linearGradient></defs>
+          <g clip-path="url(#landscape)"><path fill="url(#sky)" d="M0 0h520v390H0z"/><circle cx="380" cy="112" r="49" fill="#fff5cf"/><path fill="#8b9b62" d="m0 215 95-68 48 28 84-77 70 60 49-38 82 54 92-30v150H0z"/><path fill="#627f4b" d="m0 240 64-51 51 23 76-57 64 45 52-32 81 50 55-28 77 35v130H0z"/><path fill="#b8c76e" d="M0 269q93-33 180 0t170 0 170 0v150H0z"/><path fill="none" stroke="#e8d98e" stroke-width="5" d="M0 292q90-31 180 0t170 0 170 0M0 322q90-31 180 0t170 0 170 0M0 352q90-31 180 0t170 0 170 0"/><path fill="none" stroke="#d8e1ab" stroke-width="3" d="M300 390q8-61 53-113m-25 113q-4-53 43-99m-5 99q0-42 46-78"/><g fill="#e8b451"><circle cx="347" cy="300" r="5"/><circle cx="393" cy="286" r="5"/><circle cx="373" cy="323" r="5"/><circle cx="425" cy="309" r="5"/></g></g>
+          <path d="M45 94Q48 45 104 40h313q58 6 58 61v187q0 57-58 57H103q-59 0-59-58z" fill="none" stroke="#d7cda9" stroke-width="2"/>
+          <circle cx="448" cy="322" r="43" fill="#173d2d"/><text x="448" y="319" text-anchor="middle" fill="#fff4d2" font-family="Georgia,serif" font-size="17" font-weight="bold">Valle</text><text x="448" y="336" text-anchor="middle" fill="#e5b66b" font-family="Arial,sans-serif" font-size="8" font-weight="bold">QUE ALIMENTA</text>
+        </svg>
+      </div>
       <div class="actions">
         <a class="button-link" href="#catalogo-seccion">Ver catálogo de cosechas</a>
         <a class="button-link secondary" href="#catalogo-seccion">Reservar productos</a>
       </div>
       <div class="home-shortcuts">
-        <p>Consulta la trazabilidad de tus entregas <a href="#cuenta-panel">Ver mis entregas</a></p>
-        <p>¿Eres agricultor? Publica tu cosecha y recibe contactos <a href="#acceso-seccion">Registrarme como productor</a></p>
+        <p>✳ &nbsp;Hecho aquí. Crece aquí.<small>Una red que acerca quienes cultivan y quienes compran local.</small></p>
+        <p>01 &nbsp; ORIGEN LOCAL &nbsp; ─── &nbsp; RELACIONES JUSTAS</p>
       </div>
+    </section>
+    <section class="value-strip" aria-label="Beneficios de AgroValle">
+      <div class="value-intro"><p class="eyebrow">UNA RED QUE ECHA RAÍCES</p><h2>Del surco a nuevas oportunidades.</h2><p>Más cerca, más directo, más nuestro.</p></div>
+      <article><span>✳</span><b>Quien cultiva, cuenta</b><p>Productores locales muestran lo que cosechan y cuándo está listo.</p></article>
+      <article><span>↗</span><b>El comercio se conecta</b><p>Tiendas y restaurantes encuentran frescura y origen en un solo lugar.</p></article>
+      <article><span>♡</span><b>El valor se queda aquí</b><p>Cada relación directa fortalece el trabajo y la economía del Valle.</p></article>
     </section>
     <section id="acceso-seccion" aria-labelledby="acceso-titulo">
       <div class="auth-layout">
+        <div class="auth-intro"><p class="eyebrow">TU COMUNIDAD, MÁS CERCA</p><h2>El campo del Valle tiene mucho que contar.</h2><p>Entra a una comunidad que pone en contacto a quienes cultivan con quienes quieren comprar fresco y local.</p><p class="auth-note">✳ &nbsp; Conexiones con raíz<br><small>Personas reales. Cosechas de aquí. Trato directo.</small></p><p class="auth-tags"><span>COSECHA</span><span>COMUNIDAD</span><span>VALLE</span></p></div>
         <div class="auth-card">
           <h2 id="acceso-titulo">Iniciar sesión</h2>
           <form id="login-form" class="form-grid">
@@ -51,21 +69,23 @@
             </div>
           </form>
           <button type="button" id="salir" class="secondary" hidden>Cerrar sesión</button>
-        </div>
-        <div id="registro-details" class="auth-card">
-          <h2>Crear cuenta</h2>
-        <form id="registro-form" class="form-grid">
-          <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
-          <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
-          <label>Número de documento<input name="cedula" maxlength="30" required></label>
-          <label>Teléfono<input name="telefono" type="tel" maxlength="30" required autocomplete="tel"></label>
-          <label>Rol de usuario<select name="tipo"><option value="AGRICULTOR">Agricultor</option><option value="COMPRADOR">Comprador</option></select></label>
-          <label data-farmer>Municipio<input name="ubicacion_valle" maxlength="80"></label>
-          <label data-buyer hidden>Tipo de comercio<input name="tipoComercio" maxlength="80"></label>
-          <label>Correo<input name="correo" type="email" maxlength="254" required autocomplete="email"></label>
-          <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
-          <button>Registrarme</button>
-        </form>
+          <a id="register-link" class="auth-switch" href="#registro-details">¿No tienes cuenta? Crear cuenta</a>
+          <details id="registro-details" class="register-details">
+            <summary>Crear cuenta</summary>
+            <form id="registro-form" class="form-grid">
+              <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
+              <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
+              <label>Número de documento<input name="cedula" maxlength="30" required></label>
+              <label>Teléfono<input name="telefono" type="tel" maxlength="30" required autocomplete="tel"></label>
+              <label>Rol de usuario<select name="tipo"><option value="AGRICULTOR">Agricultor</option><option value="COMPRADOR">Comprador</option></select></label>
+              <label data-farmer>Municipio<input name="ubicacion_valle" maxlength="80"></label>
+              <label data-buyer hidden>Tipo de comercio<input name="tipoComercio" maxlength="80"></label>
+              <label>Correo<input name="correo" type="email" maxlength="254" required autocomplete="email"></label>
+              <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
+              <button>Registrarme</button>
+            </form>
+            <a id="login-link" class="auth-switch" href="#acceso-seccion">¿Ya tienes cuenta? Iniciar sesión</a>
+          </details>
         </div>
       </div>
       <p id="auth-status" class="status" role="status"></p>
@@ -236,6 +256,41 @@
     const byId = (id) => document.getElementById(id);
     const formData = (form) => Object.fromEntries(new FormData(form).entries());
     const tell = (id, text) => { byId(id).textContent = text; };
+    function actualizarVista() {
+      const fragment = decodeURIComponent(window.location.hash.slice(1));
+      if (!token && fragment !== 'registro-details') byId('registro-details').open = false;
+      if (fragment === 'registro-details') {
+        if (token) {
+          window.location.hash = rol === 'AGRICULTOR' ? '#agricultor-panel'
+            : rol === 'ADMIN' ? '#admin-panel' : '#cuenta-panel';
+          return;
+        }
+        byId('registro-details').open = true;
+        document.body.dataset.view = 'registro';
+        return;
+      }
+      const target = byId(fragment);
+      const section = target?.closest('main > section');
+      if (section?.id === 'catalogo-seccion' && !token) {
+        document.body.dataset.view = 'ingreso';
+        window.location.hash = '#acceso-seccion';
+        return;
+      }
+      if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id) && !token) {
+        document.body.dataset.view = 'ingreso';
+        window.location.hash = '#acceso-seccion';
+        return;
+      }
+      if (section?.id === 'acceso-seccion' && !token) {
+        byId('registro-details').open = false;
+        document.body.dataset.view = 'ingreso';
+      } else if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
+      else if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id)) {
+        document.body.dataset.view = 'cuenta';
+      } else document.body.dataset.view = 'inicio';
+    }
+    window.addEventListener('hashchange', actualizarVista);
+    actualizarVista();
     const todayInBogota = () => {
       const parts = new Intl.DateTimeFormat('en', {
         timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -261,11 +316,18 @@
       const response = await fetch(api + path, { ...options, headers });
       if (response.status === 204) return null;
       const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.error || `Solicitud fallida (${response.status})`);
+      if (!response.ok) {
+        const error = new Error(body.error || `Solicitud fallida (${response.status})`);
+        error.status = response.status;
+        throw error;
+      }
       return body;
     }
     function actualizarPaneles() {
       byId('header-login').textContent = token && rol !== 'COMPRADOR' ? 'Cerrar sesión' : token ? 'Mi cuenta' : 'Ingresar';
+      const accountTarget = rol === 'AGRICULTOR' ? '#agricultor-panel'
+        : rol === 'ADMIN' ? '#admin-panel' : rol === 'COMPRADOR' ? '#cuenta-panel' : '#acceso-seccion';
+      byId('nav-account-link').href = token ? accountTarget : '#acceso-seccion';
       byId('login-fields').hidden = Boolean(token);
       byId('registro-details').hidden = Boolean(token);
       byId('salir').hidden = !token;
@@ -277,6 +339,12 @@
       renderCarrito();
       if (rol === 'AGRICULTOR') { cargarFincas(); cargarPanelAgricultor(); }
       if (rol === 'ADMIN') cargarReporteAdmin();
+      if (token) {
+        window.location.hash = rol === 'COMPRADOR' ? '#catalogo-seccion'
+          : rol === 'AGRICULTOR' ? '#agricultor-panel' : '#admin-panel';
+      } else if (['#catalogo-seccion', '#agricultor-panel', '#admin-panel', '#cuenta-panel', '#carrito-seccion'].includes(window.location.hash)) {
+        window.location.hash = '#inicio-seccion';
+      }
     }
     async function cargarPanelAgricultor() {
       try {
@@ -341,6 +409,7 @@
         tell('auth-status', 'Cuenta creada. Ya puedes iniciar sesión.');
         form.reset();
         actualizarCamposRegistro(form.elements.namedItem('tipo').value);
+        window.location.hash = '#acceso-seccion';
       } catch (error) { tell('auth-status', error.message); }
     });
     async function cargarFincas() {
@@ -418,6 +487,7 @@
         tell('product-status', 'Oferta publicada correctamente.'); form.reset(); setHarvestDateMinimum();
         byId('producto-imagen').value = ''; byId('imagen-preview').textContent = 'Imagen previa';
         await buscar();
+        window.location.hash = '#catalogo-seccion';
       } catch (error) { tell('product-status', error.message); }
     });
     byId('guardar-borrador').addEventListener('click', () => {
@@ -603,6 +673,7 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     async function buscar() {
+      if (!token) return;
       const { municipio, categoria } = formData(byId('buscar-form'));
       const values = { municipio, categoria };
       const params = new URLSearchParams(Object.entries(values).filter(([, value]) => value.trim()));
@@ -623,7 +694,22 @@
           byId('catalogo').replaceChildren(...products.map(tarjeta));
         }
         tell('catalog-status', `${products.length} oferta(s) encontrada(s).`);
-      } catch (error) { tell('catalog-status', error.message); }
+      } catch (error) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state catalog-unavailable';
+        const message = document.createElement('p');
+        message.textContent = error.status === 404
+          ? 'El catálogo no está disponible en este momento.'
+          : 'No pudimos cargar las cosechas. Intenta de nuevo.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'secondary';
+        retry.textContent = 'Intentar de nuevo';
+        retry.addEventListener('click', buscar);
+        empty.append(message, retry);
+        byId('catalogo').replaceChildren(empty);
+        tell('catalog-status', '');
+      }
     }
     function renderCarrito() {
       const lineas = [...carrito.values()].map((item) => {
@@ -660,7 +746,11 @@
       } catch (error) { tell('carrito-status', error.message); }
     });
     byId('buscar-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
-    byId('catalog-search-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
+    byId('catalog-search-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      window.location.hash = '#catalogo-seccion';
+      buscar();
+    });
     byId('catalog-query').addEventListener('input', () => {
       window.clearTimeout(window.catalogSearchTimer);
       window.catalogSearchTimer = window.setTimeout(buscar, 250);
