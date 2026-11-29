@@ -1,6 +1,7 @@
 package co.edu.uniajc.agrovalle.service;
 
 import co.edu.uniajc.agrovalle.api.dto.ContactoRequest;
+import co.edu.uniajc.agrovalle.api.dto.ContactoRecibidoResponse;
 import co.edu.uniajc.agrovalle.api.dto.ContactoResponse;
 import co.edu.uniajc.agrovalle.domain.Comprador;
 import co.edu.uniajc.agrovalle.domain.Contacto;
@@ -9,6 +10,7 @@ import co.edu.uniajc.agrovalle.domain.Producto;
 import co.edu.uniajc.agrovalle.repository.CompradorRepository;
 import co.edu.uniajc.agrovalle.repository.ContactoRepository;
 import co.edu.uniajc.agrovalle.repository.ProductoRepository;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.context.ApplicationEventPublisher;
@@ -46,5 +48,20 @@ public class ContactoService {
           producto.getAgricultor().getUsuario().getId(), guardado.getId(), producto.getNombre()));
     }
     return ContactoResponse.from(guardado);
+  }
+
+  @Transactional(readOnly = true)
+  public List<ContactoRecibidoResponse> listarRecibidos(Long usuarioAgricultorId) {
+    return contactoRepository.findByAgricultor_Usuario_IdOrderByCreadoEnDesc(usuarioAgricultorId)
+        .stream().map(ContactoRecibidoResponse::from).toList();
+  }
+
+  @Transactional
+  public void marcarRespondido(Long usuarioAgricultorId, Long contactoId) {
+    Contacto contacto = contactoRepository.findById(contactoId)
+        .filter(item -> item.getAgricultor().getUsuario() != null
+            && usuarioAgricultorId.equals(item.getAgricultor().getUsuario().getId()))
+        .orElseThrow(() -> new ContactoNoEncontradoException(contactoId));
+    contacto.marcarRespondido();
   }
 }

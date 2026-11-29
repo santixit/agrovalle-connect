@@ -89,6 +89,10 @@ nav a:hover, nav a:focus-visible { background: #e8eddd; color: var(--forest-deep
 
 .header-login:hover { background: #dfaa60; }
 
+body[data-role="AGRICULTOR"] .site-header .catalog-search,
+body[data-role="AGRICULTOR"] .site-header nav { display: none; }
+body[data-role="AGRICULTOR"] .site-header { grid-template-columns: 1fr auto; }
+
 main {
   display: grid;
   gap: 1.1rem;
