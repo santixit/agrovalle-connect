@@ -77,10 +77,6 @@ public class Contacto {
     return estado;
   }
 
-  public void marcarRespondido() {
-    estado = EstadoContacto.RESPONDIDO;
-  }
-
   public LocalDateTime getCreadoEn() {
     return creadoEn;
   }

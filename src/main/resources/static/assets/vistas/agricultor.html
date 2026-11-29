@@ -1,16 +1,16 @@
     <section id="agricultor-panel" hidden aria-labelledby="publicar-titulo">
       <div class="dashboard-layout">
         <aside class="dashboard-sidebar"><h2>Panel del agricultor</h2>
-          <a href="#agricultor-panel">Resumen</a>
-          <a id="farmer-messages-link" href="#actividad-status" data-dashboard-action="contactos">Mensajes de compradores</a>
-          <a href="#publicar-titulo">Publicar cosecha</a>
-          <a href="#fincas-titulo">Mis fincas</a>
-          <a id="farmer-orders-link" href="#actividad-status" data-dashboard-action="pedidos">Reservas y pedidos</a>
-          <a href="#actividad-status" data-dashboard-action="pedidos">Despachos y entregas</a>
-          <a href="#catalogo-seccion">Ofertas y catálogo</a>
-          <a href="#cuenta-panel">Actividad de la cuenta</a>
+          <a href="#farmer-dashboard" data-dashboard-action="resumen">Resumen</a>
+          <a id="farmer-messages-link" href="#farmer-messages-view" data-dashboard-action="contactos">Mensajes de compradores</a>
+          <a href="#farmer-publish-view" data-dashboard-action="publicar">Publicar cosecha</a>
+          <a href="#farmer-farms-view" data-dashboard-action="fincas">Mis fincas</a>
+          <a id="farmer-orders-link" href="#farmer-orders-view" data-dashboard-action="pedidos">Reservas y pedidos</a>
+          <a href="#farmer-orders-view" data-dashboard-action="pedidos">Despachos y entregas</a>
+          <a href="#catalogo-seccion" data-dashboard-action="catalogo">Ofertas y catálogo</a>
+          <a href="#precios-seccion" data-dashboard-action="precios">Precios regionales</a>
         </aside>
-        <div class="dashboard-content">
+        <div class="dashboard-content" id="farmer-dashboard" data-farmer-view="resumen">
           <h2>Panel del agricultor</h2>
           <div class="metric-grid"><article class="metric-card"><span>Mensajes de contacto</span><strong id="farmer-contact-count">—</strong></article>
             <article class="metric-card"><span>Productos publicados</span><strong id="farmer-product-count">—</strong></article>
@@ -23,13 +23,11 @@
             <article class="metric-card"><span>Entregadas</span><strong id="farmer-delivered-count">—</strong></article>
             <article class="metric-card"><span>Con retraso</span><strong>—</strong></article>
           </div>
-          <div class="dashboard-publish"><strong>Publica una nueva cosecha</strong><a class="button-link" href="#publicar-titulo">Publicar producto</a></div>
-          <div class="dashboard-price"><h3>Alza de precios (consulta rápida)</h3><p id="price-trend-status">Consulta el <a href="#precios-seccion">promedio regional</a> desde el catálogo.</p></div>
           <p id="farmer-dashboard-status" class="status" role="status"></p>
         </div>
       </div>
-      <div class="publish-layout">
-        <div class="publish-form-panel">
+      <div class="publish-layout" id="farmer-publish-view" hidden>
+        <div class="publish-form-panel" id="farmer-publish-form" data-farmer-view="publicar">
           <h2 id="publicar-titulo">Publicar cosecha</h2>
           <p class="section-intro">Comparte la disponibilidad de tu finca con compradores de la región.</p>
           <form id="producto-form" class="publish-form">
@@ -47,7 +45,7 @@
           </form>
           <p id="product-status" class="status" role="status"></p>
         </div>
-        <aside class="publish-aside">
+        <aside class="publish-aside" id="farmer-farms-view" data-farmer-view="fincas" hidden>
           <section class="farm-card" aria-labelledby="fincas-titulo">
             <h3 id="fincas-titulo">Mis fincas</h3>
             <div id="fincas-list" class="farm-list"><p class="muted">Inicia sesión para ver tus fincas.</p></div>
@@ -67,4 +65,22 @@
           </section>
         </aside>
       </div>
+      <section id="farmer-messages-view" class="farmer-activity-view" data-farmer-view="contactos" hidden>
+        <h2>Mensajes de compradores</h2>
+        <p id="farmer-chat-status" class="status" role="status"></p>
+        <div id="farmer-contact-list" class="row"></div>
+        <section id="farmer-chat-view" class="chat-view" hidden>
+          <h3 id="farmer-chat-title">Conversación</h3>
+          <div id="farmer-chat-messages" class="chat-messages" aria-live="polite"></div>
+          <form id="farmer-chat-form" class="chat-form">
+            <label>Tu mensaje<textarea name="mensaje" maxlength="1000" required placeholder="Escribe aquí tu respuesta"></textarea></label>
+            <button>Enviar mensaje</button>
+          </form>
+        </section>
+      </section>
+      <section id="farmer-orders-view" class="farmer-activity-view" data-farmer-view="pedidos" hidden>
+        <h2>Reservas y despachos</h2>
+        <p id="farmer-orders-status" class="status" role="status"></p>
+        <div id="farmer-orders-list" class="row"></div>
+      </section>
     </section>

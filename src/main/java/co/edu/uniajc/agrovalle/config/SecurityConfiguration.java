@@ -51,9 +51,13 @@ public class SecurityConfiguration {
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/contactos")
                 .hasAuthority("SCOPE_COMPRADOR")
             .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/contactos/mias")
-                .hasAuthority("SCOPE_AGRICULTOR")
-            .requestMatchers(org.springframework.http.HttpMethod.PATCH,
-                "/api/v1/contactos/*/respondido").hasAuthority("SCOPE_AGRICULTOR")
+                .hasAnyAuthority("SCOPE_AGRICULTOR", "SCOPE_COMPRADOR")
+            .requestMatchers(org.springframework.http.HttpMethod.GET,
+                "/api/v1/contactos/*/mensajes")
+                .hasAnyAuthority("SCOPE_AGRICULTOR", "SCOPE_COMPRADOR")
+            .requestMatchers(org.springframework.http.HttpMethod.POST,
+                "/api/v1/contactos/*/mensajes")
+                .hasAnyAuthority("SCOPE_AGRICULTOR", "SCOPE_COMPRADOR")
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/reservas")
                 .hasAuthority("SCOPE_COMPRADOR")
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/reservas/carrito")

@@ -92,6 +92,28 @@ nav a:hover, nav a:focus-visible { background: #e8eddd; color: var(--forest-deep
 body[data-role="AGRICULTOR"] .site-header .catalog-search,
 body[data-role="AGRICULTOR"] .site-header nav { display: none; }
 body[data-role="AGRICULTOR"] .site-header { grid-template-columns: 1fr auto; }
+body[data-role="AGRICULTOR"] #agricultor-panel {
+  display: grid; grid-template-columns: minmax(195px, .28fr) minmax(0, 1fr);
+  align-items: start; gap: 1rem;
+}
+body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-layout { display: contents; }
+body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-sidebar {
+  position: sticky; top: 1rem; grid-column: 1; grid-row: 1 / span 8; align-self: start;
+}
+body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-content,
+body[data-role="AGRICULTOR"] #agricultor-panel .publish-layout,
+body[data-role="AGRICULTOR"] #agricultor-panel .farmer-activity-view { grid-column: 2; min-width: 0; }
+body[data-role="AGRICULTOR"] #agricultor-panel .publish-layout { grid-template-columns: minmax(0, 1fr); }
+.farmer-activity-view { padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.chat-view { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.chat-messages { display: flex; flex-direction: column; gap: .65rem; max-height: 360px; overflow-y: auto; padding: .75rem; border: 1px solid var(--line); border-radius: 12px; background: #f7f5eb; }
+.chat-message { max-width: min(85%, 38rem); padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 12px 12px 12px 3px; background: var(--paper); }
+.chat-message.own { align-self: flex-end; border-color: #c4d6bd; border-radius: 12px 12px 3px 12px; background: #edf3e8; }
+.chat-message p { margin: .25rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-message time { color: var(--muted); font-size: .72rem; }
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-top: .8rem; }
+.chat-form label { width: 100%; }
+.chat-form textarea { min-height: 3.2rem; }
 
 main {
   display: grid;
@@ -349,6 +371,13 @@ body[data-view="registro"] > header { display: none; }
 }
 
 @media (max-width: 760px) {
+  body[data-role="AGRICULTOR"] #agricultor-panel { grid-template-columns: 1fr; }
+  body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-sidebar,
+  body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-content,
+  body[data-role="AGRICULTOR"] #agricultor-panel .publish-layout,
+  body[data-role="AGRICULTOR"] #agricultor-panel .farmer-activity-view { grid-column: 1; grid-row: auto; }
+  body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-sidebar { position: static; }
+  .chat-form { grid-template-columns: 1fr; }
   .site-header { grid-template-columns: 1fr auto; }
   .site-header .catalog-search { grid-column: 1 / -1; grid-row: 2; }
   .site-header nav { grid-row: 3; }
