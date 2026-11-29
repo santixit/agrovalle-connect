@@ -69,21 +69,21 @@
             </div>
           </form>
           <button type="button" id="salir" class="secondary" hidden>Cerrar sesión</button>
-        </div>
-        <div id="registro-details" class="auth-card">
-          <h2>Crear cuenta</h2>
-        <form id="registro-form" class="form-grid">
-          <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
-          <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
-          <label>Número de documento<input name="cedula" maxlength="30" required></label>
-          <label>Teléfono<input name="telefono" type="tel" maxlength="30" required autocomplete="tel"></label>
-          <label>Rol de usuario<select name="tipo"><option value="AGRICULTOR">Agricultor</option><option value="COMPRADOR">Comprador</option></select></label>
-          <label data-farmer>Municipio<input name="ubicacion_valle" maxlength="80"></label>
-          <label data-buyer hidden>Tipo de comercio<input name="tipoComercio" maxlength="80"></label>
-          <label>Correo<input name="correo" type="email" maxlength="254" required autocomplete="email"></label>
-          <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
-          <button>Registrarme</button>
-        </form>
+          <details id="registro-details" class="register-details">
+            <summary>¿No tienes cuenta? Crear cuenta</summary>
+            <form id="registro-form" class="form-grid">
+              <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
+              <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
+              <label>Número de documento<input name="cedula" maxlength="30" required></label>
+              <label>Teléfono<input name="telefono" type="tel" maxlength="30" required autocomplete="tel"></label>
+              <label>Rol de usuario<select name="tipo"><option value="AGRICULTOR">Agricultor</option><option value="COMPRADOR">Comprador</option></select></label>
+              <label data-farmer>Municipio<input name="ubicacion_valle" maxlength="80"></label>
+              <label data-buyer hidden>Tipo de comercio<input name="tipoComercio" maxlength="80"></label>
+              <label>Correo<input name="correo" type="email" maxlength="254" required autocomplete="email"></label>
+              <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
+              <button>Registrarme</button>
+            </form>
+          </details>
         </div>
       </div>
       <p id="auth-status" class="status" role="status"></p>
