@@ -66,7 +66,7 @@ public class ApiExceptionHandler {
 
   @ExceptionHandler({ProductoNoEncontradoException.class, FincaNoEncontradaException.class,
       PedidoNoEncontradoException.class, CompradorNoEncontradoException.class})
-  public ResponseEntity<Map<String, String>> productoNoEncontrado(
+  public ResponseEntity<Map<String, String>> recursoNoEncontrado(
       RuntimeException exception) {
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
         .body(Map.of("error", exception.getMessage()));
@@ -124,6 +124,6 @@ public class ApiExceptionHandler {
   @ExceptionHandler(ConstraintViolationException.class)
   public ResponseEntity<Map<String, String>> parametroInvalido(
       ConstraintViolationException exception) {
-    return ResponseEntity.badRequest().body(Map.of("error", "Los filtros no son validos"));
+    return ResponseEntity.badRequest().body(Map.of("error", "Los filtros no son válidos"));
   }
 }
