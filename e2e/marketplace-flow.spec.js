@@ -9,14 +9,18 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   const productName = `Mango E2E ${suffix}`;
   const farmName = `Finca E2E ${suffix}`;
 
-  await page.goto('/');
+  await page.goto('/#catalogo-seccion');
+  await expect(page).toHaveURL(/#acceso-seccion$/);
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'ingreso');
+  await expect(page.locator('header')).toBeHidden();
   const openRegistration = async () => {
-    const registration = page.locator('#registro-details');
-    if (!(await registration.evaluate((element) => element.open))) {
-      await registration.locator('summary').click();
-    }
+    await page.locator('#register-link').click();
   };
   await openRegistration();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'registro');
+  await expect(page.locator('header')).toBeHidden();
+  await expect(page.locator('#login-form')).toBeHidden();
+  await expect(page.locator('#registro-form')).toBeVisible();
   await page.locator('#registro-form [name="nombre"]').fill(`Agricultor ${suffix}`);
   await page.locator('#registro-form [name="correo"]').fill(farmerEmail);
   await page.locator('#registro-form [name="contrasena"]').fill(password);
@@ -51,7 +55,7 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   await expect(page.locator('#product-status')).toHaveText('Oferta publicada correctamente.');
   await expect(page.locator('#catalogo article').filter({ hasText: productName })).toBeVisible();
 
-  await page.locator('#salir').click();
+  await page.locator('#header-login').click();
   await openRegistration();
   await page.locator('#registro-form [name="tipo"]').selectOption('COMPRADOR');
   await page.locator('#registro-form [name="nombre"]').fill(`Comprador ${suffix}`);

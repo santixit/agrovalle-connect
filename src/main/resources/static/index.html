@@ -69,8 +69,9 @@
             </div>
           </form>
           <button type="button" id="salir" class="secondary" hidden>Cerrar sesión</button>
+          <a id="register-link" class="auth-switch" href="#registro-details">¿No tienes cuenta? Crear cuenta</a>
           <details id="registro-details" class="register-details">
-            <summary>¿No tienes cuenta? Crear cuenta</summary>
+            <summary>Crear cuenta</summary>
             <form id="registro-form" class="form-grid">
               <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
               <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
@@ -83,6 +84,7 @@
               <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
               <button>Registrarme</button>
             </form>
+            <a id="login-link" class="auth-switch" href="#acceso-seccion">¿Ya tienes cuenta? Iniciar sesión</a>
           </details>
         </div>
       </div>
@@ -256,9 +258,33 @@
     const tell = (id, text) => { byId(id).textContent = text; };
     function actualizarVista() {
       const fragment = decodeURIComponent(window.location.hash.slice(1));
+      if (!token && fragment !== 'registro-details') byId('registro-details').open = false;
+      if (fragment === 'registro-details') {
+        if (token) {
+          window.location.hash = rol === 'AGRICULTOR' ? '#agricultor-panel'
+            : rol === 'ADMIN' ? '#admin-panel' : '#cuenta-panel';
+          return;
+        }
+        byId('registro-details').open = true;
+        document.body.dataset.view = 'registro';
+        return;
+      }
       const target = byId(fragment);
       const section = target?.closest('main > section');
-      if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
+      if (section?.id === 'catalogo-seccion' && !token) {
+        document.body.dataset.view = 'ingreso';
+        window.location.hash = '#acceso-seccion';
+        return;
+      }
+      if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id) && !token) {
+        document.body.dataset.view = 'ingreso';
+        window.location.hash = '#acceso-seccion';
+        return;
+      }
+      if (section?.id === 'acceso-seccion' && !token) {
+        byId('registro-details').open = false;
+        document.body.dataset.view = 'ingreso';
+      } else if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
       else if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id)) {
         document.body.dataset.view = 'cuenta';
       } else document.body.dataset.view = 'inicio';
@@ -383,6 +409,7 @@
         tell('auth-status', 'Cuenta creada. Ya puedes iniciar sesión.');
         form.reset();
         actualizarCamposRegistro(form.elements.namedItem('tipo').value);
+        window.location.hash = '#acceso-seccion';
       } catch (error) { tell('auth-status', error.message); }
     });
     async function cargarFincas() {
@@ -646,6 +673,7 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     async function buscar() {
+      if (!token) return;
       const { municipio, categoria } = formData(byId('buscar-form'));
       const values = { municipio, categoria };
       const params = new URLSearchParams(Object.entries(values).filter(([, value]) => value.trim()));
