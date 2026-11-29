@@ -22,7 +22,7 @@
         <a href="#catalogo-seccion">Catálogo</a>
         <a id="carrito-link" href="#carrito-seccion" hidden>Mi carrito <span id="carrito-count">0</span></a>
         <a href="#precios-seccion">Precios regionales</a>
-        <a href="#acceso-seccion">Mi cuenta</a>
+        <a id="nav-account-link" href="#acceso-seccion">Mi cuenta</a>
       </nav>
     </div>
   </header>
@@ -254,6 +254,17 @@
     const byId = (id) => document.getElementById(id);
     const formData = (form) => Object.fromEntries(new FormData(form).entries());
     const tell = (id, text) => { byId(id).textContent = text; };
+    function actualizarVista() {
+      const fragment = decodeURIComponent(window.location.hash.slice(1));
+      const target = byId(fragment);
+      const section = target?.closest('main > section');
+      if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
+      else if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id)) {
+        document.body.dataset.view = 'cuenta';
+      } else document.body.dataset.view = 'inicio';
+    }
+    window.addEventListener('hashchange', actualizarVista);
+    actualizarVista();
     const todayInBogota = () => {
       const parts = new Intl.DateTimeFormat('en', {
         timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -288,6 +299,9 @@
     }
     function actualizarPaneles() {
       byId('header-login').textContent = token && rol !== 'COMPRADOR' ? 'Cerrar sesión' : token ? 'Mi cuenta' : 'Ingresar';
+      const accountTarget = rol === 'AGRICULTOR' ? '#agricultor-panel'
+        : rol === 'ADMIN' ? '#admin-panel' : rol === 'COMPRADOR' ? '#cuenta-panel' : '#acceso-seccion';
+      byId('nav-account-link').href = token ? accountTarget : '#acceso-seccion';
       byId('login-fields').hidden = Boolean(token);
       byId('registro-details').hidden = Boolean(token);
       byId('salir').hidden = !token;
@@ -299,6 +313,12 @@
       renderCarrito();
       if (rol === 'AGRICULTOR') { cargarFincas(); cargarPanelAgricultor(); }
       if (rol === 'ADMIN') cargarReporteAdmin();
+      if (token) {
+        window.location.hash = rol === 'COMPRADOR' ? '#catalogo-seccion'
+          : rol === 'AGRICULTOR' ? '#agricultor-panel' : '#admin-panel';
+      } else if (['#catalogo-seccion', '#agricultor-panel', '#admin-panel', '#cuenta-panel', '#carrito-seccion'].includes(window.location.hash)) {
+        window.location.hash = '#inicio-seccion';
+      }
     }
     async function cargarPanelAgricultor() {
       try {
@@ -440,6 +460,7 @@
         tell('product-status', 'Oferta publicada correctamente.'); form.reset(); setHarvestDateMinimum();
         byId('producto-imagen').value = ''; byId('imagen-preview').textContent = 'Imagen previa';
         await buscar();
+        window.location.hash = '#catalogo-seccion';
       } catch (error) { tell('product-status', error.message); }
     });
     byId('guardar-borrador').addEventListener('click', () => {
@@ -697,7 +718,11 @@
       } catch (error) { tell('carrito-status', error.message); }
     });
     byId('buscar-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
-    byId('catalog-search-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
+    byId('catalog-search-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      window.location.hash = '#catalogo-seccion';
+      buscar();
+    });
     byId('catalog-query').addEventListener('input', () => {
       window.clearTimeout(window.catalogSearchTimer);
       window.catalogSearchTimer = window.setTimeout(buscar, 250);
