@@ -3,7 +3,6 @@ async function cargarVistas() {
   const archivos = [
     '/assets/vistas/inicio.html',
     '/assets/vistas/beneficios.html',
-    '/assets/vistas/acceso.html',
     '/assets/vistas/agricultor.html',
     '/assets/vistas/catalogo.html',
     '/assets/vistas/carrito.html',
@@ -54,41 +53,37 @@ function iniciarAgroValle() {
     }
     function rutaPrincipal() {
       return rol === 'AGRICULTOR' ? '#agricultor-panel'
-        : rol === 'ADMIN' ? '#admin-panel' : '#catalogo-seccion';
+        : rol === 'ADMIN' ? '#admin-panel' : '#inicio-seccion';
     }
     function actualizarVista() {
       const fragment = decodeURIComponent(window.location.hash.slice(1));
-      if (!token && fragment !== 'registro-details') byId('registro-details').open = false;
+      const registro = byId('registro-details');
+      if (!token && fragment !== 'registro-details' && registro) registro.open = false;
       if (fragment === 'registro-details') {
         if (token) {
           window.location.hash = rol === 'AGRICULTOR' ? '#agricultor-panel'
             : rol === 'ADMIN' ? '#admin-panel' : '#cuenta-panel';
           return;
         }
-        byId('registro-details').open = true;
+        if (registro) registro.open = true;
         document.body.dataset.view = 'registro';
         return;
       }
       if (token && ['', 'inicio-seccion', 'acceso-seccion'].includes(fragment)) {
-        window.location.hash = rutaPrincipal();
-        return;
+        const principal = rutaPrincipal().slice(1);
+        if (fragment !== principal) {
+          window.location.hash = `#${principal}`;
+          return;
+        }
       }
       const target = byId(fragment);
       const section = target?.closest('main > section');
-      if (section?.id === 'catalogo-seccion' && !token) {
-        document.body.dataset.view = 'ingreso';
-        window.location.hash = '#acceso-seccion';
-        return;
-      }
       if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id) && !token) {
         document.body.dataset.view = 'ingreso';
         window.location.hash = '#acceso-seccion';
         return;
       }
-      if (section?.id === 'acceso-seccion' && !token) {
-        byId('registro-details').open = false;
-        document.body.dataset.view = 'ingreso';
-      } else if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
+      if (section?.id === 'catalogo-seccion') document.body.dataset.view = 'catalogo';
       else if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id)) {
         document.body.dataset.view = 'cuenta';
       } else document.body.dataset.view = 'inicio';
@@ -130,14 +125,15 @@ function iniciarAgroValle() {
     function actualizarPaneles() {
       document.body.dataset.authenticated = String(Boolean(token));
       document.body.dataset.role = token ? rol : '';
-      byId('header-login').textContent = token && rol !== 'COMPRADOR' ? 'Cerrar sesión' : token ? 'Mi cuenta' : 'Ingresar';
-      const accountTarget = rol === 'AGRICULTOR' ? '#agricultor-panel'
-        : rol === 'ADMIN' ? '#admin-panel' : rol === 'COMPRADOR' ? '#cuenta-panel' : '#acceso-seccion';
-      byId('header-login').href = token ? accountTarget : '#acceso-seccion';
-      byId('nav-account-link').href = token ? accountTarget : '#acceso-seccion';
-      byId('nav-home-link').hidden = Boolean(token);
+      byId('header-login').textContent = token ? 'Cerrar sesión' : 'Ingresar';
+      byId('header-login').href = '#acceso-seccion';
       byId('login-fields').hidden = Boolean(token);
       byId('registro-details').hidden = Boolean(token);
+      byId('register-link').hidden = Boolean(token);
+      byId('session-greeting').hidden = !token;
+      byId('session-greeting').textContent = token ? `Sesión activa · ${rol.toLocaleLowerCase('es-CO')}` : '';
+      byId('session-account-link').hidden = !token || rol !== 'COMPRADOR';
+      byId('acceso-titulo').textContent = token ? '¡Qué bueno tenerte!' : 'Iniciar sesión';
       byId('salir').hidden = !token;
       byId('cuenta-panel').hidden = !token || rol === 'AGRICULTOR';
       byId('agricultor-panel').hidden = rol !== 'AGRICULTOR';
@@ -153,8 +149,7 @@ function iniciarAgroValle() {
       if (rol === 'AGRICULTOR') { cargarFincas(); cargarPanelAgricultor(); }
       if (rol === 'ADMIN') cargarReporteAdmin();
       if (token) {
-        window.location.hash = rol === 'COMPRADOR' ? '#catalogo-seccion'
-          : rol === 'AGRICULTOR' ? '#agricultor-panel' : '#admin-panel';
+        window.location.hash = rutaPrincipal();
       } else if (['#catalogo-seccion', '#agricultor-panel', '#admin-panel', '#cuenta-panel', '#carrito-seccion'].includes(window.location.hash)) {
         window.location.hash = '#inicio-seccion';
       }
@@ -194,7 +189,7 @@ function iniciarAgroValle() {
     });
     byId('salir').addEventListener('click', () => { token = null; rol = null; userId = null; vistaActividad = null; contactoActivo = null; carrito.clear(); actualizarPaneles(); showAuthToast('Sesión cerrada.'); });
     byId('header-login').addEventListener('click', (event) => {
-      if (!token || rol === 'COMPRADOR') return;
+      if (!token) return;
       event.preventDefault(); byId('salir').click();
     });
     const registroForm = byId('registro-form');
@@ -479,12 +474,11 @@ function iniciarAgroValle() {
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     async function buscar() {
-      if (!token) return;
       const { municipio, categoria } = formData(byId('buscar-form'));
       const values = { municipio, categoria };
       const params = new URLSearchParams(Object.entries(values).filter(([, value]) => value.trim()));
       try {
-        const query = byId('catalog-query').value.trim().toLocaleLowerCase('es');
+        const query = byId('catalog-query')?.value.trim().toLocaleLowerCase('es') || '';
         const allProducts = await request(`/productos${params.size ? `?${params}` : ''}`);
         const producer = (byId('buscar-form').elements.namedItem('productor')?.value || '').trim().toLocaleLowerCase('es');
         const products = allProducts.filter((product) => {
@@ -530,7 +524,8 @@ function iniciarAgroValle() {
       byId('carrito-lineas').replaceChildren(...lineas);
       sessionStorage.setItem('agrovalle-carrito', JSON.stringify([...carrito.entries()]));
       byId('carrito-vacio').hidden = carrito.size > 0;
-      byId('carrito-count').textContent = String(carrito.size);
+      const cartCount = byId('carrito-count');
+      if (cartCount) cartCount.textContent = String(carrito.size);
       byId('confirmar-carrito').disabled = carrito.size === 0;
       byId('vaciar-carrito').disabled = carrito.size === 0;
     }
@@ -552,30 +547,16 @@ function iniciarAgroValle() {
       } catch (error) { tell('carrito-status', error.message); }
     });
     byId('buscar-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
-    byId('catalog-search-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      window.location.hash = '#catalogo-seccion';
-      buscar();
+    const catalogSearchForm = byId('catalog-search-form');
+    if (catalogSearchForm) catalogSearchForm.addEventListener('submit', (event) => {
+      event.preventDefault(); window.location.hash = '#catalogo-seccion'; buscar();
     });
-    byId('catalog-query').addEventListener('input', () => {
+    const catalogQuery = byId('catalog-query');
+    if (catalogQuery) catalogQuery.addEventListener('input', () => {
       window.clearTimeout(window.catalogSearchTimer);
       window.catalogSearchTimer = window.setTimeout(buscar, 250);
     });
     byId('limpiar').addEventListener('click', () => { byId('buscar-form').reset(); buscar(); });
-    byId('precios-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      try { const p = await request(`/precios/regionales?categoria=${encodeURIComponent(formData(event.currentTarget).categoria)}`);
-        if (p.transaccionesAnalizadas) {
-          const chart = byId('price-chart'); chart.hidden = false;
-          mostrarPrecioChart(chart, p.promedioPorKg, null, ['Promedio regional']);
-          tell('precio-status', `Promedio: ${formatCop(p.promedioPorKg)}/kg, a partir de ${p.transaccionesAnalizadas} transacción(es).`);
-        } else { byId('price-chart').hidden = true; tell('precio-status', 'Aún no hay transacciones completadas para calcular un promedio.'); }
-      } catch (error) { tell('precio-status', error.message); }
-    });
-    byId('history-button').addEventListener('click', () => {
-      tell('precio-status', 'El historial de cambios requiere datos de varios períodos; el servicio actual solo entrega el promedio acumulado disponible.');
-      byId('precios-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
     byId('ver-favoritos').addEventListener('click', async () => {
       vistaActividad = 'favoritos';
       try { const items = await request('/favoritos'); byId('actividad').replaceChildren(...items.map((f) => { const p = document.createElement('p'); p.textContent = `${f.nombre} · ${f.categoria} · ${f.municipio}`; return p; })); }
@@ -761,8 +742,8 @@ function iniciarAgroValle() {
       if (action === 'contactos') await cargarContactos();
       else if (action === 'pedidos') await cargarPedidos();
       else if (['resumen', 'publicar', 'fincas'].includes(action)) cambiarVistaAgricultor(action);
-      else if (action === 'catalogo' || action === 'precios') {
-        window.location.hash = action === 'precios' ? '#precios-seccion' : '#catalogo-seccion';
+      else if (action === 'catalogo') {
+        window.location.hash = '#catalogo-seccion';
         return;
       }
       else return;
