@@ -283,7 +283,9 @@ summary { cursor: pointer; color: var(--forest); font-weight: 700; }
 .detail-actions .secondary { width: 100%; }
 footer { padding: 1.5rem 1rem; color: var(--muted); font-size: .85rem; text-align: center; }
 
-/* La portada y el catálogo quedan disponibles en la vista pública. */
+/* El acceso público muestra solo la portada; el catálogo requiere sesión. */
+body:not([data-authenticated="true"]) #catalogo-seccion,
+body:not([data-authenticated="true"]) .value-strip,
 body[data-view="inicio"] #agricultor-panel,
 body[data-view="inicio"] #admin-panel,
 body[data-view="inicio"] #cuenta-panel,

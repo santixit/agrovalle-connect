@@ -78,6 +78,11 @@ function iniciarAgroValle() {
       }
       const target = byId(fragment);
       const section = target?.closest('main > section');
+      if (section?.id === 'catalogo-seccion' && !token) {
+        document.body.dataset.view = 'ingreso';
+        window.location.hash = '#acceso-seccion';
+        return;
+      }
       if (['agricultor-panel', 'admin-panel', 'cuenta-panel', 'carrito-seccion'].includes(section?.id) && !token) {
         document.body.dataset.view = 'ingreso';
         window.location.hash = '#acceso-seccion';
