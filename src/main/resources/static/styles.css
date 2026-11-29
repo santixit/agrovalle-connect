@@ -156,7 +156,7 @@ summary { cursor: pointer; color: var(--forest); font-weight: 700; }
 .home-hero h1 { margin: 0; color: var(--forest); font: 600 clamp(2.25rem, 4.2vw, 3.5rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
 .home-hero h1 span { color: var(--terracotta); }
 .home-copy > p:not(.eyebrow) { max-width: 390px; margin: 1rem 0; color: var(--muted); }
-.hero-art { position: absolute; z-index: 0; left: 30%; bottom: 0; width: min(28%, 290px); opacity: .16; pointer-events: none; }
+.hero-art { position: absolute; z-index: 0; top: 1.5rem; left: 42%; width: min(18%, 190px); opacity: .1; pointer-events: none; }
 .hero-art svg { display: block; width: 100%; filter: blur(.2px); }
 .auth-card { position: relative; z-index: 2; grid-column: 2; grid-row: 1; align-self: center; width: 100%; min-width: 0; padding: clamp(1rem, 1.6vw, 1.45rem); border: 1px solid #e5dfcf; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); }
 .auth-card h2 { margin-bottom: .75rem; text-align: center; font: 600 1.55rem Georgia, serif; }
@@ -348,10 +348,10 @@ body[data-view="registro"] #registro-details { display: block; margin: 0; paddin
   .header-login { min-width: 5.7rem; min-height: 2.55rem; padding: .4rem .7rem; font-size: .85rem; }
   .header-cart { font-size: .8rem; }
   .home-hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 1rem; padding: 1.25rem; }
-  .home-hero h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+  .home-hero h1 { font-size: clamp(2rem, 10vw, 2.7rem); }
   .home-copy { grid-column: 1; grid-row: 1; }
   .auth-card { grid-column: 1; grid-row: 2; }
-  .hero-art { left: auto; right: 0; bottom: 18%; width: 40%; opacity: .1; }
+  .hero-art { display: none; }
   .home-shortcuts { grid-column: 1; grid-row: 3; }
   .value-strip { grid-template-columns: 1fr; }
   .value-intro { grid-column: auto; }
