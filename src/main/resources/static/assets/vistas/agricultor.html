@@ -1,0 +1,66 @@
+    <section id="agricultor-panel" hidden aria-labelledby="publicar-titulo">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar"><h2>Cuenta del agricultor</h2>
+          <a href="#agricultor-panel">Inicio</a><a href="#actividad-status" data-dashboard-action="notificaciones">Mensajes de contacto</a>
+          <a href="#publicar-titulo">Productos publicados</a><a href="#actividad-status" data-dashboard-action="pedidos">Pedidos</a>
+          <a href="#actividad-status" data-dashboard-action="pedidos">Seguimiento de entregas</a><a href="#catalogo-seccion">Ofertas y catálogo</a>
+          <a href="#precios-seccion">Consulta de precios</a><a href="#acceso-seccion">Mi cuenta</a>
+        </aside>
+        <div class="dashboard-content">
+          <h2>Panel del agricultor</h2>
+          <div class="metric-grid"><article class="metric-card"><span>Mensajes de contacto</span><strong id="farmer-contact-count">—</strong></article>
+            <article class="metric-card"><span>Productos publicados</span><strong id="farmer-product-count">—</strong></article>
+            <article class="metric-card"><span>Pedidos activos</span><strong id="farmer-order-count">—</strong></article>
+            <article class="metric-card"><span>Seguimiento de entregas</span><strong id="farmer-delivery-count">—</strong></article>
+          </div>
+          <h3>Trazabilidad de entregas</h3>
+          <div class="metric-grid metric-grid-small"><article class="metric-card"><span>Pendientes por enviar</span><strong id="farmer-pending-count">—</strong></article>
+            <article class="metric-card"><span>En curso</span><strong id="farmer-course-count">—</strong></article>
+            <article class="metric-card"><span>Entregadas</span><strong id="farmer-delivered-count">—</strong></article>
+            <article class="metric-card"><span>Con retraso</span><strong>—</strong></article>
+          </div>
+          <div class="dashboard-publish"><strong>Publica una nueva cosecha</strong><a class="button-link" href="#publicar-titulo">Publicar producto</a></div>
+          <div class="dashboard-price"><h3>Alza de precios (consulta rápida)</h3><p id="price-trend-status">Consulta el <a href="#precios-seccion">promedio regional</a> desde el catálogo.</p></div>
+          <p id="farmer-dashboard-status" class="status" role="status"></p>
+        </div>
+      </div>
+      <div class="publish-layout">
+        <div class="publish-form-panel">
+          <h2 id="publicar-titulo">Publicar cosecha</h2>
+          <p class="section-intro">Comparte la disponibilidad de tu finca con compradores de la región.</p>
+          <form id="producto-form" class="publish-form">
+            <label>Parcela (opcional)<select name="parcelaId" id="parcela-select"><option value="">Sin finca asociada</option></select></label>
+          <label>Producto y variedad<input name="nombre" maxlength="120" required></label>
+            <label>Categoría<input name="categoria" maxlength="80" required></label>
+            <label>Municipio<input name="municipio" maxlength="80" required></label>
+          <label>Cantidad total y unidad de medida<input name="cantidadKg" type="number" min="0.01" step="0.01" required placeholder="Cantidad en kg"></label>
+          <label>Precio por unidad de medida (COP)<input name="precioPorKg" type="number" min="0.01" step="0.01" required placeholder="$ por kg"></label>
+          <label>Fecha de cosecha<input name="fecha_cosecha" type="date" required><span class="hint">Debe ser hoy o una fecha futura.</span></label>
+            <div class="publish-actions">
+              <input type="button" id="guardar-borrador" class="secondary" value="Guardar borrador">
+              <button type="submit">Publicar</button>
+            </div>
+          </form>
+          <p id="product-status" class="status" role="status"></p>
+        </div>
+        <aside class="publish-aside">
+          <section class="farm-card" aria-labelledby="fincas-titulo">
+            <h3 id="fincas-titulo">Mis fincas</h3>
+            <div id="fincas-list" class="farm-list"><p class="muted">Inicia sesión para ver tus fincas.</p></div>
+            <button type="button" id="ver-mas-fincas" class="secondary" hidden>Ver más</button>
+            <form id="finca-form" class="farm-form">
+              <label>Nombre de finca<input name="nombre" maxlength="120" required></label>
+              <label>Municipio<input name="municipio" maxlength="80" required></label>
+              <label>Dirección o vereda<input name="direccion" maxlength="200" required></label>
+              <button>Registrar finca</button>
+            </form>
+            <form id="parcela-form" class="farm-form">
+              <label>Finca para la nueva parcela<select name="fincaId" id="parcela-finca-select" required><option value="">Selecciona una finca</option></select></label>
+              <label>Código de parcela<input name="codigo" maxlength="80" required placeholder="Ej. Parcela norte"></label>
+              <button>Registrar parcela</button>
+            </form>
+            <p id="farm-status" class="status" role="status"></p>
+          </section>
+        </aside>
+      </div>
+    </section>
