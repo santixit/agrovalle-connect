@@ -13,6 +13,7 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   await expect(page).toHaveURL(/#acceso-seccion$/);
   await expect(page.locator('body')).toHaveAttribute('data-view', 'ingreso');
   await expect(page.locator('header')).toBeHidden();
+  await expect(page.locator('#inicio-seccion')).toBeHidden();
   const openRegistration = async () => {
     await page.locator('#register-link').click();
   };
@@ -28,12 +29,19 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   await page.locator('#registro-form [name="telefono"]').fill('3001234567');
   await page.locator('#registro-form [name="ubicacion_valle"]').fill('Dagua');
   await page.locator('#registro-form button').click();
-  await expect(page.locator('#auth-status')).toContainText('Cuenta creada.');
+  await expect(page.locator('#auth-toast')).toContainText('Cuenta creada.');
+  await expect(page.locator('#auth-toast')).toBeVisible();
 
   await page.locator('#login-form [name="correo"]').fill(farmerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
   await page.locator('#login-form button').click();
-  await expect(page.locator('#auth-status')).toHaveText('Sesión iniciada como AGRICULTOR.');
+  await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como AGRICULTOR.');
+  await expect(page.locator('#inicio-seccion')).toBeHidden();
+  await expect(page.locator('#nav-home-link')).toBeHidden();
+  await expect(page.locator('input[type="file"]')).toHaveCount(0);
+  await page.locator('.brand').click();
+  await expect(page).toHaveURL(/#agricultor-panel$/);
+  await expect(page.locator('#inicio-seccion')).toBeHidden();
 
   await page.locator('#finca-form [name="nombre"]').fill(farmName);
   await page.locator('#finca-form [name="municipio"]').fill('Dagua');
@@ -64,12 +72,13 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   await page.locator('#registro-form [name="cedula"]').fill(`${suffix}B`);
   await page.locator('#registro-form [name="telefono"]').fill('3001234568');
   await page.locator('#registro-form button').click();
-  await expect(page.locator('#auth-status')).toContainText('Cuenta creada.');
+  await expect(page.locator('#auth-toast')).toContainText('Cuenta creada.');
 
   await page.locator('#login-form [name="correo"]').fill(buyerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
   await page.locator('#login-form button').click();
-  await expect(page.locator('#auth-status')).toHaveText('Sesión iniciada como COMPRADOR.');
+  await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como COMPRADOR.');
+  await expect(page.locator('#inicio-seccion')).toBeHidden();
 
   const offer = page.locator('#catalogo article').filter({ hasText: productName });
   await expect(offer).toBeVisible();
