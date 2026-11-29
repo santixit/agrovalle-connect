@@ -127,6 +127,7 @@ function iniciarAgroValle() {
     }
     function actualizarPaneles() {
       document.body.dataset.authenticated = String(Boolean(token));
+      document.body.dataset.role = token ? rol : '';
       byId('header-login').textContent = token && rol !== 'COMPRADOR' ? 'Cerrar sesión' : token ? 'Mi cuenta' : 'Ingresar';
       const accountTarget = rol === 'AGRICULTOR' ? '#agricultor-panel'
         : rol === 'ADMIN' ? '#admin-panel' : rol === 'COMPRADOR' ? '#cuenta-panel' : '#acceso-seccion';
@@ -141,6 +142,10 @@ function iniciarAgroValle() {
       byId('admin-panel').hidden = rol !== 'ADMIN';
       byId('carrito-seccion').hidden = rol !== 'COMPRADOR';
       byId('carrito-link').hidden = rol !== 'COMPRADOR';
+      byId('ver-favoritos').hidden = rol !== 'COMPRADOR';
+      byId('ver-contactos').hidden = rol !== 'AGRICULTOR';
+      byId('actividad-titulo').textContent = rol === 'AGRICULTOR' ? 'Mensajes y pedidos' : 'Mi actividad';
+      byId('ver-pedidos').textContent = rol === 'AGRICULTOR' ? 'Ver reservas y despachos' : 'Ver reservas y pedidos';
       renderCarrito();
       if (rol === 'AGRICULTOR') { cargarFincas(); cargarPanelAgricultor(); }
       if (rol === 'ADMIN') cargarReporteAdmin();
@@ -350,6 +355,10 @@ function iniciarAgroValle() {
           const favorite = document.createElement('button'); favorite.className = 'secondary'; favorite.textContent = '☆ Guardar en favoritos';
           favorite.onclick = async () => { try { await request(`/favoritos/${detalle.id}`, { method: 'POST' }); tell('catalog-status', 'Oferta guardada en favoritos.'); favorite.textContent = '★ Guardado en favoritos'; } catch (error) { tell('catalog-status', error.message); } };
           actions.append(favorite, reserve, contact);
+        } else if (token && rol === 'AGRICULTOR') {
+          const note = document.createElement('p'); note.className = 'muted';
+          note.textContent = 'Los compradores pueden contactarte desde su cuenta. Revisa los mensajes recibidos en tu panel.';
+          actions.append(note);
         } else {
           const login = document.createElement('a'); login.className = 'header-login'; login.href = '#acceso-seccion';
           login.textContent = 'Ingresa para reservar o contactar'; actions.append(login);
@@ -374,17 +383,17 @@ function iniciarAgroValle() {
       const detail = document.createElement('button'); detail.className = 'secondary'; detail.textContent = 'Ver detalles';
       detail.onclick = () => cargarDetalle(producto);
       actions.append(detail);
-      const favorite = document.createElement('button'); favorite.className = 'secondary';
-      favorite.textContent = '☆ Fav'; favorite.setAttribute('aria-label', `Guardar ${producto.nombre} en favoritos`);
-      favorite.onclick = async () => {
-        if (!token || rol !== 'COMPRADOR') {
-          tell('catalog-status', 'Ingresa como comprador para guardar favoritos.');
-          byId('acceso-seccion').scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
-        }
-        try { await request(`/favoritos/${producto.id}`, { method: 'POST' }); favorite.textContent = '★ Fav'; }
-        catch (error) { tell('catalog-status', error.message); }
-      };
-      actions.append(favorite);
+      if (token && rol === 'COMPRADOR') {
+        const favorite = document.createElement('button'); favorite.className = 'secondary';
+        favorite.textContent = '☆ Favorito'; favorite.setAttribute('aria-label', `Guardar ${producto.nombre} en favoritos`);
+        favorite.onclick = async () => {
+          try {
+            await request(`/favoritos/${producto.id}`, { method: 'POST' });
+            favorite.textContent = '★ Guardado'; tell('catalog-status', 'Oferta guardada en favoritos.');
+          } catch (error) { tell('catalog-status', error.message); }
+        };
+        actions.append(favorite);
+      }
       if (token && rol === 'COMPRADOR') {
         const reserve = document.createElement('button'); reserve.textContent = 'Reservar';
         reserve.onclick = () => mostrarFormularioAccion(article, producto, 'reserve');
@@ -572,6 +581,46 @@ function iniciarAgroValle() {
       try { const items = await request('/notificaciones/mias'); byId('actividad').replaceChildren(...items.map((n) => { const p = document.createElement('p'); p.textContent = n.mensaje; return p; })); }
       catch (error) { tell('actividad-status', error.message); }
     });
+    function agregarAccionesContacto(container, contacto) {
+      const actions = document.createElement('div'); actions.className = 'actions';
+      if (contacto.correo) {
+        const email = document.createElement('a'); email.className = 'button-link secondary';
+        email.href = `mailto:${contacto.correo}?subject=${encodeURIComponent(`AgroValle: ${contacto.producto || 'pedido'}`)}`;
+        email.textContent = 'Responder por correo'; actions.append(email);
+      }
+      if (contacto.telefono) {
+        let phone = contacto.telefono.replace(/\D/g, '');
+        if (phone.length === 10) phone = `57${phone}`;
+        const whatsapp = document.createElement('a'); whatsapp.className = 'button-link secondary';
+        whatsapp.href = `https://wa.me/${phone}`; whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer';
+        whatsapp.textContent = 'Contactar por WhatsApp'; actions.append(whatsapp);
+      }
+      if (contacto.id && contacto.estado !== 'RESPONDIDO') {
+        const done = document.createElement('button'); done.className = 'secondary'; done.textContent = 'Marcar como respondido';
+        done.onclick = async () => {
+          try { await request(`/contactos/${contacto.id}/respondido`, { method: 'PATCH' }); tell('actividad-status', 'Mensaje marcado como respondido.'); await cargarContactos(); }
+          catch (error) { tell('actividad-status', error.message); }
+        };
+        actions.append(done);
+      }
+      container.append(actions);
+    }
+    async function cargarContactos() {
+      vistaActividad = 'contactos';
+      try {
+        const items = await request('/contactos/mias');
+        const cards = items.map((item) => {
+          const card = document.createElement('article'); card.className = 'card';
+          const title = document.createElement('h3'); title.textContent = `${item.comprador} · ${item.producto}`;
+          const message = document.createElement('p'); message.textContent = item.mensaje;
+          const meta = document.createElement('p'); meta.className = 'muted';
+          meta.textContent = `${item.correo || 'Sin correo'} · ${item.telefono || 'Sin teléfono'} · ${item.estado} · ${new Date(item.recibidoEn).toLocaleString('es-CO')}`;
+          card.append(title, message, meta); agregarAccionesContacto(card, item); return card;
+        });
+        byId('actividad').replaceChildren(...cards);
+        tell('actividad-status', items.length ? `${items.length} mensaje(s) recibido(s).` : 'Aún no tienes mensajes de compradores.');
+      } catch (error) { tell('actividad-status', error.message); }
+    }
     async function cargarPedidos() {
       vistaActividad = 'pedidos';
       try {
@@ -583,6 +632,13 @@ function iniciarAgroValle() {
           const description = document.createElement('p');
           description.textContent = order.productos.map((p) => `${p.nombre}: ${p.cantidadKg} kg`).join(' · ');
           card.append(title, description);
+          if (rol === 'AGRICULTOR') {
+            const buyer = document.createElement('p'); buyer.className = 'muted';
+            buyer.textContent = `Comprador: ${order.comprador || 'No disponible'} · ${order.correoComprador || 'Sin correo'} · ${order.telefonoComprador || 'Sin teléfono'}`;
+            card.append(buyer);
+            agregarAccionesContacto(card, { correo: order.correoComprador, telefono: order.telefonoComprador,
+              producto: `Pedido ${order.id}` });
+          }
           const actions = document.createElement('div'); actions.className = 'actions';
           if (rol === 'AGRICULTOR' && order.estado === 'PENDIENTE') {
             const button = document.createElement('button'); button.textContent = 'Confirmar reserva';
@@ -623,6 +679,7 @@ function iniciarAgroValle() {
       } catch (error) { tell('actividad-status', error.message); }
     }
     byId('ver-pedidos').addEventListener('click', cargarPedidos);
+    byId('ver-contactos').addEventListener('click', cargarContactos);
     window.setInterval(() => {
       if (token && rol === 'COMPRADOR' && vistaActividad === 'pedidos') cargarPedidos();
     }, 15000);
@@ -651,6 +708,7 @@ function iniciarAgroValle() {
     }
     document.querySelectorAll('[data-dashboard-action]').forEach((link) => link.addEventListener('click', async () => {
       if (link.dataset.dashboardAction === 'pedidos') await cargarPedidos();
+      else if (link.dataset.dashboardAction === 'contactos') await cargarContactos();
       else {
         try {
           const items = await request('/notificaciones/mias');
