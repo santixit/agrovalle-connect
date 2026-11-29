@@ -279,7 +279,11 @@
       const response = await fetch(api + path, { ...options, headers });
       if (response.status === 204) return null;
       const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.error || `Solicitud fallida (${response.status})`);
+      if (!response.ok) {
+        const error = new Error(body.error || `Solicitud fallida (${response.status})`);
+        error.status = response.status;
+        throw error;
+      }
       return body;
     }
     function actualizarPaneles() {
@@ -641,7 +645,22 @@
           byId('catalogo').replaceChildren(...products.map(tarjeta));
         }
         tell('catalog-status', `${products.length} oferta(s) encontrada(s).`);
-      } catch (error) { tell('catalog-status', error.message); }
+      } catch (error) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state catalog-unavailable';
+        const message = document.createElement('p');
+        message.textContent = error.status === 404
+          ? 'El catálogo no está disponible en este momento.'
+          : 'No pudimos cargar las cosechas. Intenta de nuevo.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'secondary';
+        retry.textContent = 'Intentar de nuevo';
+        retry.addEventListener('click', buscar);
+        empty.append(message, retry);
+        byId('catalogo').replaceChildren(empty);
+        tell('catalog-status', '');
+      }
     }
     function renderCarrito() {
       const lineas = [...carrito.values()].map((item) => {
