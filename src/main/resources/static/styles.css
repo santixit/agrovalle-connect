@@ -93,6 +93,50 @@ body[data-role="AGRICULTOR"] .site-header .catalog-search,
 body[data-role="AGRICULTOR"] .site-header nav { display: none; }
 body[data-role="AGRICULTOR"] .site-header { grid-template-columns: 1fr auto; }
 
+body[data-view="inicio"] main,
+body[data-view="ingreso"] main,
+body[data-view="registro"] main {
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+  align-items: center;
+  min-height: calc(100vh - 4.5rem);
+}
+body[data-view="inicio"] #inicio-seccion,
+body[data-view="ingreso"] #inicio-seccion,
+body[data-view="registro"] #inicio-seccion { grid-column: 1; grid-row: 1; }
+body[data-view="inicio"] #acceso-seccion,
+body[data-view="ingreso"] #acceso-seccion,
+body[data-view="registro"] #acceso-seccion {
+  grid-column: 2; grid-row: 1; align-self: center; padding: .4rem;
+}
+body[data-view="inicio"] .value-strip { grid-column: 1 / -1; grid-row: 2; }
+body[data-view="inicio"] .home-hero,
+body[data-view="ingreso"] .home-hero,
+body[data-view="registro"] .home-hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  min-height: 0; padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+body[data-view="inicio"] .home-hero > .actions,
+body[data-view="inicio"] .home-shortcuts,
+body[data-view="ingreso"] .home-hero > .actions,
+body[data-view="ingreso"] .home-shortcuts,
+body[data-view="registro"] .home-hero > .actions,
+body[data-view="registro"] .home-shortcuts { display: none; }
+body[data-view="inicio"] .auth-layout,
+body[data-view="ingreso"] .auth-layout,
+body[data-view="registro"] .auth-layout {
+  grid-template-columns: 1fr; height: 100%; padding: 0; background: transparent;
+}
+body[data-view="inicio"] .auth-intro,
+body[data-view="ingreso"] .auth-intro,
+body[data-view="registro"] .auth-intro { display: none; }
+body[data-view="ingreso"] > header,
+body[data-view="registro"] > header { display: none; }
+body[data-view="inicio"] .auth-card,
+body[data-view="ingreso"] .auth-card,
+body[data-view="registro"] .auth-card { width: 100%; }
+body[data-view="inicio"] .site-header .catalog-search,
+body[data-view="inicio"] .site-header nav { display: none; }
+
 main {
   display: grid;
   gap: 1.1rem;
@@ -302,14 +346,12 @@ body[data-view="inicio"] #agricultor-panel,
 body[data-view="inicio"] #admin-panel,
 body[data-view="inicio"] #cuenta-panel,
 body[data-view="inicio"] #carrito-seccion,
-body[data-view="ingreso"] #inicio-seccion,
 body[data-view="ingreso"] .value-strip,
 body[data-view="ingreso"] #catalogo-seccion,
 body[data-view="ingreso"] #agricultor-panel,
 body[data-view="ingreso"] #admin-panel,
 body[data-view="ingreso"] #cuenta-panel,
 body[data-view="ingreso"] #carrito-seccion,
-body[data-view="registro"] #inicio-seccion,
 body[data-view="registro"] .value-strip,
 body[data-view="registro"] #catalogo-seccion,
 body[data-view="registro"] #agricultor-panel,
@@ -334,8 +376,6 @@ body[data-view="registro"] #salir,
 body[data-view="registro"] #registro-details > summary { display: none !important; }
 body[data-view="ingreso"] #registro-details { display: none !important; }
 body[data-view="registro"] #registro-details { display: block; margin: 0; padding: 0; border: 0; }
-body[data-view="ingreso"] > header,
-body[data-view="registro"] > header { display: none; }
 .register-details[open] > summary { margin-bottom: .8rem; }
 .register-details > summary { display: none; }
 .auth-switch { display: block; margin-top: .8rem; color: var(--forest); font-size: .82rem; text-align: center; text-decoration: none; }
@@ -352,6 +392,22 @@ body[data-view="registro"] > header { display: none; }
   .site-header { grid-template-columns: 1fr auto; }
   .site-header .catalog-search { grid-column: 1 / -1; grid-row: 2; }
   .site-header nav { grid-row: 3; }
+  body[data-view="inicio"] main,
+  body[data-view="ingreso"] main,
+  body[data-view="registro"] main { grid-template-columns: 1fr; align-content: center; }
+  body[data-view="inicio"] #inicio-seccion,
+  body[data-view="ingreso"] #inicio-seccion,
+  body[data-view="registro"] #inicio-seccion,
+  body[data-view="inicio"] #acceso-seccion,
+  body[data-view="ingreso"] #acceso-seccion,
+  body[data-view="registro"] #acceso-seccion { grid-column: 1; grid-row: auto; }
+  body[data-view="inicio"] .value-strip { grid-column: 1; grid-row: auto; }
+  body[data-view="inicio"] .home-hero,
+  body[data-view="ingreso"] .home-hero,
+  body[data-view="registro"] .home-hero { grid-template-columns: 1fr; min-height: 0; }
+  body[data-view="inicio"] .hero-art,
+  body[data-view="ingreso"] .hero-art,
+  body[data-view="registro"] .hero-art { display: none; }
   .home-hero { min-height: 0; }
   .value-strip { grid-template-columns: repeat(3, 1fr); }
   .value-intro { grid-column: 1 / -1; }
