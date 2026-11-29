@@ -1,7 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const { randomUUID } = require('node:crypto');
 
-test('agricultor publica una cosecha y comprador reserva desde el navegador', async ({ page }) => {
+test('agricultor y comprador publican, reservan y conversan desde el navegador', async ({ page }) => {
+  test.setTimeout(60_000);
   const suffix = randomUUID().replaceAll('-', '').slice(0, 12);
   const farmerEmail = `agricultor-${suffix}@example.com`;
   const buyerEmail = `comprador-${suffix}@example.com`;
@@ -39,15 +40,20 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
   await expect(page.locator('#inicio-seccion')).toBeHidden();
   await expect(page.locator('#nav-home-link')).toBeHidden();
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
+  await expect(page.locator('#farmer-publish-view')).toBeHidden();
+  await page.locator('#agricultor-panel [data-dashboard-action="fincas"]').click();
+  await expect(page.locator('#farmer-farms-view')).toBeVisible();
   await page.locator('.brand').click();
   await expect(page).toHaveURL(/#agricultor-panel$/);
   await expect(page.locator('#inicio-seccion')).toBeHidden();
 
+  await page.locator('#agricultor-panel [data-dashboard-action="fincas"]').click();
   await page.locator('#finca-form [name="nombre"]').fill(farmName);
   await page.locator('#finca-form [name="municipio"]').fill('Dagua');
   await page.locator('#finca-form [name="direccion"]').fill('Vereda de prueba');
   await page.locator('#finca-form button').click();
   await expect(page.locator('#farm-status')).toHaveText('Finca registrada correctamente.');
+  await page.locator('#agricultor-panel [data-dashboard-action="publicar"]').click();
   await page.locator('#parcela-select').selectOption({
     label: `${farmName} · GENERAL · Dagua`,
   });
@@ -82,6 +88,18 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
 
   const offer = page.locator('#catalogo article').filter({ hasText: productName });
   await expect(offer).toBeVisible();
+  await offer.getByRole('button', { name: 'Contactar' }).click();
+  const contactForm = offer.locator('.product-action-form');
+  await contactForm.locator('[name="mensaje"]').fill('¿Tiene disponibilidad para esta semana?');
+  await contactForm.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await expect(contactForm).toContainText('Mi cuenta');
+  await page.locator('#nav-account-link').click();
+  await page.locator('#ver-contactos').click();
+  await page.getByRole('button', { name: 'Abrir conversación' }).click();
+  await page.locator('#buyer-chat-form [name="mensaje"]').fill('Quedo atento, gracias.');
+  await page.locator('#buyer-chat-form button').click();
+  await expect(page.locator('#buyer-chat-messages')).toContainText('Quedo atento, gracias.');
+  await page.locator('header nav a[href="#catalogo-seccion"]').click();
   await offer.getByRole('button', { name: 'Reservar' }).click();
   const reservationForm = offer.locator('.product-action-form');
   await reservationForm.locator('[name="cantidad"]').fill('101');
@@ -90,4 +108,17 @@ test('agricultor publica una cosecha y comprador reserva desde el navegador', as
     .toHaveText('Reserva creada. El agricultor debe confirmarla.');
   await expect(page.locator('#catalogo article').filter({ hasText: productName }))
     .toContainText('49 kg disponibles');
+
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'ingreso');
+  await page.locator('#login-form [name="correo"]').fill(farmerEmail);
+  await page.locator('#login-form [name="contrasena"]').fill(password);
+  await page.locator('#login-form button').click();
+  await page.locator('#farmer-messages-link').click();
+  await expect(page.locator('#farmer-contact-list')).toContainText('¿Tiene disponibilidad para esta semana?');
+  await page.locator('#farmer-contact-list').getByRole('button', { name: 'Abrir conversación' }).click();
+  await expect(page.locator('#farmer-chat-messages')).toContainText('Quedo atento, gracias.');
+  await page.locator('#farmer-chat-form [name="mensaje"]').fill('Sí, tendremos cosecha el viernes.');
+  await page.locator('#farmer-chat-form button').click();
+  await expect(page.locator('#farmer-chat-messages')).toContainText('Sí, tendremos cosecha el viernes.');
 });

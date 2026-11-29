@@ -1,8 +1,10 @@
 package co.edu.uniajc.agrovalle.controller;
 
 import co.edu.uniajc.agrovalle.api.dto.ContactoRequest;
-import co.edu.uniajc.agrovalle.api.dto.ContactoRecibidoResponse;
 import co.edu.uniajc.agrovalle.api.dto.ContactoResponse;
+import co.edu.uniajc.agrovalle.api.dto.ConversacionContactoResponse;
+import co.edu.uniajc.agrovalle.api.dto.MensajeChatRequest;
+import co.edu.uniajc.agrovalle.api.dto.MensajeChatResponse;
 import co.edu.uniajc.agrovalle.service.ContactoService;
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -12,7 +14,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,14 +37,19 @@ public class ContactoController {
   }
 
   @GetMapping("/mias")
-  public List<ContactoRecibidoResponse> listarRecibidos(@AuthenticationPrincipal Jwt jwt) {
-    return contactoService.listarRecibidos(Long.valueOf(jwt.getSubject()));
+  public List<ConversacionContactoResponse> listarMios(@AuthenticationPrincipal Jwt jwt) {
+    return contactoService.listarMios(Long.valueOf(jwt.getSubject()));
   }
 
-  @PatchMapping("/{contactoId}/respondido")
-  public ResponseEntity<Void> marcarRespondido(@AuthenticationPrincipal Jwt jwt,
+  @GetMapping("/{contactoId}/mensajes")
+  public List<MensajeChatResponse> listarMensajes(@AuthenticationPrincipal Jwt jwt,
       @PathVariable Long contactoId) {
-    contactoService.marcarRespondido(Long.valueOf(jwt.getSubject()), contactoId);
-    return ResponseEntity.noContent().build();
+    return contactoService.listarMensajes(Long.valueOf(jwt.getSubject()), contactoId);
+  }
+
+  @PostMapping("/{contactoId}/mensajes")
+  public MensajeChatResponse enviarMensaje(@AuthenticationPrincipal Jwt jwt,
+      @PathVariable Long contactoId, @Valid @RequestBody MensajeChatRequest request) {
+    return contactoService.enviarMensaje(Long.valueOf(jwt.getSubject()), contactoId, request);
   }
 }

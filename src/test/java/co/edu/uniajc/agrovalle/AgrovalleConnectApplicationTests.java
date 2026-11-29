@@ -315,11 +315,34 @@ class AgrovalleConnectApplicationTests {
         .andExpect(status().isCreated());
     String tokenComprador = token("compras@example.com", "OtraClave2026");
 
-    mockMvc.perform(post("/api/v1/contactos").header("Authorization", "Bearer " + tokenComprador)
+    String contacto = mockMvc.perform(post("/api/v1/contactos").header("Authorization", "Bearer " + tokenComprador)
             .contentType(MediaType.APPLICATION_JSON)
             .content("{\"productoId\":" + productoId + ",\"mensaje\":\"Deseo comprar\"}"))
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.estado").value("NUEVO"));
+        .andExpect(jsonPath("$.estado").value("NUEVO"))
+        .andReturn().getResponse().getContentAsString();
+    Number contactoId = com.jayway.jsonpath.JsonPath.read(contacto, "$.id");
+    mockMvc.perform(get("/api/v1/contactos/mias")
+            .header("Authorization", "Bearer " + tokenAgricultor))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].comprador").value("Restaurante Valle"))
+        .andExpect(jsonPath("$[0].mensajeInicial").value("Deseo comprar"));
+    mockMvc.perform(get("/api/v1/contactos/" + contactoId + "/mensajes")
+            .header("Authorization", "Bearer " + tokenAgricultor))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].mensaje").value("Deseo comprar"))
+        .andExpect(jsonPath("$[0].rolRemitente").value("COMPRADOR"));
+    mockMvc.perform(post("/api/v1/contactos/" + contactoId + "/mensajes")
+            .header("Authorization", "Bearer " + tokenAgricultor)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"mensaje\":\"Claro, con gusto\"}"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.mensaje").value("Claro, con gusto"))
+        .andExpect(jsonPath("$.rolRemitente").value("AGRICULTOR"));
+    mockMvc.perform(get("/api/v1/contactos/" + contactoId + "/mensajes")
+            .header("Authorization", "Bearer " + tokenComprador))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[1].mensaje").value("Claro, con gusto"));
     mockMvc.perform(get("/api/v1/notificaciones/mias")
             .header("Authorization", "Bearer " + tokenAgricultor))
         .andExpect(status().isOk())
