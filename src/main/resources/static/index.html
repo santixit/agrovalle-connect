@@ -18,7 +18,7 @@
       </form>
       <a id="header-login" class="header-login" href="#acceso-seccion">Ingresar</a>
       <nav aria-label="Navegación principal">
-        <a href="#inicio-seccion">Inicio</a>
+        <a id="nav-home-link" href="#inicio-seccion">Inicio</a>
         <a href="#catalogo-seccion">Catálogo</a>
         <a id="carrito-link" href="#carrito-seccion" hidden>Mi carrito <span id="carrito-count">0</span></a>
         <a href="#precios-seccion">Precios regionales</a>
@@ -88,7 +88,6 @@
           </details>
         </div>
       </div>
-      <p id="auth-status" class="status" role="status"></p>
     </section>
 
     <section id="agricultor-panel" hidden aria-labelledby="publicar-titulo">
@@ -154,9 +153,6 @@
             </form>
             <p id="farm-status" class="status" role="status"></p>
           </section>
-          <div id="imagen-preview" class="image-preview" role="img" aria-label="Vista previa de la imagen del producto">Imagen previa</div>
-          <label class="upload-button">Cargar imagen<input id="producto-imagen" type="file" accept="image/*"></label>
-          <p class="hint">La imagen se previsualiza en este navegador; el servicio actual no almacena fotos.</p>
         </aside>
       </div>
     </section>
@@ -242,6 +238,7 @@
     <button type="button" id="cerrar-detalle" class="dialog-close" aria-label="Cerrar detalles">×</button>
     <div id="detalle-contenido"></div>
   </dialog>
+  <div id="auth-toast" class="auth-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <footer>AgroValle Connect · Valle del Cauca</footer>
   <script>
     const api = '/api/v1';
@@ -256,6 +253,19 @@
     const byId = (id) => document.getElementById(id);
     const formData = (form) => Object.fromEntries(new FormData(form).entries());
     const tell = (id, text) => { byId(id).textContent = text; };
+    let authToastTimer;
+    function showAuthToast(message, type = 'success') {
+      const toast = byId('auth-toast');
+      toast.textContent = message;
+      toast.dataset.type = type;
+      toast.classList.add('is-visible');
+      window.clearTimeout(authToastTimer);
+      authToastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4500);
+    }
+    function rutaPrincipal() {
+      return rol === 'AGRICULTOR' ? '#agricultor-panel'
+        : rol === 'ADMIN' ? '#admin-panel' : '#catalogo-seccion';
+    }
     function actualizarVista() {
       const fragment = decodeURIComponent(window.location.hash.slice(1));
       if (!token && fragment !== 'registro-details') byId('registro-details').open = false;
@@ -267,6 +277,10 @@
         }
         byId('registro-details').open = true;
         document.body.dataset.view = 'registro';
+        return;
+      }
+      if (token && ['', 'inicio-seccion', 'acceso-seccion'].includes(fragment)) {
+        window.location.hash = rutaPrincipal();
         return;
       }
       const target = byId(fragment);
@@ -324,10 +338,13 @@
       return body;
     }
     function actualizarPaneles() {
+      document.body.dataset.authenticated = String(Boolean(token));
       byId('header-login').textContent = token && rol !== 'COMPRADOR' ? 'Cerrar sesión' : token ? 'Mi cuenta' : 'Ingresar';
       const accountTarget = rol === 'AGRICULTOR' ? '#agricultor-panel'
         : rol === 'ADMIN' ? '#admin-panel' : rol === 'COMPRADOR' ? '#cuenta-panel' : '#acceso-seccion';
+      byId('header-login').href = token ? accountTarget : '#acceso-seccion';
       byId('nav-account-link').href = token ? accountTarget : '#acceso-seccion';
+      byId('nav-home-link').hidden = Boolean(token);
       byId('login-fields').hidden = Boolean(token);
       byId('registro-details').hidden = Boolean(token);
       byId('salir').hidden = !token;
@@ -374,10 +391,10 @@
         form.reset();
         actualizarPaneles();
         await buscar();
-        tell('auth-status', `Sesión iniciada como ${rol}.`);
-      } catch (error) { tell('auth-status', error.message); }
+        showAuthToast(`Sesión iniciada como ${rol}.`);
+      } catch (error) { showAuthToast(error.message, 'error'); }
     });
-    byId('salir').addEventListener('click', () => { token = null; rol = null; vistaActividad = null; carrito.clear(); actualizarPaneles(); tell('auth-status', 'Sesión cerrada.'); });
+    byId('salir').addEventListener('click', () => { token = null; rol = null; vistaActividad = null; carrito.clear(); actualizarPaneles(); showAuthToast('Sesión cerrada.'); });
     byId('header-login').addEventListener('click', (event) => {
       if (!token || rol === 'COMPRADOR') return;
       event.preventDefault(); byId('salir').click();
@@ -406,11 +423,11 @@
       const path = type === 'AGRICULTOR' ? '/auth/register' : '/auth/register/comprador';
       try {
         await request(path, { method: 'POST', body: JSON.stringify(data) });
-        tell('auth-status', 'Cuenta creada. Ya puedes iniciar sesión.');
+        showAuthToast('Cuenta creada. Ya puedes iniciar sesión.');
         form.reset();
         actualizarCamposRegistro(form.elements.namedItem('tipo').value);
         window.location.hash = '#acceso-seccion';
-      } catch (error) { tell('auth-status', error.message); }
+      } catch (error) { showAuthToast(error.message, 'error'); }
     });
     async function cargarFincas() {
       try {
@@ -485,7 +502,6 @@
       try { await request('/productos', { method: 'POST', body: JSON.stringify(data) });
         localStorage.removeItem(draftKey);
         tell('product-status', 'Oferta publicada correctamente.'); form.reset(); setHarvestDateMinimum();
-        byId('producto-imagen').value = ''; byId('imagen-preview').textContent = 'Imagen previa';
         await buscar();
         window.location.hash = '#catalogo-seccion';
       } catch (error) { tell('product-status', error.message); }
@@ -501,15 +517,6 @@
         if (field) field.value = value;
       });
     } catch { localStorage.removeItem(draftKey); }
-    byId('producto-imagen').addEventListener('change', (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) { tell('product-status', 'Selecciona un archivo de imagen.'); return; }
-      const preview = document.createElement('img');
-      preview.alt = 'Vista previa de la foto de la cosecha';
-      preview.src = URL.createObjectURL(file);
-      byId('imagen-preview').replaceChildren(preview);
-    });
     function mostrarPrecioChart(container, average, comparison, labels) {
       const chart = document.createElement('div'); chart.className = 'price-chart';
       const title = document.createElement('p'); title.className = 'price-chart-title';
@@ -532,15 +539,12 @@
         const detalle = await request(`/productos/${producto.id}`);
         const dialog = byId('producto-dialog'); const content = byId('detalle-contenido');
         const layout = document.createElement('div'); layout.className = 'detail-layout';
-        const left = document.createElement('div');
-        const photo = document.createElement('div'); photo.className = 'detail-photo'; photo.textContent = 'Foto del producto';
         const info = document.createElement('section'); info.className = 'detail-info';
         const title = document.createElement('h2'); title.id = 'detalle-titulo'; title.textContent = detalle.nombre;
         const origin = document.createElement('p'); origin.className = 'muted';
         origin.textContent = `${detalle.finca || 'Finca no informada'} · ${detalle.municipio} · ${detalle.agricultor || 'Agricultor no informado'}`;
         const facts = document.createElement('p'); facts.className = 'detail-facts';
         facts.textContent = `${formatCop(detalle.precio_por_kg)}/kg · ${detalle.cantidad_disponible_kg} kg disponibles · Fecha disponible: ${detalle.fecha_cosecha}`;
-        left.append(photo);
         info.append(title, origin, facts);
         const chart = document.createElement('div');
         try {
@@ -562,7 +566,7 @@
           const login = document.createElement('a'); login.className = 'header-login'; login.href = '#acceso-seccion';
           login.textContent = 'Ingresa para reservar o contactar'; actions.append(login);
         }
-        info.append(chart, actions); layout.append(left, info); content.replaceChildren(layout);
+        info.append(chart, actions); layout.append(info); content.replaceChildren(layout);
         if (!dialog.open) dialog.showModal();
       } catch (error) { tell('catalog-status', error.message); }
     }
