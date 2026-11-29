@@ -4,7 +4,7 @@
         <h1 id="inicio-titulo">Lo que nace en<br>el Valle<br><span>nos conecta.</span></h1>
         <p>Una cosecha tiene muchas manos detrás. AgroValle las conecta con comercios y familias que valoran lo nuestro.</p>
       </div>
-      <div class="hero-art" role="img" aria-label="Ilustración de montañas, cultivos y el sol del Valle del Cauca">
+      <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 520 390" aria-hidden="true" focusable="false">
           <defs><clipPath id="landscape"><path d="M45 94Q48 45 104 40h313q58 6 58 61v187q0 57-58 57H103q-59 0-59-58z"/></clipPath><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4d58a"/><stop offset="1" stop-color="#fff2cf"/></linearGradient></defs>
           <g clip-path="url(#landscape)"><path fill="url(#sky)" d="M0 0h520v390H0z"/><circle cx="380" cy="112" r="49" fill="#fff5cf"/><path fill="#8b9b62" d="m0 215 95-68 48 28 84-77 70 60 49-38 82 54 92-30v150H0z"/><path fill="#627f4b" d="m0 240 64-51 51 23 76-57 64 45 52-32 81 50 55-28 77 35v130H0z"/><path fill="#b8c76e" d="M0 269q93-33 180 0t170 0 170 0v150H0z"/><path fill="none" stroke="#e8d98e" stroke-width="5" d="M0 292q90-31 180 0t170 0 170 0M0 322q90-31 180 0t170 0 170 0M0 352q90-31 180 0t170 0 170 0"/><path fill="none" stroke="#d8e1ab" stroke-width="3" d="M300 390q8-61 53-113m-25 113q-4-53 43-99m-5 99q0-42 46-78"/><g fill="#e8b451"><circle cx="347" cy="300" r="5"/><circle cx="393" cy="286" r="5"/><circle cx="373" cy="323" r="5"/><circle cx="425" cy="309" r="5"/></g></g>
@@ -12,9 +12,35 @@
           <circle cx="448" cy="322" r="43" fill="#173d2d"/><text x="448" y="319" text-anchor="middle" fill="#fff4d2" font-family="Georgia,serif" font-size="17" font-weight="bold">Valle</text><text x="448" y="336" text-anchor="middle" fill="#e5b66b" font-family="Arial,sans-serif" font-size="8" font-weight="bold">QUE ALIMENTA</text>
         </svg>
       </div>
-      <div class="actions">
-        <a class="button-link" href="#catalogo-seccion">Ver catálogo de cosechas</a>
-        <a class="button-link secondary" href="#catalogo-seccion">Reservar productos</a>
+      <div class="auth-card" id="acceso-seccion">
+        <h2 id="acceso-titulo">Iniciar sesión</h2>
+        <form id="login-form" class="form-grid">
+          <div id="login-fields" class="form-grid">
+            <label>Correo<input name="correo" type="email" required autocomplete="username" placeholder="nombre@correo.com"></label>
+            <label>Contraseña<input name="contrasena" type="password" required autocomplete="current-password" placeholder="Contraseña"></label>
+            <button>Iniciar sesión</button>
+          </div>
+        </form>
+        <p id="session-greeting" class="session-greeting" hidden></p>
+        <a id="session-account-link" class="auth-switch" href="#cuenta-panel" hidden>Ver mi actividad</a>
+        <button type="button" id="salir" class="secondary" hidden>Cerrar sesión</button>
+        <a id="register-link" class="auth-switch" href="#registro-details">¿No tienes cuenta? Crear cuenta</a>
+        <details id="registro-details" class="register-details">
+          <summary>Crear cuenta</summary>
+          <form id="registro-form" class="form-grid">
+            <label>Nombre completo<input name="nombre" maxlength="120" required autocomplete="name"></label>
+            <label>Tipo de documento<select name="tipoDocumento"><option value="CC">Cédula</option><option value="CE">Cédula de extranjería</option><option value="PASAPORTE">Pasaporte</option><option value="NIT">NIT</option></select></label>
+            <label>Número de documento<input name="cedula" maxlength="30" required></label>
+            <label>Teléfono<input name="telefono" type="tel" maxlength="30" required autocomplete="tel"></label>
+            <label>Rol de usuario<select name="tipo"><option value="AGRICULTOR">Agricultor</option><option value="COMPRADOR">Comprador</option></select></label>
+            <label data-farmer>Municipio<input name="ubicacion_valle" maxlength="80"></label>
+            <label data-buyer hidden>Tipo de comercio<input name="tipoComercio" maxlength="80"></label>
+            <label>Correo<input name="correo" type="email" maxlength="254" required autocomplete="email"></label>
+            <label>Contraseña<input name="contrasena" type="password" minlength="10" maxlength="72" required autocomplete="new-password"></label>
+            <button>Registrarme</button>
+          </form>
+          <a id="login-link" class="auth-switch" href="#acceso-seccion">¿Ya tienes cuenta? Iniciar sesión</a>
+        </details>
       </div>
       <div class="home-shortcuts">
         <p>✳ &nbsp;Hecho aquí. Crece aquí.<small>Una red que acerca quienes cultivan y quienes compran local.</small></p>

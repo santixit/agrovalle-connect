@@ -10,17 +10,18 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   const productName = `Mango E2E ${suffix}`;
   const farmName = `Finca E2E ${suffix}`;
 
-  await page.goto('/#catalogo-seccion');
-  await expect(page).toHaveURL(/#acceso-seccion$/);
-  await expect(page.locator('body')).toHaveAttribute('data-view', 'ingreso');
-  await expect(page.locator('header')).toBeHidden();
-  await expect(page.locator('#inicio-seccion')).toBeHidden();
+  await page.goto('/');
+  await expect(page.locator('header')).toBeVisible();
+  await expect(page.locator('#inicio-seccion')).toBeVisible();
+  await expect(page.locator('#catalogo-seccion')).toBeVisible();
+  await expect(page.locator('#catalog-search-form')).toHaveCount(0);
+  await expect(page.locator('header nav a')).toHaveCount(0);
   const openRegistration = async () => {
     await page.locator('#register-link').click();
   };
   await openRegistration();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'registro');
-  await expect(page.locator('header')).toBeHidden();
+  await expect(page.locator('header')).toBeVisible();
   await expect(page.locator('#login-form')).toBeHidden();
   await expect(page.locator('#registro-form')).toBeVisible();
   await page.locator('#registro-form [name="nombre"]').fill(`Agricultor ${suffix}`);
@@ -38,7 +39,6 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await page.locator('#login-form button').click();
   await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como AGRICULTOR.');
   await expect(page.locator('#inicio-seccion')).toBeHidden();
-  await expect(page.locator('#nav-home-link')).toBeHidden();
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
   await expect(page.locator('#farmer-publish-view')).toBeHidden();
   await page.locator('#agricultor-panel [data-dashboard-action="fincas"]').click();
@@ -84,7 +84,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await page.locator('#login-form [name="contrasena"]').fill(password);
   await page.locator('#login-form button').click();
   await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como COMPRADOR.');
-  await expect(page.locator('#inicio-seccion')).toBeHidden();
+  await expect(page.locator('#inicio-seccion')).toBeVisible();
 
   const offer = page.locator('#catalogo article').filter({ hasText: productName });
   await expect(offer).toBeVisible();
@@ -93,13 +93,13 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await contactForm.locator('[name="mensaje"]').fill('¿Tiene disponibilidad para esta semana?');
   await contactForm.getByRole('button', { name: 'Enviar mensaje' }).click();
   await expect(contactForm).toContainText('Mi cuenta');
-  await page.locator('#nav-account-link').click();
+  await page.locator('#session-account-link').click();
   await page.locator('#ver-contactos').click();
   await page.getByRole('button', { name: 'Abrir conversación' }).click();
   await page.locator('#buyer-chat-form [name="mensaje"]').fill('Quedo atento, gracias.');
   await page.locator('#buyer-chat-form button').click();
   await expect(page.locator('#buyer-chat-messages')).toContainText('Quedo atento, gracias.');
-  await page.locator('header nav a[href="#catalogo-seccion"]').click();
+  await page.locator('.brand').click();
   await offer.getByRole('button', { name: 'Reservar' }).click();
   const reservationForm = offer.locator('.product-action-form');
   await reservationForm.locator('[name="cantidad"]').fill('101');
@@ -110,7 +110,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
     .toContainText('49 kg disponibles');
 
   await page.reload();
-  await expect(page.locator('body')).toHaveAttribute('data-view', 'ingreso');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'inicio');
   await page.locator('#login-form [name="correo"]').fill(farmerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
   await page.locator('#login-form button').click();
