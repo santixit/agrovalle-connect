@@ -49,7 +49,7 @@ public class PedidoWorkflowService {
 
   /** Registra el paso a despacho tras validar el estado actual del pedido. */
   @Transactional
-  public void enviarADespacho(Pedido pedido) {
+  public void iniciarDespacho(Pedido pedido) {
     if (pedido.getEstado() != EstadoPedido.CONFIRMADO
         && pedido.getEstado() != EstadoPedido.PREPARANDO) {
       throw new TransicionPedidoInvalidaException();
@@ -59,7 +59,7 @@ public class PedidoWorkflowService {
 
   /** Registra la salida a ruta de un pedido en despacho. */
   @Transactional
-  public void salirARuta(Pedido pedido) {
+  public void registrarSalidaEnRuta(Pedido pedido) {
     if (pedido.getEstado() != EstadoPedido.EN_DESPACHO) {
       throw new TransicionPedidoInvalidaException();
     }

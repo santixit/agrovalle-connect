@@ -54,7 +54,7 @@ public class DespachoService {
         .reduce(BigDecimal.ZERO, BigDecimal::add);
     String municipioDestino = request.municipioDestino().trim();
     BigDecimal costoFlete = calculadorFleteService.calcular(municipioDestino, pesoTotalKg);
-    workflowService.enviarADespacho(pedido);
+    workflowService.iniciarDespacho(pedido);
     Despacho despacho = despachoRepository.save(new Despacho(pedido,
         request.fechaProgramada(), request.franjaHoraria().trim(), request.ruta(),
         municipioDestino, pesoTotalKg, costoFlete));
@@ -100,7 +100,7 @@ public class DespachoService {
     Despacho despacho = despachoRepository.findByPedido_Id(pedidoId)
         .orElseThrow(() -> new PedidoNoEncontradoException(pedidoId));
     despacho.marcarEnRuta();
-    workflowService.salirARuta(pedido);
+    workflowService.registrarSalidaEnRuta(pedido);
     return DespachoResponse.from(despachoRepository.save(despacho));
   }
 }

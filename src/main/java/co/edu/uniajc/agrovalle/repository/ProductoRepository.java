@@ -53,7 +53,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
       + "left join parcela.finca finca where p.activo = true "
       + "and lower(coalesce(finca.municipio, u.municipioSinFinca)) = lower(:municipio) "
       + "and lower(p.categoria) = lower(:categoria)")
-  List<Producto> buscarActivosPorMunicipioYCategoria(
+  List<Producto> buscarActivosDeCategoriaEnMunicipio(
       @Param("municipio") String municipio,
       @Param("categoria") String categoria);
 

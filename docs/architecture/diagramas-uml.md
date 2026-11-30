@@ -102,7 +102,7 @@ flowchart LR
   PR -->|"7 validar propietario y estado"| S
   S -->|"8 calcular(municipio, peso)"| F[":CalculadorFleteService / Strategy"]
   F -->|"9 costo de flete"| S
-  S -->|"10 enviarADespacho(pedido)"| W[":PedidoWorkflowService"]
+  S -->|"10 iniciarDespacho(pedido)"| W[":PedidoWorkflowService"]
   S -->|"11 save(despacho)"| DR[":DespachoRepository"]
   DR -->|"12 INSERT despacho"| DB
   DB -->|"13 Despacho persistido"| DR
