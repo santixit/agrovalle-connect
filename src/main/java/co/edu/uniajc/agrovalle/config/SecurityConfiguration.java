@@ -119,7 +119,8 @@ public class SecurityConfiguration {
         .requestMatchers("/api/v1/fincas/**").hasAuthority("SCOPE_AGRICULTOR")
         .requestMatchers(HttpMethod.POST,
           "/api/v1/auth/register/comprador").permitAll()
-        .requestMatchers("/api/v1/auth/**", "/api/v1/health", "/api/v1/productores/**",
+        .requestMatchers("/api/v1/auth/**", "/api/v1/health", "/api/v1/estado",
+            "/api/v1/productores/**",
           "/api/v1/productos/**", "/api/v1/precios/**").permitAll();
   }
 

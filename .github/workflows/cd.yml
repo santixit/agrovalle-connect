@@ -1,4 +1,4 @@
-name: Continuous Delivery to staging
+name: Continuous Delivery
 
 on:
   workflow_call:
@@ -79,5 +79,39 @@ jobs:
             echo "Waiting for the deployment to apply Flyway migrations (attempt $attempt/30)."
             sleep 10
           done
-          echo "Staging database did not reach Flyway version 7 within five minutes."
+          echo "Staging database did not reach the version expected by the smoke test."
+          exit 1
+
+  production:
+    name: Deploy and verify production
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - name: Deploy the tested commit and verify its public status
+        env:
+          DEPLOY_HOOK: ${{ secrets.PRODUCTION_DEPLOY_HOOK }}
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOOK:?Configure PRODUCTION_DEPLOY_HOOK in the production environment}"
+          : "${PRODUCTION_URL:?Configure PRODUCTION_URL in the production environment}"
+          [[ "$PRODUCTION_URL" == https://* ]]
+          curl --fail --silent --show-error --max-time 30 --output /dev/null \
+            --request POST "${DEPLOY_HOOK}&ref=${GITHUB_SHA}"
+          for attempt in $(seq 1 60); do
+            if code=$(curl --silent --max-time 8 --output estado.json --write-out '%{http_code}' \
+                "${PRODUCTION_URL%/}/api/v1/estado") && [[ "$code" == 200 ]] && \
+                jq -e --arg sha "$GITHUB_SHA" \
+                  '.status == "UP" and .service == "agrovalle-connect" and .revision == $sha' \
+                  estado.json >/dev/null; then
+              echo "Production returned HTTP 200 for revision $GITHUB_SHA."
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "Production did not serve the tested revision in time."
           exit 1

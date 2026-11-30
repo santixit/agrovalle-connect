@@ -64,7 +64,7 @@ jobs:
           if-no-files-found: ignore
 
   deploy-staging:
-    name: Deploy and verify staging
+    name: Deploy and verify environments
     needs: quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/cd.yml
