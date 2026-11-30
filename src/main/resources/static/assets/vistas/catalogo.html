@@ -1,19 +1,36 @@
     <section id="catalogo-seccion" aria-labelledby="catalogo-titulo">
       <div class="catalog-heading">
         <div>
-          <h2 id="catalogo-titulo">Cosechas recientes</h2>
-          <p class="section-intro">Cosechas frescas de productores del Valle del Cauca.</p>
+          <p class="eyebrow">DIRECTO DE PRODUCTORES LOCALES</p>
+          <h2 id="catalogo-titulo">Cosechas frescas del Valle</h2>
+          <p class="section-intro">Encuentra productos de temporada y sigue tus compras desde aquí.</p>
         </div>
+        <nav class="buyer-catalog-actions" aria-label="Accesos del comprador">
+          <a id="buyer-orders-link" href="#cuenta-panel" hidden>Mis compras</a>
+          <a id="buyer-favorites-link" href="#cuenta-panel" hidden>Favoritos</a>
+        </nav>
       </div>
+      <section id="buyer-orders-preview" class="buyer-orders-preview" aria-labelledby="buyer-orders-preview-title" hidden>
+        <div class="buyer-orders-heading">
+          <div>
+            <p class="eyebrow">TUS COMPRAS</p>
+            <h3 id="buyer-orders-preview-title">Así va tu pedido</h3>
+            <p class="section-intro">El estado se actualiza cuando el agricultor confirma, prepara o despacha tu reserva.</p>
+          </div>
+          <a id="buyer-orders-all" href="#cuenta-panel" class="buyer-orders-all">Ver todos mis pedidos</a>
+        </div>
+        <p id="buyer-orders-status" class="status" role="status" aria-live="polite"></p>
+        <div id="buyer-orders-list" class="buyer-orders-list"></div>
+      </section>
       <div class="catalog-layout">
         <aside class="catalog-filters" aria-label="Filtros de cosechas">
-          <h3>Filtros</h3>
+          <h3>Encuentra tu cosecha</h3>
           <form id="buscar-form" class="filters">
             <label>Municipio<input name="municipio" maxlength="80" placeholder="Todos los municipios"></label>
             <label>Productor o comerciante<input name="productor" maxlength="120" placeholder="Todos"></label>
             <label>Categoría<input name="categoria" maxlength="80" placeholder="Todas las categorías"></label>
-            <button>Aplicar filtros</button>
-            <button type="button" id="limpiar" class="secondary">Ver todo</button>
+            <button>Buscar cosechas</button>
+            <button type="button" id="limpiar" class="secondary">Quitar filtros</button>
           </form>
         </aside>
         <div class="catalog-results">
