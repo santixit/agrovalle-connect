@@ -3,9 +3,10 @@
 ## Archivo disponible
 
 - [Resultado Maven comunicado el 2026-11-19](resultado-maven-2026-11-19.md): transcripción de 37 pruebas ejecutadas, 0 fallos, 0 errores y 0 omitidas.
+- [Recorrido API de staging del 2026-11-30](demo-staging-2026-11-30.md): finca, cosecha, reserva, despacho, entrega y trazabilidad con datos sintéticos.
 
-Ese resultado corresponde a una ejecución local compartida por el usuario. La CI de main y la readiness técnica de staging se acreditan por separado en el [workflow integrado](https://github.com/santixit/agrovalle-connect/actions/runs/44596816750), que pasó Build/tests/Checkstyle/JaCoCo/E2E y las comprobaciones de base de datos. Ninguno de esos resultados equivale a la demo funcional ni a la aceptación de las historias.
+Ese resultado corresponde a una ejecución local compartida por el usuario. La CI y el despliegue de la revisión final se acreditan en el [workflow integrado](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190), que pasó Build/tests/Checkstyle/JaCoCo/E2E, readiness de staging y verificación de producción. El recorrido técnico de staging no equivale a la demo en vivo en producción ni a la aceptación del PO.
 
-## Archivos por agregar al realizar la demo
+## Evidencia que aún falta
 
-El [guion de demo](../demo-runbook.md) define capturas con datos sintéticos para HU-06, HU-02, HU-10 y HU-09. Cuando se realice el recorrido, guardar aquí, por cada flujo, una captura del método/ruta, el código HTTP, la respuesta y el resultado visible. Añadir también el commit, ambiente y fecha observados. Los nombres previstos están en el guion; no se crean capturas vacías ni se marca la demo como hecha antes de ejecutarla.
+Falta la evidencia de la sustentación en vivo de 15 minutos sobre producción y la decisión del Product Owner por HU. No se marca como hecha con base en la prueba técnica de staging.

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+  <title id="title">CFD parcial a partir de snapshots del tablero</title>
+  <desc id="desc">Tres observaciones del tablero: 17 y 19 de octubre y 30 de noviembre de 2026. No representa los movimientos diarios entre fechas.</desc>
+  <rect width="920" height="500" fill="#fffdf8"/>
+  <text x="72" y="42" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173f31">Flujo acumulado · snapshots disponibles</text>
+  <text x="72" y="68" font-family="Arial, sans-serif" font-size="13" fill="#5b665f">Issues por columna · observaciones aisladas; no hay historial diario de transiciones</text>
+  <g stroke="#ded8c7" stroke-width="1">
+    <line x1="120" y1="380" x2="840" y2="380"/><line x1="120" y1="294" x2="840" y2="294"/>
+    <line x1="120" y1="209" x2="840" y2="209"/><line x1="120" y1="123" x2="840" y2="123"/>
+    <line x1="120" y1="80" x2="840" y2="80"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#59635d" text-anchor="end">
+    <text x="108" y="384">0</text><text x="108" y="298">10</text><text x="108" y="213">20</text>
+    <text x="108" y="127">30</text><text x="108" y="84">35</text>
+  </g>
+  <g stroke="#fffdf8" stroke-width="2">
+    <polygon points="120,276 480,276 840,80 840,380 480,380 120,380" fill="#1c7657" opacity=".88"/>
+    <polygon points="120,259 480,259 840,80 840,80 480,276 120,276" fill="#c77b39" opacity=".88"/>
+    <polygon points="120,123 480,114 840,80 840,80 480,259 120,259" fill="#6d9b78" opacity=".88"/>
+  </g>
+  <g stroke="#fffdf8" stroke-width="2" fill="none">
+    <polyline points="120,123 480,114 840,80" stroke="#285743" stroke-width="3"/>
+    <polyline points="120,259 480,259 840,80" stroke="#b96e32" stroke-width="3"/>
+    <polyline points="120,276 480,276 840,380" stroke="#12634c" stroke-width="3"/>
+  </g>
+  <g fill="#173f31" stroke="#fffdf8" stroke-width="2">
+    <circle cx="120" cy="123" r="5"/><circle cx="480" cy="114" r="5"/><circle cx="840" cy="80" r="5"/>
+    <circle cx="120" cy="259" r="5"/><circle cx="480" cy="259" r="5"/><circle cx="840" cy="80" r="5"/>
+    <circle cx="120" cy="276" r="5"/><circle cx="480" cy="276" r="5"/><circle cx="840" cy="380" r="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#59635d" text-anchor="middle">
+    <text x="120" y="408">17 oct.</text><text x="480" y="408">19 oct.</text><text x="840" y="408">30 nov.</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#35443b">
+    <rect x="120" y="439" width="14" height="14" rx="2" fill="#1c7657"/><text x="141" y="451">Done</text>
+    <rect x="215" y="439" width="14" height="14" rx="2" fill="#c77b39"/><text x="236" y="451">Code Review / Testing</text>
+    <rect x="400" y="439" width="14" height="14" rx="2" fill="#6d9b78"/><text x="421" y="451">Product Backlog</text>
+    <text x="600" y="451">Sprint Backlog e In Progress: 0 en los 3 snapshots</text>
+  </g>
+</svg>

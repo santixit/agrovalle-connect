@@ -1,6 +1,6 @@
 # Sprint 3
 
-**Estado documentado al 2026-11-25: en validación.** La suite Maven reportada pasó con 37 pruebas y el [workflow de main](https://github.com/santixit/agrovalle-connect/actions/runs/44596816750) aprobó CI y verificación técnica de staging. El sprint sigue abierto hasta guardar evidencia de la demo funcional de HU-02, HU-06, HU-09 y HU-10 y registrar la decisión del Product Owner para cada una.
+**Estado al 2026-11-30: en validación.** El tag `v3.0.0-final` apunta al commit `644a9cd`, cuya [CI y despliegues](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190) pasaron. El recorrido API de las historias se verificó en staging con datos sintéticos; la [evidencia](evidencias/demo-staging-2026-11-30.md) no sustituye la demo en vivo en producción ni la decisión del Product Owner por historia.
 
 | Documento | Propósito |
 |---|---|
@@ -11,4 +11,4 @@
 | [Retrospective](retrospective.md) | Análisis del avance y acciones verificables. |
 | [Evidencias](evidencias/) | Resultado Maven comunicado y carpeta destino para evidencias de demo/aceptación. |
 
-No hay que registrar como completada una demo, verificación de staging o aceptación que no se haya observado y guardado.
+No registrar como completadas la demo en vivo o la aceptación funcional del PO hasta que se hayan observado y guardado.
