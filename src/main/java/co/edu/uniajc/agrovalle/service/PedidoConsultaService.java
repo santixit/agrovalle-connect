@@ -22,10 +22,11 @@ public class PedidoConsultaService {
         .map(PedidoResumenResponse::from).toList();
   }
 
-  /** Recupera los pedidos en los estados que debe atender el agricultor identificado. */
+  /** Recupera las reservas activas y entregas del agricultor autenticado. */
   public List<PedidoResumenResponse> consultarPendientesAgricultor(Long usuarioId) {
     return pedidoRepository.buscarParaAgricultor(usuarioId, List.of(
-        EstadoPedido.PENDIENTE, EstadoPedido.CONFIRMADO, EstadoPedido.EN_DESPACHO)).stream()
+        EstadoPedido.PENDIENTE, EstadoPedido.CONFIRMADO, EstadoPedido.PREPARANDO,
+        EstadoPedido.EN_DESPACHO, EstadoPedido.EN_RUTA, EstadoPedido.ENTREGADO)).stream()
         .map(PedidoResumenResponse::from).toList();
   }
 }

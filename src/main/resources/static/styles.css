@@ -233,8 +233,14 @@ summary { cursor: pointer; color: var(--forest); font-weight: 700; }
 .dashboard-sidebar h2 { margin-bottom: .6rem; font: 600 1.25rem Georgia, serif; }
 .dashboard-sidebar a { padding: .62rem .7rem; border-radius: 8px; color: var(--ink); font-size: .87rem; text-decoration: none; }
 .dashboard-sidebar a:hover, .dashboard-sidebar a:focus-visible { background: #edf0e4; color: var(--forest); }
+.dashboard-sidebar > button { width: 100%; min-height: 2.6rem; padding: .62rem .7rem; border-color: transparent; background: transparent; color: var(--ink); font-size: .87rem; font-weight: 500; text-align: left; }
+.dashboard-sidebar > button:hover, .dashboard-sidebar > button:focus-visible { border-color: var(--line); background: #edf0e4; color: var(--forest); }
 .dashboard-content { display: grid; align-content: start; gap: .9rem; min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--cream-light); box-shadow: var(--shadow); }
 .dashboard-content > h2 { margin: 0; font: 600 clamp(1.5rem, 3vw, 2rem) Georgia, serif; }
+body[data-role="COMPRADOR"] #cuenta-panel { display: grid; grid-template-columns: minmax(195px, .28fr) minmax(0, 1fr); align-items: start; gap: 1rem; padding: 0; border: 0; background: transparent; box-shadow: none; }
+body[data-role="COMPRADOR"] #cuenta-panel .dashboard-content { min-height: 22rem; }
+body[data-role="COMPRADOR"] #actividad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; gap: .75rem; }
+body[data-role="COMPRADOR"] #actividad:empty { display: block; }
 .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 .metric-grid-small { margin-top: -.2rem; }
 .metric-card { display: grid; align-content: center; min-width: 0; min-height: 6.5rem; padding: .8rem; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
@@ -323,6 +329,9 @@ body[data-view="registro"] #registro-details { display: block; margin: 0; paddin
 }
 
 @media (max-width: 760px) {
+  body[data-role="COMPRADOR"] #cuenta-panel { grid-template-columns: 1fr; }
+  body[data-role="COMPRADOR"] #cuenta-panel .dashboard-sidebar { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-role="COMPRADOR"] #cuenta-panel .dashboard-sidebar h2 { grid-column: 1 / -1; }
   body[data-role="AGRICULTOR"] #agricultor-panel { grid-template-columns: 1fr; }
   body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-sidebar,
   body[data-role="AGRICULTOR"] #agricultor-panel .dashboard-content,

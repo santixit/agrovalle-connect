@@ -7,7 +7,7 @@
           <a id="farmer-products-link" href="#farmer-products-view" data-dashboard-action="productos">Mis cosechas</a>
           <a href="#farmer-farms-view" data-dashboard-action="fincas">Mis fincas</a>
           <a id="farmer-orders-link" href="#farmer-orders-view" data-dashboard-action="pedidos">Reservas y pedidos</a>
-          <a href="#farmer-orders-view" data-dashboard-action="pedidos">Despachos y entregas</a>
+          <a id="farmer-deliveries-link" href="#farmer-deliveries-view" data-dashboard-action="despachos">Despachos y entregas</a>
           <a href="#catalogo-seccion" data-dashboard-action="catalogo">Ofertas y catálogo</a>
         </aside>
         <div class="dashboard-content" id="farmer-dashboard" data-farmer-view="resumen">
@@ -85,8 +85,13 @@
         <div id="farmer-products-list" class="row"></div>
       </section>
       <section id="farmer-orders-view" class="farmer-activity-view" data-farmer-view="pedidos" hidden>
-        <h2>Reservas y despachos</h2>
+        <h2>Reservas y pedidos</h2>
         <p id="farmer-orders-status" class="status" role="status"></p>
         <div id="farmer-orders-list" class="row"></div>
+      </section>
+      <section id="farmer-deliveries-view" class="farmer-activity-view" data-farmer-view="despachos" hidden>
+        <h2>Despachos y entregas</h2>
+        <p id="farmer-deliveries-status" class="status" role="status"></p>
+        <div id="farmer-deliveries-list" class="row"></div>
       </section>
     </section>

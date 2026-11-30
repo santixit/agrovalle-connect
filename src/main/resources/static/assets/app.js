@@ -165,16 +165,18 @@ function iniciarAgroValle() {
           request('/contactos/mias'), request('/productos/mias'), request('/reservas/pendientes')
         ]);
         const contacts = messages.length;
-        const active = orders.length;
-        const pending = orders.filter((item) => item.estado === 'PENDIENTE' || item.estado === 'CONFIRMADO').length;
-        const inCourse = orders.filter((item) => item.estado === 'EN_DESPACHO').length;
+        const activeOrders = orders.filter((item) => item.estado !== 'ENTREGADO');
+        const active = activeOrders.length;
+        const pending = orders.filter((item) => ['PENDIENTE', 'CONFIRMADO', 'PREPARANDO'].includes(item.estado)).length;
+        const inCourse = orders.filter((item) => ['EN_DESPACHO', 'EN_RUTA'].includes(item.estado)).length;
+        const delivered = orders.filter((item) => item.estado === 'ENTREGADO').length;
         byId('farmer-contact-count').textContent = String(contacts);
         byId('farmer-product-count').textContent = String(products.length);
         byId('farmer-order-count').textContent = String(active);
         byId('farmer-delivery-count').textContent = String(inCourse);
         byId('farmer-pending-count').textContent = String(pending);
         byId('farmer-course-count').textContent = String(inCourse);
-        byId('farmer-delivered-count').textContent = '—';
+        byId('farmer-delivered-count').textContent = String(delivered);
       } catch (error) { tell('farmer-dashboard-status', error.message); }
     }
     byId('login-form').addEventListener('submit', async (event) => {
@@ -562,14 +564,43 @@ function iniciarAgroValle() {
       window.catalogSearchTimer = window.setTimeout(buscar, 250);
     });
     byId('limpiar').addEventListener('click', () => { byId('buscar-form').reset(); buscar(); });
-    byId('ver-favoritos').addEventListener('click', async () => {
+    async function cargarFavoritos() {
       vistaActividad = 'favoritos';
-      try { const items = await request('/favoritos'); byId('actividad').replaceChildren(...items.map((f) => { const p = document.createElement('p'); p.textContent = `${f.nombre} · ${f.categoria} · ${f.municipio}`; return p; })); }
-      catch (error) { tell('actividad-status', error.message); }
-    });
+      byId('actividad-titulo').textContent = 'Mis favoritos';
+      byId('buyer-chat-view').hidden = true;
+      try {
+        const items = await request('/favoritos');
+        const cards = items.map((favorite) => {
+          const card = document.createElement('article'); card.className = 'card';
+          const title = document.createElement('h3'); title.textContent = favorite.nombre;
+          const details = document.createElement('p'); details.textContent = `${favorite.categoria} · ${favorite.municipio}`;
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary';
+          remove.textContent = 'Quitar de favoritos';
+          remove.addEventListener('click', async () => {
+            remove.disabled = true;
+            try {
+              await request(`/favoritos/${favorite.productoId}`, { method: 'DELETE' });
+              tell('actividad-status', 'Cosecha retirada de tus favoritos.');
+              await cargarFavoritos();
+            } catch (error) { remove.disabled = false; tell('actividad-status', error.message); }
+          });
+          card.append(title, details, remove); return card;
+        });
+        byId('actividad').replaceChildren(...cards);
+        tell('actividad-status', items.length ? `${items.length} cosecha(s) guardada(s).` : 'Aún no guardas cosechas favoritas. Puedes agregarlas desde el catálogo.');
+      } catch (error) { tell('actividad-status', error.message); }
+    }
+    byId('ver-favoritos').addEventListener('click', cargarFavoritos);
     byId('ver-notificaciones').addEventListener('click', async () => {
       vistaActividad = 'notificaciones';
-      try { const items = await request('/notificaciones/mias'); byId('actividad').replaceChildren(...items.map((n) => { const p = document.createElement('p'); p.textContent = n.mensaje; return p; })); }
+      byId('actividad-titulo').textContent = 'Notificaciones';
+      byId('buyer-chat-view').hidden = true;
+      try {
+        const items = await request('/notificaciones/mias');
+        const cards = items.map((n) => { const card = document.createElement('article'); card.className = 'card'; const p = document.createElement('p'); p.textContent = n.mensaje; card.append(p); return card; });
+        byId('actividad').replaceChildren(...cards);
+        tell('actividad-status', items.length ? `${items.length} notificación(es).` : 'No tienes notificaciones nuevas.');
+      }
       catch (error) { tell('actividad-status', error.message); }
     });
     function cambiarVistaAgricultor(vista) {
@@ -626,6 +657,10 @@ function iniciarAgroValle() {
     }
     async function cargarContactos() {
       vistaActividad = 'contactos';
+      if (rol === 'COMPRADOR') {
+        byId('actividad-titulo').textContent = 'Conversaciones';
+        byId('buyer-chat-view').hidden = true;
+      }
       try {
         const items = await request('/contactos/mias');
         const cards = items.map((item) => {
@@ -694,14 +729,21 @@ function iniciarAgroValle() {
     }
     byId('farmer-chat-form').addEventListener('submit', enviarMensajeChat);
     byId('buyer-chat-form').addEventListener('submit', enviarMensajeChat);
-    async function cargarPedidos() {
-      vistaActividad = 'pedidos';
-      if (rol === 'AGRICULTOR') cambiarVistaAgricultor('pedidos');
-      const statusId = rol === 'AGRICULTOR' ? 'farmer-orders-status' : 'actividad-status';
-      const listId = rol === 'AGRICULTOR' ? 'farmer-orders-list' : 'actividad';
+    async function cargarPedidos(vista = 'pedidos') {
+      vistaActividad = rol === 'AGRICULTOR' ? vista : 'pedidos';
+      if (rol === 'AGRICULTOR') cambiarVistaAgricultor(vista);
+      const entregas = rol === 'AGRICULTOR' && vista === 'despachos';
+      const statusId = rol === 'AGRICULTOR' ? (entregas ? 'farmer-deliveries-status' : 'farmer-orders-status') : 'actividad-status';
+      const listId = rol === 'AGRICULTOR' ? (entregas ? 'farmer-deliveries-list' : 'farmer-orders-list') : 'actividad';
+      if (rol === 'COMPRADOR') {
+        byId('actividad-titulo').textContent = 'Reservas y pedidos';
+        byId('buyer-chat-view').hidden = true;
+      }
       try {
         const path = rol === 'AGRICULTOR' ? '/reservas/pendientes' : '/reservas/mias';
-        const orders = await request(path);
+        const result = await request(path);
+        const visibleStates = entregas ? ['EN_DESPACHO', 'EN_RUTA', 'ENTREGADO'] : ['PENDIENTE', 'CONFIRMADO', 'PREPARANDO'];
+        const orders = rol === 'AGRICULTOR' ? result.filter((order) => visibleStates.includes(order.estado)) : result;
         const cards = orders.map((order) => {
           const card = document.createElement('article'); card.className = 'card';
           const title = document.createElement('h3'); title.textContent = `Pedido #${order.id} · ${order.estado}`;
@@ -716,11 +758,11 @@ function iniciarAgroValle() {
           const actions = document.createElement('div'); actions.className = 'actions';
           if (rol === 'AGRICULTOR' && order.estado === 'PENDIENTE') {
             const button = document.createElement('button'); button.textContent = 'Confirmar reserva';
-            button.onclick = async () => { try { await request(`/reservas/${order.id}/confirmar`, { method: 'POST' }); tell(statusId, 'Reserva confirmada.'); await cargarPedidos(); } catch (error) { tell(statusId, error.message); } };
+            button.onclick = async () => { try { await request(`/reservas/${order.id}/confirmar`, { method: 'POST' }); tell(statusId, 'Reserva confirmada.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'CONFIRMADO') {
             const button = document.createElement('button'); button.textContent = 'Iniciar preparación';
-            button.onclick = async () => { try { await request(`/reservas/${order.id}/preparar`, { method: 'POST' }); tell(statusId, 'Preparación iniciada.'); await cargarPedidos(); } catch (error) { tell(statusId, error.message); } };
+            button.onclick = async () => { try { await request(`/reservas/${order.id}/preparar`, { method: 'POST' }); tell(statusId, 'Preparación iniciada.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'PREPARANDO') {
             const button = document.createElement('button'); button.textContent = 'Programar despacho';
@@ -729,16 +771,16 @@ function iniciarAgroValle() {
               const fecha = prompt('Fecha (AAAA-MM-DD):', today); if (!fecha) return;
               const franjaHoraria = prompt('Franja horaria:'); if (!franjaHoraria) return;
               const ruta = prompt('Ruta (opcional):') || '';
-              try { await request('/despachos', { method: 'POST', body: JSON.stringify({ pedidoId: order.id, fecha_programada: fecha, franjaHoraria, ruta }) }); tell(statusId, 'Despacho programado.'); await cargarPedidos(); } catch (error) { tell(statusId, error.message); }
+              try { await request('/despachos', { method: 'POST', body: JSON.stringify({ pedidoId: order.id, fecha_programada: fecha, franjaHoraria, ruta }) }); tell(statusId, 'Despacho programado.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); }
             };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'EN_DESPACHO') {
             const button = document.createElement('button'); button.textContent = 'Marcar salida a ruta';
-            button.onclick = async () => { try { await request(`/despachos/${order.id}/en-ruta`, { method: 'PATCH' }); tell(statusId, 'Salida a ruta registrada.'); await cargarPedidos(); } catch (error) { tell(statusId, error.message); } };
+            button.onclick = async () => { try { await request(`/despachos/${order.id}/en-ruta`, { method: 'PATCH' }); tell(statusId, 'Salida a ruta registrada.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'EN_RUTA') {
             const button = document.createElement('button'); button.textContent = 'Marcar entrega completada';
-            button.onclick = async () => { try { await request(`/despachos/${order.id}/entregado`, { method: 'PATCH' }); tell(statusId, 'Entrega registrada y precio agregado a las estadísticas.'); await cargarPedidos(); } catch (error) { tell(statusId, error.message); } };
+            button.onclick = async () => { try { await request(`/despachos/${order.id}/entregado`, { method: 'PATCH' }); tell(statusId, 'Entrega registrada y precio agregado a las estadísticas.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'COMPRADOR') {
             const button = document.createElement('button'); button.className = 'secondary'; button.textContent = 'Ver trazabilidad';
@@ -748,11 +790,11 @@ function iniciarAgroValle() {
           card.append(actions); return card;
         });
         byId(listId).replaceChildren(...cards);
-        if (orders.length === 0) tell(statusId, 'Aún no hay reservas o pedidos. Cuando hagas una reserva aparecerá aquí.');
+        if (orders.length === 0) tell(statusId, entregas ? 'Aún no hay despachos programados ni entregas en curso.' : 'Aún no hay reservas pendientes. Cuando un comprador reserve una cosecha aparecerá aquí.');
         else tell(statusId, `${orders.length} pedido(s) encontrado(s).`);
       } catch (error) { tell(statusId, error.message); }
     }
-    byId('ver-pedidos').addEventListener('click', cargarPedidos);
+    byId('ver-pedidos').addEventListener('click', () => cargarPedidos('pedidos'));
     byId('ver-contactos').addEventListener('click', cargarContactos);
     window.setInterval(() => {
       if (token && rol === 'COMPRADOR' && vistaActividad === 'pedidos') cargarPedidos();
@@ -789,7 +831,7 @@ function iniciarAgroValle() {
       const action = link.dataset.dashboardAction;
       if (action === 'contactos') await cargarContactos();
       else if (action === 'productos') await cargarProductosAgricultor();
-      else if (action === 'pedidos') await cargarPedidos();
+      else if (action === 'pedidos' || action === 'despachos') await cargarPedidos(action);
       else if (['resumen', 'publicar', 'fincas'].includes(action)) cambiarVistaAgricultor(action);
       else if (action === 'catalogo') {
         window.location.hash = '#catalogo-seccion';
