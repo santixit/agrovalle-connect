@@ -11,12 +11,17 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Gestiona las parcelas de una finca y la consulta de parcelas bajo responsabilidad del
+ * agricultor.
+ */
 @Service
 public class ParcelaService {
   private final AgricultorRepository agricultorRepository;
   private final FincaRepository fincaRepository;
   private final ParcelaRepository parcelaRepository;
 
+  /** Reúne los repositorios necesarios para comprobar la finca, el responsable y el código. */
   public ParcelaService(AgricultorRepository agricultorRepository,
       FincaRepository fincaRepository, ParcelaRepository parcelaRepository) {
     this.agricultorRepository = agricultorRepository;
@@ -24,6 +29,7 @@ public class ParcelaService {
     this.parcelaRepository = parcelaRepository;
   }
 
+  /** Lista las parcelas cuyo responsable actual corresponde al usuario indicado. */
   @Transactional(readOnly = true)
   public List<ParcelaResponse> mias(Long usuarioId) {
     return parcelaRepository
@@ -31,6 +37,9 @@ public class ParcelaService {
         .stream().map(ParcelaResponse::from).toList();
   }
 
+  /**
+   * Comprueba la titularidad de la finca y registra una parcela con código único dentro de ella.
+   */
   @Transactional
   public ParcelaResponse crear(Long usuarioId, Long fincaId, RegistroParcelaRequest request) {
     Agricultor agricultor = agricultorRepository.findByUsuario_Id(usuarioId)

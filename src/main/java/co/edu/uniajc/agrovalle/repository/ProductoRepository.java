@@ -1,15 +1,16 @@
 package co.edu.uniajc.agrovalle.repository;
 
 import co.edu.uniajc.agrovalle.domain.Producto;
+import jakarta.persistence.LockModeType;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import java.time.LocalDateTime;
-import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.data.jpa.repository.JpaRepository;
 
+/** Consulta el catálogo y permite bloquear ofertas al actualizar sus existencias. */
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
   @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -52,7 +53,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
       + "left join parcela.finca finca where p.activo = true "
       + "and lower(coalesce(finca.municipio, u.municipioSinFinca)) = lower(:municipio) "
       + "and lower(p.categoria) = lower(:categoria)")
-  List<Producto> buscarActivosPorMunicipioYCategoria(
+  List<Producto> buscarActivosDeCategoriaEnMunicipio(
       @Param("municipio") String municipio,
       @Param("categoria") String categoria);
 

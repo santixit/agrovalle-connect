@@ -10,12 +10,14 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Valida las transiciones de un pedido y registra los eventos asociados al cambio. */
 @Service
 public class PedidoWorkflowService {
   private final PedidoRepository pedidoRepository;
   private final EventoTrazabilidadRepository eventoRepository;
   private final ApplicationEventPublisher eventPublisher;
 
+  /** Conecta la persistencia del pedido con su historial y la publicación de eventos. */
   public PedidoWorkflowService(PedidoRepository pedidoRepository,
       EventoTrazabilidadRepository eventoRepository, ApplicationEventPublisher eventPublisher) {
     this.pedidoRepository = pedidoRepository;
@@ -23,6 +25,7 @@ public class PedidoWorkflowService {
     this.eventPublisher = eventPublisher;
   }
 
+  /** Confirma la reserva tras comprobar el estado y el agricultor al que pertenece. */
   @Transactional
   public void confirmar(Long pedidoId, Long usuarioAgricultorId) {
     Pedido pedido = pedidoRepository.findById(pedidoId)
@@ -33,6 +36,7 @@ public class PedidoWorkflowService {
     actualizar(pedido, EstadoPedido.CONFIRMADO, "Reserva confirmada por el agricultor");
   }
 
+  /** Inicia la preparación del pedido confirmado que corresponde al agricultor. */
   @Transactional
   public void preparar(Long pedidoId, Long usuarioAgricultorId) {
     Pedido pedido = pedidoRepository.findById(pedidoId)
@@ -43,8 +47,9 @@ public class PedidoWorkflowService {
     actualizar(pedido, EstadoPedido.PREPARANDO, "Agricultor inició la preparación del pedido");
   }
 
+  /** Registra el paso a despacho tras validar el estado actual del pedido. */
   @Transactional
-  public void enviarADespacho(Pedido pedido) {
+  public void iniciarDespacho(Pedido pedido) {
     if (pedido.getEstado() != EstadoPedido.CONFIRMADO
         && pedido.getEstado() != EstadoPedido.PREPARANDO) {
       throw new TransicionPedidoInvalidaException();
@@ -52,14 +57,16 @@ public class PedidoWorkflowService {
     actualizar(pedido, EstadoPedido.EN_DESPACHO, "Despacho programado");
   }
 
+  /** Registra la salida a ruta de un pedido en despacho. */
   @Transactional
-  public void salirARuta(Pedido pedido) {
+  public void registrarSalidaEnRuta(Pedido pedido) {
     if (pedido.getEstado() != EstadoPedido.EN_DESPACHO) {
       throw new TransicionPedidoInvalidaException();
     }
     actualizar(pedido, EstadoPedido.EN_RUTA, "El despacho salió a ruta");
   }
 
+  /** Registra la entrega del pedido desde un estado admitido por el flujo. */
   @Transactional
   public void entregar(Pedido pedido) {
     if (pedido.getEstado() != EstadoPedido.EN_DESPACHO

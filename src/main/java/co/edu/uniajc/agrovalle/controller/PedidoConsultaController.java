@@ -3,12 +3,13 @@ package co.edu.uniajc.agrovalle.controller;
 import co.edu.uniajc.agrovalle.api.dto.PedidoResumenResponse;
 import co.edu.uniajc.agrovalle.service.PedidoConsultaService;
 import java.util.List;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Expone los pedidos del comprador y las reservas pendientes del agricultor. */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class PedidoConsultaController {

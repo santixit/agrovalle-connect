@@ -1,14 +1,15 @@
 package co.edu.uniajc.agrovalle.repository;
 
+import co.edu.uniajc.agrovalle.domain.EstadoPedido;
 import co.edu.uniajc.agrovalle.domain.Pedido;
-import java.util.Optional;
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import co.edu.uniajc.agrovalle.domain.EstadoPedido;
 
+/** Consulta pedidos según la identidad del comprador o del agricultor y el estado del pedido. */
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
   Optional<Pedido> findByIdAndComprador_Usuario_Id(Long id, Long usuarioId);
 

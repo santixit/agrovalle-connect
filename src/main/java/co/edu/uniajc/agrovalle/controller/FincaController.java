@@ -1,23 +1,24 @@
 package co.edu.uniajc.agrovalle.controller;
 
 import co.edu.uniajc.agrovalle.api.dto.FincaResponse;
+import co.edu.uniajc.agrovalle.api.dto.ParcelaResponse;
 import co.edu.uniajc.agrovalle.api.dto.RegistroFincaRequest;
+import co.edu.uniajc.agrovalle.api.dto.RegistroParcelaRequest;
 import co.edu.uniajc.agrovalle.service.FincaService;
 import co.edu.uniajc.agrovalle.service.ParcelaService;
-import co.edu.uniajc.agrovalle.api.dto.ParcelaResponse;
-import co.edu.uniajc.agrovalle.api.dto.RegistroParcelaRequest;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Gestiona las fincas del agricultor autenticado y el alta de sus parcelas. */
 @RestController
 @RequestMapping("/api/v1/fincas")
 public class FincaController {
@@ -41,6 +42,7 @@ public class FincaController {
     return fincaService.listar(Long.valueOf(jwt.getSubject()));
   }
 
+  /** Registra una parcela en la finca indicada para el agricultor autenticado. */
   @PostMapping("/{fincaId}/parcelas")
   public ResponseEntity<ParcelaResponse> crearParcela(@AuthenticationPrincipal Jwt jwt,
       @org.springframework.web.bind.annotation.PathVariable Long fincaId,

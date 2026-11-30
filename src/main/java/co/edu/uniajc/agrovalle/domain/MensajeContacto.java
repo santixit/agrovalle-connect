@@ -35,14 +35,26 @@ public class MensajeContacto {
 
   protected MensajeContacto() { }
 
+  /** Asocia el contenido de un mensaje con su conversación y su remitente. */
   public MensajeContacto(Contacto contacto, Usuario remitente, String contenido) {
     this.contacto = contacto;
     this.remitente = remitente;
     this.contenido = contenido;
   }
 
-  public Long getId() { return id; }
-  public Usuario getRemitente() { return remitente; }
-  public String getContenido() { return contenido; }
-  public LocalDateTime getEnviadoEn() { return enviadoEn; }
+  public Long getId() {
+    return id;
+  }
+
+  public Usuario getRemitente() {
+    return remitente;
+  }
+
+  public String getContenido() {
+    return contenido;
+  }
+
+  public LocalDateTime getEnviadoEn() {
+    return enviadoEn;
+  }
 }

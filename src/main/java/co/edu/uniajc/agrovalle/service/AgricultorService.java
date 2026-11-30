@@ -19,6 +19,7 @@ public class AgricultorService {
   private final UsuarioRepository usuarioRepository;
   private final UsuarioFactory usuarioFactory;
 
+  /** Reúne la persistencia de perfiles y cuentas con la creación de usuarios agricultores. */
   public AgricultorService(AgricultorRepository agricultorRepository,
       UsuarioRepository usuarioRepository, UsuarioFactory usuarioFactory) {
     this.agricultorRepository = agricultorRepository;
@@ -26,6 +27,7 @@ public class AgricultorService {
     this.usuarioFactory = usuarioFactory;
   }
 
+  /** Comprueba la cédula y los datos de cuenta antes de guardar el perfil del agricultor. */
   @Transactional
   public AgricultorResponse registrar(RegistroAgricultorRequest request) {
     String cedula = request.cedula().trim();
@@ -52,6 +54,7 @@ public class AgricultorService {
     return AgricultorResponse.from(agricultorRepository.save(agricultor));
   }
 
+  /** Recupera el perfil por identificador o indica que el agricultor no existe. */
   public AgricultorResponse consultar(Long id) {
     Agricultor agricultor = agricultorRepository.findById(id)
         .orElseThrow(() -> new AgricultorNoEncontradoException(id));

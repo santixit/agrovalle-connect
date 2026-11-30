@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Cuenta altas de usuarios, publicaciones y contactos dentro del período consultado. */
 @Service
 @Transactional(readOnly = true)
 public class ReporteActividadService {
@@ -16,6 +17,7 @@ public class ReporteActividadService {
   private final ProductoRepository productoRepository;
   private final ContactoRepository contactoRepository;
 
+  /** Reúne las fuentes de registros de usuarios, productos y contactos del reporte. */
   public ReporteActividadService(UsuarioRepository usuarioRepository,
       ProductoRepository productoRepository, ContactoRepository contactoRepository) {
     this.usuarioRepository = usuarioRepository;
@@ -23,6 +25,7 @@ public class ReporteActividadService {
     this.contactoRepository = contactoRepository;
   }
 
+  /** Valida el orden de las fechas y cuenta la actividad registrada durante el intervalo. */
   public ReporteActividadResponse generar(LocalDate desde, LocalDate hasta) {
     if (desde.isAfter(hasta)) {
       throw new RangoFechasInvalidoException();

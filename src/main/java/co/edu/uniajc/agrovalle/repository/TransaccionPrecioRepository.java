@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/** Recupera transacciones recientes por categoría para calcular el precio regional. */
 public interface TransaccionPrecioRepository extends JpaRepository<TransaccionPrecio, Long> {
   @Query("select t from TransaccionPrecio t join fetch t.producto p "
       + "where lower(p.categoria) = lower(:categoria) and t.ocurridaEn >= :desde "

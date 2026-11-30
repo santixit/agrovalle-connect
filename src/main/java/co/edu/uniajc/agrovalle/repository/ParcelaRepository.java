@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/** Consulta parcelas por finca y responsable y permite bloquearlas al transferirlas. */
 public interface ParcelaRepository extends JpaRepository<Parcela, Long> {
   List<Parcela> findByAgricultorResponsableActual_Usuario_IdOrderByFinca_NombreAscCodigoAsc(
       Long usuarioId);

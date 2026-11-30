@@ -37,6 +37,7 @@ public class Usuario {
 
   protected Usuario() { }
 
+  /** Asocia el correo, el hash de la contraseña y el rol de acceso de la cuenta. */
   public Usuario(String correo, String passwordHash, RolUsuario rol) {
     this.correo = correo;
     this.passwordHash = passwordHash;

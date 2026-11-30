@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Permite al agricultor consultar las parcelas que tiene a su cargo. */
 @RestController
 @RequestMapping("/api/v1/parcelas")
 public class ParcelaController {

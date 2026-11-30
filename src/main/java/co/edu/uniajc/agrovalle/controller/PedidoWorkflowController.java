@@ -2,13 +2,14 @@ package co.edu.uniajc.agrovalle.controller;
 
 import co.edu.uniajc.agrovalle.service.PedidoWorkflowService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Recibe las solicitudes del agricultor para confirmar y preparar pedidos. */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class PedidoWorkflowController {

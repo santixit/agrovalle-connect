@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Expone el reporte de actividad para el intervalo de fechas indicado. */
 @RestController
 @RequestMapping("/api/v1/admin/reportes")
 public class ReporteActividadController {

@@ -46,6 +46,7 @@ public class Contacto {
 
   protected Contacto() { }
 
+  /** Vincula al comprador con el agricultor y la oferta que motivó el mensaje inicial. */
   public Contacto(Comprador comprador, Agricultor agricultor, Producto producto, String mensaje) {
     this.comprador = comprador;
     this.agricultor = agricultor;

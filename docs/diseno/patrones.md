@@ -120,7 +120,7 @@ classDiagram
     class PedidoWorkflowService {
         +confirmar(pedidoId, usuarioAgricultorId)
         +preparar(pedidoId, usuarioAgricultorId)
-        +salirARuta(pedido)
+        +registrarSalidaEnRuta(pedido)
         +entregar(pedido)
     }
     class ApplicationEventPublisher {

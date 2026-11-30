@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Ofrece vistas de los pedidos para compradores y agricultores. */
 @Service
 @Transactional(readOnly = true)
 public class PedidoConsultaService {
@@ -21,6 +22,7 @@ public class PedidoConsultaService {
         .map(PedidoResumenResponse::from).toList();
   }
 
+  /** Recupera los pedidos en los estados que debe atender el agricultor identificado. */
   public List<PedidoResumenResponse> consultarPendientesAgricultor(Long usuarioId) {
     return pedidoRepository.buscarParaAgricultor(usuarioId, List.of(
         EstadoPedido.PENDIENTE, EstadoPedido.CONFIRMADO, EstadoPedido.EN_DESPACHO)).stream()

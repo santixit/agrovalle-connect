@@ -12,6 +12,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDateTime;
 
+/** Unidad de una finca con código propio y un agricultor responsable. */
 @Entity
 @Table(name = "parcelas", uniqueConstraints = @UniqueConstraint(
     name = "uq_parcela_codigo_finca", columnNames = {"finca_id", "codigo"}))
@@ -37,6 +38,7 @@ public class Parcela {
 
   protected Parcela() { }
 
+  /** Asocia el código de la parcela y su responsable inicial con la finca. */
   public Parcela(Finca finca, String codigo, Agricultor agricultorResponsableActual) {
     this.finca = finca;
     this.codigo = codigo;
@@ -63,6 +65,7 @@ public class Parcela {
     return creadaEn;
   }
 
+  /** Asigna el nuevo responsable de las ofertas vinculadas a esta parcela. */
   public void transferirResponsabilidadA(Agricultor agricultorNuevo) {
     if (agricultorNuevo == null || agricultorNuevo.getId() == null
         || agricultorResponsableActual.getId().equals(agricultorNuevo.getId())) {

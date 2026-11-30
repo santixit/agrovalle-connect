@@ -5,9 +5,9 @@ import co.edu.uniajc.agrovalle.api.dto.ProductoResponse;
 import co.edu.uniajc.agrovalle.api.dto.PublicarProductoRequest;
 import co.edu.uniajc.agrovalle.domain.Agricultor;
 import co.edu.uniajc.agrovalle.domain.EstadoProducto;
+import co.edu.uniajc.agrovalle.domain.Parcela;
 import co.edu.uniajc.agrovalle.domain.Producto;
 import co.edu.uniajc.agrovalle.repository.AgricultorRepository;
-import co.edu.uniajc.agrovalle.domain.Parcela;
 import co.edu.uniajc.agrovalle.repository.FincaRepository;
 import co.edu.uniajc.agrovalle.repository.ParcelaRepository;
 import co.edu.uniajc.agrovalle.repository.ProductoRepository;
@@ -24,6 +24,7 @@ public class GestionProductoService {
   private final ParcelaRepository parcelaRepository;
   private final FincaRepository fincaRepository;
 
+  /** Reúne los repositorios que relacionan ofertas, agricultores, fincas y parcelas. */
   public GestionProductoService(ProductoRepository productoRepository,
       AgricultorRepository agricultorRepository, ParcelaRepository parcelaRepository,
       FincaRepository fincaRepository) {
@@ -33,6 +34,7 @@ public class GestionProductoService {
     this.fincaRepository = fincaRepository;
   }
 
+  /** Publica la oferta para el agricultor identificado y resuelve su ubicación de origen. */
   public ProductoResponse publicar(Long usuarioId, PublicarProductoRequest request) {
     Agricultor agricultor = buscarAgricultor(usuarioId);
     Parcela parcela = resolverParcela(agricultor, request);
@@ -40,6 +42,7 @@ public class GestionProductoService {
     return ProductoResponse.from(productoRepository.save(producto));
   }
 
+  /** Valida la titularidad y el cambio solicitado antes de actualizar el estado de la oferta. */
   public ProductoResponse actualizarEstado(Long usuarioId, Long productoId,
       EstadoProductoRequest request) {
     Agricultor agricultor = buscarAgricultor(usuarioId);
@@ -87,8 +90,9 @@ public class GestionProductoService {
           .orElseThrow(() -> new FincaNoEncontradaException(fincaId));
       throw new IllegalArgumentException("La finca no tiene una parcela disponible");
     }
-    var parcelas = parcelaRepository.findByFinca_IdAndAgricultorResponsableActual_IdOrderByCodigoAsc(
-        fincaId, agricultorId);
+    var parcelas = parcelaRepository
+        .findByFinca_IdAndAgricultorResponsableActual_IdOrderByCodigoAsc(
+            fincaId, agricultorId);
     if (parcelas.size() != 1) {
       throw new IllegalArgumentException(parcelas.isEmpty()
           ? "La finca no existe o no tienes parcelas a tu cargo"

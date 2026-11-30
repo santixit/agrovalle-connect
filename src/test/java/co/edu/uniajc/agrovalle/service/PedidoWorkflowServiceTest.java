@@ -35,7 +35,7 @@ class PedidoWorkflowServiceTest {
     @Test
     void rechazaEnviarADespachoUnPedidoPendiente() {
         assertThrows(TransicionPedidoInvalidaException.class,
-                () -> servicio.enviarADespacho(pedido));
+                () -> servicio.iniciarDespacho(pedido));
 
         verificarQueSiguePendiente();
     }
@@ -43,7 +43,7 @@ class PedidoWorkflowServiceTest {
     @Test
     void rechazaSacarARutaUnPedidoPendiente() {
         assertThrows(TransicionPedidoInvalidaException.class,
-                () -> servicio.salirARuta(pedido));
+                () -> servicio.registrarSalidaEnRuta(pedido));
 
         verificarQueSiguePendiente();
     }
@@ -159,7 +159,7 @@ class PedidoWorkflowServiceTest {
         prepararUsuarioComprador();
         pedido.cambiarEstado(EstadoPedido.CONFIRMADO);
 
-        servicio.enviarADespacho(pedido);
+        servicio.iniciarDespacho(pedido);
 
         assertEquals(EstadoPedido.EN_DESPACHO, pedido.getEstado());
         verify(pedidos).save(pedido);

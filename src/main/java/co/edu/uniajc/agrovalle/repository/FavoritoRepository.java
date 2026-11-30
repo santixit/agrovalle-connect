@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+/** Consulta y modifica las ofertas guardadas por cada comprador. */
 public interface FavoritoRepository extends JpaRepository<Favorito, Long> {
   boolean existsByComprador_IdAndProducto_Id(Long compradorId, Long productoId);
 

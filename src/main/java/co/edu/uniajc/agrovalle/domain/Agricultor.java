@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+/** Perfil del productor que identifica sus ofertas, fincas y responsabilidades sobre parcelas. */
 @Entity
 @Table(name = "agricultores")
 public class Agricultor {
@@ -52,6 +53,7 @@ public class Agricultor {
     this(usuario, nombre, cedula, null, null, municipio);
   }
 
+  /** Vincula los datos de identificación, ubicación y contacto del agricultor con su usuario. */
   public Agricultor(Usuario usuario, String nombre, String cedula, String tipoDocumento,
       String telefono, String municipio) {
     this.usuario = usuario;

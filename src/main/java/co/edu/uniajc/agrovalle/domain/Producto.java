@@ -1,7 +1,7 @@
 package co.edu.uniajc.agrovalle.domain;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/** Oferta agrícola con inventario en kilogramos, precio unitario y ubicación de origen. */
 @Entity
 @Table(name = "productos")
 public class Producto {
@@ -56,6 +57,7 @@ public class Producto {
 
   protected Producto() { }
 
+  /** Crea una oferta sin finca cuyo estado inicial depende del indicador de actividad. */
   public Producto(String nombre, String categoria, String municipio, boolean activo) {
     this.nombre = nombre;
     this.categoria = categoria;
@@ -64,8 +66,9 @@ public class Producto {
     this.estado = activo ? EstadoProducto.DISPONIBLE : EstadoProducto.AGOTADO;
   }
 
-  public Producto(Agricultor agricultor, Finca finca, String nombre, String categoria, String municipio,
-      BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
+  /** Crea una oferta disponible y representa la finca heredada mediante una parcela LEGACY. */
+  public Producto(Agricultor agricultor, Finca finca, String nombre, String categoria,
+      String municipio, BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
     this.nombre = nombre;
     this.categoria = categoria;
     if (finca == null) {
@@ -81,6 +84,7 @@ public class Producto {
     this.estado = EstadoProducto.DISPONIBLE;
   }
 
+  /** Crea una oferta disponible cuyo municipio y responsable se obtienen de la parcela. */
   public static Producto enParcela(Parcela parcela, String nombre, String categoria,
       BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
     Producto producto = new Producto();
@@ -95,6 +99,7 @@ public class Producto {
     return producto;
   }
 
+  /** Crea una oferta disponible con municipio y agricultor independientes de una parcela. */
   public static Producto sinFinca(Agricultor agricultor, String municipio, String nombre,
       String categoria, BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
     Producto producto = new Producto();
@@ -170,6 +175,7 @@ public class Producto {
     return creadoEn;
   }
 
+  /** Sincroniza el indicador de actividad con el estado de disponibilidad de la oferta. */
   public void cambiarEstado(EstadoProducto nuevoEstado) {
     if (nuevoEstado == null) {
       throw new IllegalArgumentException("El estado del producto es obligatorio");
@@ -178,6 +184,7 @@ public class Producto {
     this.activo = nuevoEstado == EstadoProducto.DISPONIBLE;
   }
 
+  /** Actualiza el inventario y ajusta la disponibilidad según la cantidad restante. */
   public void actualizarCantidad(BigDecimal cantidad) {
     if (cantidad == null || cantidad.signum() < 0) {
       throw new IllegalArgumentException("La cantidad disponible no puede ser negativa");

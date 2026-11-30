@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
+/** Pedido, fecha y datos de ruta necesarios para programar su despacho. */
 public record ProgramarDespachoRequest(@NotNull @Positive Long pedidoId,
     @NotNull @FutureOrPresent @JsonProperty("fecha_programada") LocalDate fechaProgramada,
     @NotBlank @Size(max = 80) String franjaHoraria,
