@@ -134,7 +134,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   const farmerOrder = page.locator('#farmer-orders-list article').filter({ hasText: productName });
   await expect(farmerOrder).toContainText('PENDIENTE');
   await farmerOrder.getByRole('button', { name: 'Confirmar reserva' }).click();
-  await expect(page.locator('#farmer-orders-status')).toContainText('Reserva confirmada.');
+  await expect(farmerOrder).toContainText('CONFIRMADO');
 
   await page.locator('#header-login').click();
   await page.locator('#login-form [name="correo"]').fill(buyerEmail);
