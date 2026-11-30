@@ -41,7 +41,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
 
   await page.locator('#login-form [name="correo"]').fill(farmerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
-  await page.locator('#login-form button').click();
+  await page.locator('#login-form button[type="submit"]').click();
   await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como AGRICULTOR.');
   await expect(page.locator('#inicio-seccion')).toBeHidden();
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
@@ -87,7 +87,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
 
   await page.locator('#login-form [name="correo"]').fill(buyerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
-  await page.locator('#login-form button').click();
+  await page.locator('#login-form button[type="submit"]').click();
   await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como COMPRADOR.');
   await expect(page.locator('#inicio-seccion')).toBeVisible();
 
@@ -118,7 +118,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await expect(page.locator('body')).toHaveAttribute('data-view', 'inicio');
   await page.locator('#login-form [name="correo"]').fill(farmerEmail);
   await page.locator('#login-form [name="contrasena"]').fill(password);
-  await page.locator('#login-form button').click();
+  await page.locator('#login-form button[type="submit"]').click();
   await page.locator('#farmer-messages-link').click();
   await expect(page.locator('#farmer-contact-list')).toContainText('¿Tiene disponibilidad para esta semana?');
   await page.locator('#farmer-contact-list').getByRole('button', { name: 'Abrir conversación' }).click();

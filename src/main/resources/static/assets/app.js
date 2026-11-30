@@ -159,6 +159,14 @@ function iniciarAgroValle() {
         window.location.hash = '#inicio-seccion';
       }
     }
+    byId('login-password-toggle').addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      const password = byId('login-password');
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      button.textContent = visible ? 'Ocultar' : 'Mostrar';
+      button.setAttribute('aria-pressed', String(visible));
+    });
     async function cargarPanelAgricultor() {
       try {
         const [messages, products, orders] = await Promise.all([
