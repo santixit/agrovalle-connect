@@ -1,6 +1,6 @@
 # Decisiones de arquitectura
 
-Los identificadores ya asignados se conservan para no romper su trazabilidad. Los cuatro ADR originales mantienen sus IDs; el ADR-006 registra el límite actual de no habilitar producción.
+El ADR-006 registra el alcance del prototipo en noviembre y el ADR-007 describe el despliegue académico del tercer corte.
 
 | ADR | Decisión | Estado registrado |
 |---|---|---|
@@ -10,4 +10,4 @@ Los identificadores ya asignados se conservan para no romper su trazabilidad. Lo
 | [ADR-004 Patrones](ADR-004-patrones-de-diseno.md) | Repository, Factory, Observer, Strategy y Singleton | Aceptada |
 | [ADR-006 Alcance de producción](ADR-006-estrategia-produccion-pendiente.md) | Mantener el alcance en staging; no habilitar producción | Aceptada como límite del prototipo (2026-11-19) |
 
-La guía de tercer corte propone un ADR específico de despliegue staging y otro para producción. No se renumeran los ADR existentes para imitar ese ejemplo. El procedimiento de staging está documentado en [`../deploy-staging.md`](../deploy-staging.md). El ADR-006 limita el alcance a staging; no aprueba un servicio de producción.
+El procedimiento de staging está en [Despliegue a staging](../deploy-staging.md). La configuración y la verificación del nuevo entorno están en [ADR-007 Producción en Render y Neon](ADR-007-despliegue-produccion-paas.md).

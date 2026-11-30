@@ -201,6 +201,12 @@ class AgrovalleConnectApplicationTests {
 
   @Test
   void readinessEndpointIndicaServicioDisponible() throws Exception {
+    mockMvc.perform(get("/api/v1/estado"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.status").value("UP"))
+        .andExpect(jsonPath("$.service").value("agrovalle-connect"))
+        .andExpect(jsonPath("$.revision").isNotEmpty());
+
     mockMvc.perform(get("/api/v1/health"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("UP"))

@@ -198,3 +198,4 @@ gitGraph
 - [ADR 003 Seguridad JWT](docs/architecture-decisions/ADR-003-autenticacion-y-autorizacion.md)
 - [ADR 004 Patrones](docs/architecture-decisions/ADR-004-patrones-de-diseno.md)
 - [Despliegue a staging](docs/deploy-staging.md)
+- [Configuración y verificación de producción](docs/architecture-decisions/ADR-007-despliegue-produccion-paas.md)
