@@ -64,4 +64,34 @@ class CatalogoProductoServiceTest {
     verify(productoRepository).findById(42L);
     verifyNoMoreInteractions(productoRepository);
   }
+
+  @Test
+  void buscarSoloPorMunicipioCuandoLaCategoriaEstaEnBlanco() {
+    Producto mango = new Producto("Mango", "Frutas", "Dagua", true);
+    when(productoRepository.findByActivoTrueAndMunicipioIgnoreCase("Dagua"))
+        .thenReturn(List.of(mango));
+
+    List<ProductoResponse> respuesta = catalogoProductoService.buscar(" Dagua ", " ");
+
+    assertEquals(1, respuesta.size());
+    assertEquals("Mango", respuesta.get(0).nombre());
+    assertEquals("Dagua", respuesta.get(0).municipio());
+    verify(productoRepository).findByActivoTrueAndMunicipioIgnoreCase("Dagua");
+    verifyNoMoreInteractions(productoRepository);
+  }
+
+  @Test
+  void buscarSoloPorCategoriaCuandoNoSeIndicaMunicipio() {
+    Producto mora = new Producto("Mora", "Frutas", "Tuluá", true);
+    when(productoRepository.findByActivoTrueAndCategoriaIgnoreCase("Frutas"))
+        .thenReturn(List.of(mora));
+
+    List<ProductoResponse> respuesta = catalogoProductoService.buscar(null, " Frutas ");
+
+    assertEquals(1, respuesta.size());
+    assertEquals("Mora", respuesta.get(0).nombre());
+    assertEquals("Frutas", respuesta.get(0).categoria());
+    verify(productoRepository).findByActivoTrueAndCategoriaIgnoreCase("Frutas");
+    verifyNoMoreInteractions(productoRepository);
+  }
 }

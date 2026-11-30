@@ -229,4 +229,24 @@ class TransferenciaProductoServiceTest {
     return Producto.enParcela(parcela, nombre, "Frutas", BigDecimal.TEN,
         BigDecimal.ONE, LocalDate.now());
   }
+
+  @Test
+  void transferirRechazaProductoIndependienteSinTitular() {
+    Agricultor solicitante = agricultor(11L, "Ana");
+    Agricultor destinatario = agricultor(12L, "Luis");
+    Producto sinTitular = new Producto("Mango", "Frutas", "Dagua", true);
+
+    when(agricultorRepository.findByUsuario_Id(7L))
+        .thenReturn(Optional.of(solicitante));
+    when(agricultorRepository.findById(12L))
+        .thenReturn(Optional.of(destinatario));
+    when(productoRepository.buscarParaActualizar(41L))
+        .thenReturn(Optional.of(sinTitular));
+
+    assertThrows(OfertaNoPropiaException.class,
+        () -> transferenciaService.transferir(7L, 41L, 12L));
+
+    org.junit.jupiter.api.Assertions.assertNull(sinTitular.getAgricultor());
+    verifyNoInteractions(transferenciaRepository);
+  }
 }
