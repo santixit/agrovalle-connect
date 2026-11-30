@@ -126,4 +126,13 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await page.locator('#farmer-chat-form [name="mensaje"]').fill('Sí, tendremos cosecha el viernes.');
   await page.locator('#farmer-chat-form button').click();
   await expect(page.locator('#farmer-chat-messages')).toContainText('Sí, tendremos cosecha el viernes.');
+
+  await page.locator('#farmer-products-link').click();
+  const farmerOffer = page.locator('#farmer-products-list article').filter({ hasText: productName });
+  await expect(farmerOffer).toBeVisible();
+  page.once('dialog', (dialog) => dialog.accept());
+  await farmerOffer.getByRole('button', { name: 'Eliminar publicación' }).click();
+  await expect(page.locator('#farmer-products-status'))
+    .toContainText('Publicación retirada del catálogo.');
+  await expect(farmerOffer).toHaveCount(0);
 });

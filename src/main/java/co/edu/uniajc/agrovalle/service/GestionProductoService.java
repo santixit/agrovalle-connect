@@ -63,6 +63,19 @@ public class GestionProductoService {
     return ProductoResponse.from(productoRepository.save(producto));
   }
 
+  /** Retira del catálogo la oferta propia y conserva su historial y relaciones de pedidos. */
+  public void retirarPublicacion(Long usuarioId, Long productoId) {
+    Agricultor agricultor = buscarAgricultor(usuarioId);
+    Producto producto = productoRepository.buscarParaActualizar(productoId)
+        .orElseThrow(() -> new ProductoNoEncontradoException(productoId));
+    if (producto.getAgricultor() == null
+        || !producto.getAgricultor().getId().equals(agricultor.getId())) {
+      throw new OfertaNoPropiaException(productoId);
+    }
+    producto.cambiarEstado(EstadoProducto.PAUSADO);
+    productoRepository.save(producto);
+  }
+
   private Agricultor buscarAgricultor(Long usuarioId) {
     return agricultorRepository.findByUsuario_Id(usuarioId)
         .orElseThrow(() -> new AgricultorNoEncontradoException(usuarioId));

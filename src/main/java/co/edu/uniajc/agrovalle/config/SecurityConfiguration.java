@@ -61,6 +61,8 @@ public class SecurityConfiguration {
           .hasAuthority("SCOPE_AGRICULTOR")
         .requestMatchers(HttpMethod.GET, "/api/v1/productos/mias")
           .hasAuthority("SCOPE_AGRICULTOR")
+        .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/*")
+          .hasAuthority("SCOPE_AGRICULTOR")
         .requestMatchers(HttpMethod.POST,
           "/api/v1/productos/*/transferencias").hasAuthority("SCOPE_AGRICULTOR")
         .requestMatchers(HttpMethod.GET, "/api/v1/parcelas/mias")
