@@ -53,7 +53,8 @@ function iniciarAgroValle() {
     }
     function rutaPrincipal() {
       return rol === 'AGRICULTOR' ? '#agricultor-panel'
-        : rol === 'ADMIN' ? '#admin-panel' : '#inicio-seccion';
+        : rol === 'ADMIN' ? '#admin-panel'
+          : rol === 'COMPRADOR' ? '#catalogo-seccion' : '#inicio-seccion';
     }
     function actualizarVista() {
       const fragment = decodeURIComponent(window.location.hash.slice(1));
@@ -145,6 +146,10 @@ function iniciarAgroValle() {
       byId('admin-panel').hidden = rol !== 'ADMIN';
       byId('carrito-seccion').hidden = rol !== 'COMPRADOR';
       byId('carrito-link').hidden = rol !== 'COMPRADOR';
+      byId('buyer-orders-link').hidden = rol !== 'COMPRADOR';
+      byId('buyer-favorites-link').hidden = rol !== 'COMPRADOR';
+      byId('buyer-conversations-link').hidden = rol !== 'COMPRADOR';
+      byId('buyer-orders-preview').hidden = rol !== 'COMPRADOR';
       byId('ver-favoritos').hidden = rol !== 'COMPRADOR';
       byId('ver-contactos').hidden = rol !== 'COMPRADOR';
       byId('actividad-titulo').textContent = rol === 'AGRICULTOR' ? 'Mensajes y pedidos' : 'Mi actividad';
@@ -153,6 +158,7 @@ function iniciarAgroValle() {
       renderCarrito();
       if (rol === 'AGRICULTOR') { cargarFincas(); cargarPanelAgricultor(); }
       if (rol === 'ADMIN') cargarReporteAdmin();
+      if (token && rol === 'COMPRADOR') cargarResumenPedidos();
       if (token) {
         window.location.hash = rutaPrincipal();
       } else if (['#catalogo-seccion', '#agricultor-panel', '#admin-panel', '#cuenta-panel', '#carrito-seccion'].includes(window.location.hash)) {
@@ -463,12 +469,11 @@ function iniciarAgroValle() {
               await request('/reservas', { method: 'POST', body: JSON.stringify({
                 productoId: producto.id, cantidad_kg: quantity
               }) });
-              feedback.textContent = 'Reserva creada. Ya aparece en “Mi actividad” y el agricultor debe confirmarla.';
+              feedback.textContent = 'Reserva creada. Ahora puedes seguir cada cambio que registre el agricultor.';
               form.reset();
               await buscar();
+              window.location.hash = '#cuenta-panel';
               await cargarPedidos();
-              tell('catalog-status', 'Reserva creada. El agricultor debe confirmarla.');
-              byId('cuenta-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else {
               const current = carrito.get(producto.id);
               carrito.set(producto.id, { productoId: producto.id, nombre: producto.nombre,
@@ -502,8 +507,17 @@ function iniciarAgroValle() {
           return matchesQuery && matchesProducer;
         });
         if (products.length === 0) {
-          const empty = document.createElement('p'); empty.className = 'empty-state';
-          empty.textContent = 'No encontramos cosechas con esos filtros. Prueba con otro municipio o categoría.';
+          const empty = document.createElement('div'); empty.className = 'empty-state catalog-empty';
+          const icon = document.createElement('span'); icon.className = 'catalog-empty-icon';
+          icon.setAttribute('aria-hidden', 'true'); icon.textContent = '✳';
+          const title = document.createElement('h3'); title.textContent = 'Todavía no hay cosechas publicadas';
+          const message = document.createElement('p');
+          message.textContent = 'Prueba más tarde o cambia los filtros; las nuevas cosechas del Valle aparecerán aquí.';
+          const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'secondary';
+          clear.textContent = 'Quitar filtros'; clear.addEventListener('click', () => {
+            byId('buscar-form').reset(); buscar();
+          });
+          empty.append(icon, title, message, clear);
           byId('catalogo').replaceChildren(empty);
         } else {
           byId('catalogo').replaceChildren(...products.map(tarjeta));
@@ -557,8 +571,9 @@ function iniciarAgroValle() {
         });
         carrito.clear(); renderCarrito();
         tell('carrito-status', `Compra confirmada en ${result.pedidos.length} pedido(s), uno por agricultor.`);
-        await buscar(); await cargarPedidos();
-        byId('cuenta-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        await buscar();
+        window.location.hash = '#cuenta-panel';
+        await cargarPedidos();
       } catch (error) { tell('carrito-status', error.message); }
     });
     byId('buscar-form').addEventListener('submit', (event) => { event.preventDefault(); buscar(); });
@@ -599,6 +614,18 @@ function iniciarAgroValle() {
       } catch (error) { tell('actividad-status', error.message); }
     }
     byId('ver-favoritos').addEventListener('click', cargarFavoritos);
+    byId('buyer-orders-link').addEventListener('click', async (event) => {
+      event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarPedidos();
+    });
+    byId('buyer-orders-all').addEventListener('click', async (event) => {
+      event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarPedidos();
+    });
+    byId('buyer-favorites-link').addEventListener('click', async (event) => {
+      event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarFavoritos();
+    });
+    byId('buyer-conversations-link').addEventListener('click', async (event) => {
+      event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarContactos();
+    });
     byId('ver-notificaciones').addEventListener('click', async () => {
       vistaActividad = 'notificaciones';
       byId('actividad-titulo').textContent = 'Notificaciones';
@@ -737,6 +764,102 @@ function iniciarAgroValle() {
     }
     byId('farmer-chat-form').addEventListener('submit', enviarMensajeChat);
     byId('buyer-chat-form').addEventListener('submit', enviarMensajeChat);
+    const orderStages = [
+      ['PENDIENTE', 'Reserva recibida'], ['CONFIRMADO', 'Confirmada'],
+      ['PREPARANDO', 'En preparación'], ['EN_DESPACHO', 'Despacho programado'],
+      ['EN_RUTA', 'En ruta'], ['ENTREGADO', 'Entregada']
+    ];
+    const orderLabels = Object.fromEntries(orderStages.map(([state, label]) => [state, label]));
+    orderLabels.CANCELADO = 'Cancelada';
+    function renderOrderProgress(order) {
+      if (order.estado === 'CANCELADO') {
+        const cancelled = document.createElement('p');
+        cancelled.className = 'order-cancelled'; cancelled.textContent = 'Esta reserva fue cancelada.';
+        return cancelled;
+      }
+      const current = orderStages.findIndex(([state]) => state === order.estado);
+      const progress = document.createElement('ol'); progress.className = 'buyer-order-steps';
+      progress.setAttribute('aria-label', `Seguimiento del pedido: ${orderLabels[order.estado] || order.estado}`);
+      orderStages.forEach(([state, label], index) => {
+        const step = document.createElement('li'); step.textContent = label;
+        if (index < current) step.classList.add('is-complete');
+        if (index === current) {
+          step.classList.add('is-current'); step.setAttribute('aria-current', 'step');
+        }
+        progress.append(step);
+      });
+      return progress;
+    }
+    function crearTarjetaPedidoComprador(order) {
+      const card = document.createElement('article'); card.className = 'card buyer-order-card';
+      const head = document.createElement('div'); head.className = 'buyer-order-card-head';
+      const title = document.createElement('h3'); title.textContent = `Pedido #${order.id}`;
+      const badge = document.createElement('span'); badge.className = `order-state state-${order.estado.toLowerCase()}`;
+      badge.textContent = orderLabels[order.estado] || order.estado.replaceAll('_', ' ');
+      head.append(title, badge);
+      const products = document.createElement('p'); products.className = 'buyer-order-products';
+      products.textContent = order.productos.map((product) => `${product.nombre} · ${product.cantidadKg} kg`).join('  /  ');
+      card.append(head, products, renderOrderProgress(order));
+      if (order.creadoEn) {
+        const created = document.createElement('p'); created.className = 'muted buyer-order-date';
+        created.textContent = `Reserva realizada: ${new Date(order.creadoEn).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' })}`;
+        card.append(created);
+      }
+      const detail = document.createElement('details'); detail.className = 'order-history';
+      const summary = document.createElement('summary'); summary.textContent = 'Ver actualizaciones del agricultor';
+      const history = document.createElement('div'); history.className = 'order-history-events';
+      detail.append(summary, history);
+      let historyLoaded = false;
+      detail.addEventListener('toggle', async () => {
+        if (!detail.open || historyLoaded) return;
+        summary.textContent = 'Cargando actualizaciones…';
+        try {
+          const events = await request(`/reservas/${order.id}/trazabilidad`);
+          const entries = events.map((event) => {
+            const item = document.createElement('div'); item.className = 'order-history-event';
+            const eventTitle = document.createElement('strong');
+            eventTitle.textContent = orderLabels[event.estado] || event.estado.replaceAll('_', ' ');
+            const description = document.createElement('p'); description.textContent = event.descripcion;
+            const time = document.createElement('time'); time.dateTime = event.ocurridoEn;
+            time.textContent = new Date(event.ocurridoEn).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
+            item.append(eventTitle, description, time); return item;
+          });
+          if (!entries.length) {
+            const empty = document.createElement('p'); empty.textContent = 'Todavía no hay novedades registradas para este pedido.';
+            entries.push(empty);
+          }
+          history.replaceChildren(...entries); historyLoaded = true;
+          summary.textContent = 'Actualizaciones del agricultor';
+        } catch (error) {
+          summary.textContent = 'No se pudieron cargar las actualizaciones';
+          const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary';
+          retry.textContent = 'Intentar de nuevo'; retry.addEventListener('click', () => {
+            const replacement = crearTarjetaPedidoComprador(order);
+            card.replaceWith(replacement);
+            replacement.querySelector('.order-history').open = true;
+          });
+          history.replaceChildren(retry);
+        }
+      });
+      card.append(detail); return card;
+    }
+    async function cargarResumenPedidos() {
+      if (rol !== 'COMPRADOR') return;
+      try {
+        const orders = await request('/reservas/mias');
+        const sorted = [...orders].sort((a, b) => new Date(b.creadoEn) - new Date(a.creadoEn));
+        const latest = sorted.slice(0, 2).map(crearTarjetaPedidoComprador);
+        if (!latest.length) {
+          const empty = document.createElement('p'); empty.className = 'buyer-orders-empty';
+          empty.textContent = 'Aún no tienes pedidos. Cuando reserves una cosecha, podrás seguir aquí cada actualización del agricultor.';
+          latest.push(empty);
+          tell('buyer-orders-status', 'Tus pedidos aparecerán aquí.');
+        } else {
+          tell('buyer-orders-status', `${orders.length} pedido(s) · actualizamos el estado automáticamente.`);
+        }
+        byId('buyer-orders-list').replaceChildren(...latest);
+      } catch (error) { tell('buyer-orders-status', `No pudimos actualizar tus pedidos: ${error.message}`); }
+    }
     async function cargarPedidos(vista = 'pedidos') {
       vistaActividad = rol === 'AGRICULTOR' ? vista : 'pedidos';
       if (rol === 'AGRICULTOR') cambiarVistaAgricultor(vista);
@@ -753,6 +876,7 @@ function iniciarAgroValle() {
         const visibleStates = entregas ? ['EN_DESPACHO', 'EN_RUTA', 'ENTREGADO'] : ['PENDIENTE', 'CONFIRMADO', 'PREPARANDO'];
         const orders = rol === 'AGRICULTOR' ? result.filter((order) => visibleStates.includes(order.estado)) : result;
         const cards = orders.map((order) => {
+          if (rol === 'COMPRADOR') return crearTarjetaPedidoComprador(order);
           const card = document.createElement('article'); card.className = 'card';
           const title = document.createElement('h3'); title.textContent = `Pedido #${order.id} · ${order.estado}`;
           const description = document.createElement('p');
@@ -790,22 +914,21 @@ function iniciarAgroValle() {
             const button = document.createElement('button'); button.textContent = 'Marcar entrega completada';
             button.onclick = async () => { try { await request(`/despachos/${order.id}/entregado`, { method: 'PATCH' }); tell(statusId, 'Entrega registrada y precio agregado a las estadísticas.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
-          } else if (rol === 'COMPRADOR') {
-            const button = document.createElement('button'); button.className = 'secondary'; button.textContent = 'Ver trazabilidad';
-            button.onclick = async () => { try { const events = await request(`/reservas/${order.id}/trazabilidad`); description.textContent += ` · ${events.map((event) => event.estado).join(' → ')}`; } catch (error) { tell(statusId, error.message); } };
-            actions.append(button);
           }
           card.append(actions); return card;
         });
         byId(listId).replaceChildren(...cards);
-        if (orders.length === 0) tell(statusId, entregas ? 'Aún no hay despachos programados ni entregas en curso.' : 'Aún no hay reservas pendientes. Cuando un comprador reserve una cosecha aparecerá aquí.');
+        if (orders.length === 0) tell(statusId, rol === 'COMPRADOR' ? 'Todavía no tienes reservas ni pedidos.' : entregas ? 'Aún no hay despachos programados ni entregas en curso.' : 'Aún no hay reservas pendientes. Cuando un comprador reserve una cosecha aparecerá aquí.');
         else tell(statusId, `${orders.length} pedido(s) encontrado(s).`);
       } catch (error) { tell(statusId, error.message); }
     }
     byId('ver-pedidos').addEventListener('click', () => cargarPedidos('pedidos'));
     byId('ver-contactos').addEventListener('click', cargarContactos);
     window.setInterval(() => {
-      if (token && rol === 'COMPRADOR' && vistaActividad === 'pedidos') cargarPedidos();
+      if (token && rol === 'COMPRADOR' && document.body.dataset.view === 'catalogo'
+        && !byId('buyer-orders-list').querySelector('details[open]')) cargarResumenPedidos();
+      else if (token && rol === 'COMPRADOR' && vistaActividad === 'pedidos'
+        && !byId('actividad').querySelector('details[open]')) cargarPedidos();
       if (token && contactoActivo && !byId(rol === 'AGRICULTOR' ? 'farmer-chat-view' : 'buyer-chat-view').hidden) {
         abrirConversacion(contactoActivo);
       }
