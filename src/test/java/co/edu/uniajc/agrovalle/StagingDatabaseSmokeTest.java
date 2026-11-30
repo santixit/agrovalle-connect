@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 /** Checks the staging database after the application has applied its Flyway migrations. */
 class StagingDatabaseSmokeTest {
   private static final String EXPECTED_DATABASE = "agrovalle_staging";
-  private static final String EXPECTED_FLYWAY_VERSION = "7";
+  private static final String EXPECTED_FLYWAY_VERSION = "8";
 
   @Test
   void stagingDatabaseHasExpectedNameFlywayVersionAndCoreTables() {
@@ -54,13 +54,15 @@ class StagingDatabaseSmokeTest {
               SELECT to_regclass('public.agricultores'),
                      to_regclass('public.productos'),
                      to_regclass('public.fincas'),
-                     to_regclass('public.parcelas')
+                     to_regclass('public.parcelas'),
+                     to_regclass('public.mensajes_contacto')
               """)) {
         assertTrue(result.next(), "PostgreSQL should return the expected core tables.");
         assertNotNull(result.getString(1), "The agricultores table should exist.");
         assertNotNull(result.getString(2), "The productos table should exist.");
         assertNotNull(result.getString(3), "The fincas table should exist.");
         assertNotNull(result.getString(4), "The parcelas table should exist.");
+        assertNotNull(result.getString(5), "The mensajes_contacto table should exist.");
       }
     } catch (SQLException exception) {
       fail("Staging database verification failed (SQLState " + exception.getSQLState()

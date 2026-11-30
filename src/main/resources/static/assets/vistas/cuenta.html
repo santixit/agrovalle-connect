@@ -1,0 +1,19 @@
+    <section id="cuenta-panel" hidden>
+      <h2 id="actividad-titulo">Mi actividad</h2>
+      <div class="actions">
+        <button id="ver-favoritos" class="secondary" hidden>Ver favoritos</button>
+        <button id="ver-contactos" class="secondary" hidden>Mis conversaciones</button>
+        <button id="ver-notificaciones" class="secondary">Ver notificaciones</button>
+        <button id="ver-pedidos" class="secondary">Ver reservas y pedidos</button>
+      </div>
+      <p id="actividad-status" class="status" role="status"></p>
+      <div id="actividad" class="row"></div>
+      <section id="buyer-chat-view" class="chat-view" hidden>
+        <h3 id="buyer-chat-title">Conversación</h3>
+        <div id="buyer-chat-messages" class="chat-messages" aria-live="polite"></div>
+        <form id="buyer-chat-form" class="chat-form">
+          <label>Tu mensaje<textarea name="mensaje" maxlength="1000" required placeholder="Escribe aquí tu respuesta"></textarea></label>
+          <button>Enviar mensaje</button>
+        </form>
+      </section>
+    </section>

@@ -6,6 +6,7 @@ import co.edu.uniajc.agrovalle.service.CorreoDuplicadoException;
 import co.edu.uniajc.agrovalle.service.DatosCuentaInvalidosException;
 import co.edu.uniajc.agrovalle.service.ProductoNoEncontradoException;
 import co.edu.uniajc.agrovalle.service.CompradorNoEncontradoException;
+import co.edu.uniajc.agrovalle.service.ContactoNoEncontradoException;
 import co.edu.uniajc.agrovalle.service.PedidoNoEncontradoException;
 import co.edu.uniajc.agrovalle.service.FincaNoEncontradaException;
 import co.edu.uniajc.agrovalle.domain.StockInsuficienteException;
@@ -65,8 +66,9 @@ public class ApiExceptionHandler {
   }
 
   @ExceptionHandler({ProductoNoEncontradoException.class, FincaNoEncontradaException.class,
-      PedidoNoEncontradoException.class, CompradorNoEncontradoException.class})
-  public ResponseEntity<Map<String, String>> productoNoEncontrado(
+      PedidoNoEncontradoException.class, CompradorNoEncontradoException.class,
+      ContactoNoEncontradoException.class})
+  public ResponseEntity<Map<String, String>> recursoNoEncontrado(
       RuntimeException exception) {
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
         .body(Map.of("error", exception.getMessage()));
@@ -124,6 +126,6 @@ public class ApiExceptionHandler {
   @ExceptionHandler(ConstraintViolationException.class)
   public ResponseEntity<Map<String, String>> parametroInvalido(
       ConstraintViolationException exception) {
-    return ResponseEntity.badRequest().body(Map.of("error", "Los filtros no son validos"));
+    return ResponseEntity.badRequest().body(Map.of("error", "Los filtros no son válidos"));
   }
 }
