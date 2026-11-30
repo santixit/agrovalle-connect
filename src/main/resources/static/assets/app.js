@@ -873,15 +873,20 @@ function iniciarAgroValle() {
       try {
         const path = rol === 'AGRICULTOR' ? '/reservas/pendientes' : '/reservas/mias';
         const result = await request(path);
-        const visibleStates = entregas ? ['EN_DESPACHO', 'EN_RUTA', 'ENTREGADO'] : ['PENDIENTE', 'CONFIRMADO', 'PREPARANDO'];
-        const orders = rol === 'AGRICULTOR' ? result.filter((order) => visibleStates.includes(order.estado)) : result;
+        const visibleStates = ['EN_DESPACHO', 'EN_RUTA', 'ENTREGADO'];
+        const orders = rol === 'AGRICULTOR' && entregas
+          ? result.filter((order) => visibleStates.includes(order.estado)) : result;
         const cards = orders.map((order) => {
           if (rol === 'COMPRADOR') return crearTarjetaPedidoComprador(order);
-          const card = document.createElement('article'); card.className = 'card';
-          const title = document.createElement('h3'); title.textContent = `Pedido #${order.id} · ${order.estado}`;
+          const card = document.createElement('article'); card.className = 'card farmer-order-card';
+          const heading = document.createElement('div'); heading.className = 'buyer-order-card-head';
+          const title = document.createElement('h3'); title.textContent = `Pedido #${order.id}`;
+          const state = document.createElement('span'); state.className = `order-state state-${order.estado.toLowerCase()}`;
+          state.textContent = orderLabels[order.estado] || order.estado.replaceAll('_', ' ');
           const description = document.createElement('p');
+          description.className = 'buyer-order-products';
           description.textContent = order.productos.map((p) => `${p.nombre}: ${p.cantidadKg} kg`).join(' · ');
-          card.append(title, description);
+          heading.append(title, state); card.append(heading, description);
           if (rol === 'AGRICULTOR') {
             const buyer = document.createElement('p'); buyer.className = 'muted';
             buyer.textContent = `Comprador: ${order.comprador || 'No disponible'}`;
@@ -897,20 +902,60 @@ function iniciarAgroValle() {
             button.onclick = async () => { try { await request(`/reservas/${order.id}/preparar`, { method: 'POST' }); tell(statusId, 'Preparación iniciada.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'PREPARANDO') {
-            const button = document.createElement('button'); button.textContent = 'Programar despacho';
-            button.onclick = async () => {
-              const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
-              const fecha = prompt('Fecha (AAAA-MM-DD):', today); if (!fecha) return;
-              const franjaHoraria = prompt('Franja horaria:'); if (!franjaHoraria) return;
-              const ruta = prompt('Ruta (opcional):') || '';
-              try { await request('/despachos', { method: 'POST', body: JSON.stringify({ pedidoId: order.id, fecha_programada: fecha, franjaHoraria, ruta }) }); tell(statusId, 'Despacho programado.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); }
-            };
-            actions.append(button);
+            const form = document.createElement('form'); form.className = 'dispatch-form';
+            const dateLabel = document.createElement('label'); dateLabel.textContent = 'Fecha de despacho';
+            const date = document.createElement('input'); date.type = 'date'; date.name = 'fecha_programada';
+            date.min = todayInBogota(); date.value = date.min; date.required = true; dateLabel.append(date);
+            const slotLabel = document.createElement('label'); slotLabel.textContent = 'Franja horaria';
+            const slot = document.createElement('input'); slot.name = 'franjaHoraria'; slot.maxLength = 80;
+            slot.placeholder = 'Ej. 8:00 a. m. – 12:00 p. m.'; slot.required = true; slotLabel.append(slot);
+            const destinationLabel = document.createElement('label'); destinationLabel.textContent = 'Municipio de entrega';
+            const destination = document.createElement('select'); destination.name = 'municipio_destino';
+            destination.required = true;
+            [['', 'Selecciona el municipio'], ['Dagua', 'Dagua'], ['Buga', 'Buga'], ['Tuluá', 'Tuluá']]
+              .forEach(([value, label]) => {
+                const option = document.createElement('option'); option.value = value;
+                option.textContent = label; destination.append(option);
+              });
+            destinationLabel.append(destination);
+            const routeLabel = document.createElement('label'); routeLabel.textContent = 'Ruta (opcional)';
+            const route = document.createElement('input'); route.name = 'ruta'; route.maxLength = 300;
+            route.placeholder = 'Vereda, recorrido o referencia'; routeLabel.append(route);
+            const submit = document.createElement('button'); submit.textContent = 'Programar despacho';
+            const feedback = document.createElement('p'); feedback.className = 'status dispatch-status';
+            feedback.setAttribute('role', 'status');
+            form.append(dateLabel, slotLabel, destinationLabel, routeLabel, submit, feedback);
+            form.addEventListener('submit', async (event) => {
+              event.preventDefault(); submit.disabled = true;
+              try {
+                await request('/despachos', { method: 'POST', body: JSON.stringify({
+                  pedidoId: order.id,
+                  fecha_programada: date.value,
+                  franjaHoraria: slot.value.trim(),
+                  municipio_destino: destination.value.trim(),
+                  ruta: route.value.trim()
+                }) });
+                await cargarPedidos(vista);
+                tell(statusId, 'Despacho programado. El paso siguiente es marcar la salida a ruta.');
+              } catch (error) {
+                feedback.textContent = error.status === 400
+                  ? 'Revisa la fecha, la franja y el municipio de entrega.'
+                  : `No se pudo programar el despacho: ${error.message}`;
+                submit.disabled = false;
+              }
+            });
+            card.append(form);
           } else if (rol === 'AGRICULTOR' && order.estado === 'EN_DESPACHO') {
+            const nextStep = document.createElement('p'); nextStep.className = 'dispatch-next-step';
+            nextStep.textContent = 'Despacho programado. Al entregar el pedido al transportador, registra la salida para avisar al comprador.';
+            card.append(nextStep);
             const button = document.createElement('button'); button.textContent = 'Marcar salida a ruta';
             button.onclick = async () => { try { await request(`/despachos/${order.id}/en-ruta`, { method: 'PATCH' }); tell(statusId, 'Salida a ruta registrada.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
           } else if (rol === 'AGRICULTOR' && order.estado === 'EN_RUTA') {
+            const nextStep = document.createElement('p'); nextStep.className = 'dispatch-next-step';
+            nextStep.textContent = 'El comprador ve que el pedido va en camino. Marca la entrega cuando reciba la cosecha.';
+            card.append(nextStep);
             const button = document.createElement('button'); button.textContent = 'Marcar entrega completada';
             button.onclick = async () => { try { await request(`/despachos/${order.id}/entregado`, { method: 'PATCH' }); tell(statusId, 'Entrega registrada y precio agregado a las estadísticas.'); await cargarPedidos(vista); } catch (error) { tell(statusId, error.message); } };
             actions.append(button);
@@ -918,8 +963,12 @@ function iniciarAgroValle() {
           card.append(actions); return card;
         });
         byId(listId).replaceChildren(...cards);
-        if (orders.length === 0) tell(statusId, rol === 'COMPRADOR' ? 'Todavía no tienes reservas ni pedidos.' : entregas ? 'Aún no hay despachos programados ni entregas en curso.' : 'Aún no hay reservas pendientes. Cuando un comprador reserve una cosecha aparecerá aquí.');
-        else tell(statusId, `${orders.length} pedido(s) encontrado(s).`);
+        if (orders.length === 0) tell(statusId, rol === 'COMPRADOR' ? 'Todavía no tienes reservas ni pedidos.' : entregas ? 'Aún no hay despachos programados ni entregas en curso.' : 'Todavía no tienes pedidos para gestionar. Cuando un comprador reserve una cosecha aparecerá aquí.');
+        else if (rol === 'AGRICULTOR' && !entregas) {
+          tell(statusId, `${orders.length} pedido(s). Completa el siguiente paso en cada tarjeta; el comprador verá cada cambio en su seguimiento.`);
+        } else if (rol === 'AGRICULTOR') {
+          tell(statusId, `${orders.length} despacho(s). Marca la salida a ruta y luego la entrega para actualizar al comprador.`);
+        } else tell(statusId, `${orders.length} pedido(s) encontrado(s).`);
       } catch (error) { tell(statusId, error.message); }
     }
     byId('ver-pedidos').addEventListener('click', () => cargarPedidos('pedidos'));
