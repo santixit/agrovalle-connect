@@ -1,8 +1,8 @@
 package co.edu.uniajc.agrovalle.repository;
 
 import co.edu.uniajc.agrovalle.domain.Usuario;
-import java.util.Optional;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {

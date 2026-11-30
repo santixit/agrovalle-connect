@@ -41,8 +41,19 @@ public class MensajeContacto {
     this.contenido = contenido;
   }
 
-  public Long getId() { return id; }
-  public Usuario getRemitente() { return remitente; }
-  public String getContenido() { return contenido; }
-  public LocalDateTime getEnviadoEn() { return enviadoEn; }
+  public Long getId() {
+    return id;
+  }
+
+  public Usuario getRemitente() {
+    return remitente;
+  }
+
+  public String getContenido() {
+    return contenido;
+  }
+
+  public LocalDateTime getEnviadoEn() {
+    return enviadoEn;
+  }
 }

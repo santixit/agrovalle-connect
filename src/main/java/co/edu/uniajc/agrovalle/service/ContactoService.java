@@ -16,9 +16,9 @@ import co.edu.uniajc.agrovalle.repository.ContactoRepository;
 import co.edu.uniajc.agrovalle.repository.MensajeContactoRepository;
 import co.edu.uniajc.agrovalle.repository.ProductoRepository;
 import java.util.List;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.context.ApplicationEventPublisher;
 
 @Service
 public class ContactoService {
@@ -61,7 +61,8 @@ public class ContactoService {
 
   @Transactional(readOnly = true)
   public List<ConversacionContactoResponse> listarMios(Long usuarioId) {
-    List<Contacto> contactos = contactoRepository.findByAgricultor_Usuario_IdOrderByCreadoEnDesc(usuarioId);
+    List<Contacto> contactos = contactoRepository
+        .findByAgricultor_Usuario_IdOrderByCreadoEnDesc(usuarioId);
     if (contactos.isEmpty()) {
       contactos = contactoRepository.findByComprador_Usuario_IdOrderByCreadoEnDesc(usuarioId);
     }
