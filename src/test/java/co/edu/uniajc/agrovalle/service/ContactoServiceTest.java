@@ -15,6 +15,7 @@ import co.edu.uniajc.agrovalle.domain.Contacto;
 import co.edu.uniajc.agrovalle.domain.Producto;
 import co.edu.uniajc.agrovalle.repository.CompradorRepository;
 import co.edu.uniajc.agrovalle.repository.ContactoRepository;
+import co.edu.uniajc.agrovalle.repository.MensajeContactoRepository;
 import co.edu.uniajc.agrovalle.repository.ProductoRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,9 +27,10 @@ class ContactoServiceTest {
   private final CompradorRepository compradores = mock(CompradorRepository.class);
   private final ProductoRepository productos = mock(ProductoRepository.class);
   private final ContactoRepository contactos = mock(ContactoRepository.class);
+  private final MensajeContactoRepository mensajes = mock(MensajeContactoRepository.class);
   private final ApplicationEventPublisher eventos = mock(ApplicationEventPublisher.class);
   private final ContactoService servicio = new ContactoService(
-      compradores, productos, contactos, eventos);
+      compradores, productos, contactos, mensajes, eventos);
 
   private final Producto mango = mock(Producto.class);
   private final ContactoRequest solicitud = new ContactoRequest(20L, "¿Cuándo se cosecha?");
@@ -48,7 +50,7 @@ class ContactoServiceTest {
         () -> servicio.contactar(7L, solicitud));
 
     assertEquals("La oferta no tiene un agricultor asociado", error.getMessage());
-    verifyNoInteractions(contactos, eventos);
+    verifyNoInteractions(contactos, mensajes, eventos);
   }
 
   @Test

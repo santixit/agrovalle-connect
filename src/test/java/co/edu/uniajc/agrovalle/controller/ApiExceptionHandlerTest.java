@@ -45,7 +45,7 @@ class ApiExceptionHandlerTest {
     void productoNoEncontradoDevuelve404() {
         assertStatus(
                 404,
-                handler.productoNoEncontrado(new ProductoNoEncontradoException(1L)));
+                handler.recursoNoEncontrado(new ProductoNoEncontradoException(1L)));
     }
 
     @Test
