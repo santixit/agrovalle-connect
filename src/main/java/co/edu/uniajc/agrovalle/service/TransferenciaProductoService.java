@@ -13,6 +13,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Transfiere la responsabilidad sobre ofertas y conserva su historial por producto. */
 @Service
 public class TransferenciaProductoService {
   private final AgricultorRepository agricultorRepository;
@@ -20,6 +21,7 @@ public class TransferenciaProductoService {
   private final ParcelaRepository parcelaRepository;
   private final TransferenciaProductoRepository transferenciaRepository;
 
+  /** Reúne los repositorios para transferir la titularidad y registrar sus cambios. */
   public TransferenciaProductoService(AgricultorRepository agricultorRepository,
       ProductoRepository productoRepository, ParcelaRepository parcelaRepository,
       TransferenciaProductoRepository transferenciaRepository) {
@@ -29,6 +31,7 @@ public class TransferenciaProductoService {
     this.transferenciaRepository = transferenciaRepository;
   }
 
+  /** Transfiere una oferta independiente o todas las ofertas asociadas a su parcela. */
   @Transactional
   public List<TransferenciaProductoResponse> transferir(Long usuarioId, Long productoId,
       Long nuevoAgricultorId) {
@@ -39,30 +42,38 @@ public class TransferenciaProductoService {
     Producto producto = productoRepository.buscarParaActualizar(productoId)
         .orElseThrow(() -> new ProductoNoEncontradoException(productoId));
     Parcela parcela = producto.getParcela();
-    List<Producto> afectados;
-    Agricultor anterior;
     if (parcela != null) {
-      parcela = parcelaRepository.buscarParaActualizar(parcela.getId())
-          .orElseThrow(() -> new IllegalStateException("La parcela ya no está disponible"));
-      anterior = parcela.getAgricultorResponsableActual();
-      if (!anterior.getId().equals(actor.getId())) {
-        throw new OfertaNoPropiaException(productoId);
-      }
-      afectados = productoRepository.findByParcelaId(parcela.getId());
-      parcela.transferirResponsabilidadA(nuevo);
-    } else {
-      anterior = producto.getAgricultor();
-      if (anterior == null || !anterior.getId().equals(actor.getId())) {
-        throw new OfertaNoPropiaException(productoId);
-      }
-      producto.getUbicacion().transferirTitularSinFinca(nuevo);
-      afectados = List.of(producto);
+      return transferirParcela(parcela.getId(), productoId, actor, nuevo);
     }
+    Agricultor anterior = producto.getAgricultor();
+    if (anterior == null || !anterior.getId().equals(actor.getId())) {
+      throw new OfertaNoPropiaException(productoId);
+    }
+    producto.getUbicacion().transferirTitularSinFinca(nuevo);
+    return registrarTransferencias(List.of(producto), anterior, nuevo);
+  }
+
+  private List<TransferenciaProductoResponse> transferirParcela(Long parcelaId, Long productoId,
+      Agricultor actor, Agricultor nuevo) {
+    Parcela parcela = parcelaRepository.buscarParaActualizar(parcelaId)
+        .orElseThrow(() -> new IllegalStateException("La parcela ya no está disponible"));
+    Agricultor anterior = parcela.getAgricultorResponsableActual();
+    if (!anterior.getId().equals(actor.getId())) {
+      throw new OfertaNoPropiaException(productoId);
+    }
+    List<Producto> afectados = productoRepository.findByParcelaId(parcela.getId());
+    parcela.transferirResponsabilidadA(nuevo);
+    return registrarTransferencias(afectados, anterior, nuevo);
+  }
+
+  private List<TransferenciaProductoResponse> registrarTransferencias(List<Producto> afectados,
+      Agricultor anterior, Agricultor nuevo) {
     return afectados.stream().map(afectado -> TransferenciaProductoResponse.from(
         transferenciaRepository.save(new TransferenciaProducto(afectado, anterior, nuevo))))
         .toList();
   }
 
+  /** Devuelve las transferencias del producto en orden cronológico. */
   @Transactional(readOnly = true)
   public List<TransferenciaProductoResponse> historial(Long productoId) {
     if (!productoRepository.existsById(productoId)) {

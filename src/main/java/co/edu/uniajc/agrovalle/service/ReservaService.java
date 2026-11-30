@@ -1,33 +1,34 @@
 package co.edu.uniajc.agrovalle.service;
 
-import co.edu.uniajc.agrovalle.api.dto.ReservaRequest;
-import co.edu.uniajc.agrovalle.api.dto.ReservaResponse;
-import co.edu.uniajc.agrovalle.api.dto.ReservaCarritoRequest;
 import co.edu.uniajc.agrovalle.api.dto.CarritoReservaResponse;
 import co.edu.uniajc.agrovalle.api.dto.PedidoResumenResponse;
+import co.edu.uniajc.agrovalle.api.dto.ReservaCarritoRequest;
+import co.edu.uniajc.agrovalle.api.dto.ReservaItemRequest;
+import co.edu.uniajc.agrovalle.api.dto.ReservaRequest;
+import co.edu.uniajc.agrovalle.api.dto.ReservaResponse;
+import co.edu.uniajc.agrovalle.domain.Agricultor;
 import co.edu.uniajc.agrovalle.domain.Comprador;
 import co.edu.uniajc.agrovalle.domain.DetallePedido;
 import co.edu.uniajc.agrovalle.domain.EstadoPedido;
+import co.edu.uniajc.agrovalle.domain.EstadoProducto;
 import co.edu.uniajc.agrovalle.domain.EventoTrazabilidad;
 import co.edu.uniajc.agrovalle.domain.Pedido;
 import co.edu.uniajc.agrovalle.domain.Producto;
 import co.edu.uniajc.agrovalle.domain.ReglasDisponibilidad;
 import co.edu.uniajc.agrovalle.domain.StockInsuficienteException;
-import co.edu.uniajc.agrovalle.domain.EstadoProducto;
-import co.edu.uniajc.agrovalle.domain.Agricultor;
-import co.edu.uniajc.agrovalle.api.dto.ReservaItemRequest;
 import co.edu.uniajc.agrovalle.repository.CompradorRepository;
 import co.edu.uniajc.agrovalle.repository.EventoTrazabilidadRepository;
 import co.edu.uniajc.agrovalle.repository.PedidoRepository;
 import co.edu.uniajc.agrovalle.repository.ProductoRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+/** Reserva inventario y registra pedidos con sus eventos de trazabilidad. */
 @Service
 public class ReservaService {
   private final CompradorRepository compradorRepository;
@@ -37,6 +38,7 @@ public class ReservaService {
   private final ReglasDisponibilidad reglasDisponibilidad;
   private final CalculadorDescuentoAgricola calculadorDescuentoAgricola;
 
+  /** Reúne los repositorios y reglas de disponibilidad y precio para la reserva. */
   public ReservaService(CompradorRepository compradorRepository,
       ProductoRepository productoRepository, PedidoRepository pedidoRepository,
       EventoTrazabilidadRepository eventoRepository, ReglasDisponibilidad reglasDisponibilidad,
@@ -49,9 +51,10 @@ public class ReservaService {
     this.calculadorDescuentoAgricola = calculadorDescuentoAgricola;
   }
 
+  /** Reserva una cantidad de una oferta activa para el comprador autenticado. */
   @Transactional
   public ReservaResponse reservar(Long usuarioId, ReservaRequest request) {
-    Comprador comprador = compradorRepository.findByUsuario_Id(usuarioId)
+    final Comprador comprador = compradorRepository.findByUsuario_Id(usuarioId)
         .orElseThrow(CompradorNoEncontradoException::new);
     Producto producto = productoRepository.buscarParaActualizar(request.productoId())
         .orElseThrow(() -> new ProductoNoEncontradoException(request.productoId()));
@@ -76,6 +79,7 @@ public class ReservaService {
         request.cantidadKg(), precioPorKg);
   }
 
+  /** Valida el carrito completo y crea un pedido por agricultor en una sola transacción. */
   @Transactional
   public CarritoReservaResponse reservarCarrito(Long usuarioId,
       ReservaCarritoRequest request) {
@@ -86,6 +90,15 @@ public class ReservaService {
       cantidades.merge(item.productoId(), item.cantidadKg(), BigDecimal::add);
     }
 
+    Map<Long, List<Producto>> porAgricultor = agruparOfertasDisponibles(cantidades);
+    List<PedidoResumenResponse> pedidos = new ArrayList<>();
+    for (List<Producto> ofertas : porAgricultor.values()) {
+      pedidos.add(crearPedidoCarrito(comprador, ofertas, cantidades));
+    }
+    return new CarritoReservaResponse(List.copyOf(pedidos));
+  }
+
+  private Map<Long, List<Producto>> agruparOfertasDisponibles(Map<Long, BigDecimal> cantidades) {
     Map<Long, List<Producto>> porAgricultor = new TreeMap<>();
     for (Map.Entry<Long, BigDecimal> entrada : cantidades.entrySet()) {
       Producto producto = productoRepository.buscarParaActualizar(entrada.getKey())
@@ -103,23 +116,23 @@ public class ReservaService {
       porAgricultor.computeIfAbsent(agricultor.getUsuario().getId(), ignored -> new ArrayList<>())
           .add(producto);
     }
+    return porAgricultor;
+  }
 
-    List<PedidoResumenResponse> pedidos = new ArrayList<>();
-    for (List<Producto> ofertas : porAgricultor.values()) {
-      Pedido pedido = new Pedido(comprador);
-      for (Producto producto : ofertas) {
-        BigDecimal cantidad = cantidades.get(producto.getId());
-        producto.actualizarCantidad(producto.getCantidadKg().subtract(cantidad));
-        BigDecimal precioPorKg = calculadorDescuentoAgricola.calcularPrecioUnitario(
-            cantidad, producto.getPrecioPorKg());
-        pedido.agregarDetalle(new DetallePedido(producto, cantidad, precioPorKg));
-      }
-      Pedido guardado = pedidoRepository.save(pedido);
-      eventoRepository.save(new EventoTrazabilidad(guardado, EstadoPedido.PENDIENTE,
-          "Reserva creada desde el carrito de compra"));
-      pedidos.add(PedidoResumenResponse.from(guardado));
+  private PedidoResumenResponse crearPedidoCarrito(Comprador comprador, List<Producto> ofertas,
+      Map<Long, BigDecimal> cantidades) {
+    Pedido pedido = new Pedido(comprador);
+    for (Producto producto : ofertas) {
+      BigDecimal cantidad = cantidades.get(producto.getId());
+      producto.actualizarCantidad(producto.getCantidadKg().subtract(cantidad));
+      BigDecimal precioPorKg = calculadorDescuentoAgricola.calcularPrecioUnitario(
+          cantidad, producto.getPrecioPorKg());
+      pedido.agregarDetalle(new DetallePedido(producto, cantidad, precioPorKg));
     }
-    return new CarritoReservaResponse(List.copyOf(pedidos));
+    Pedido guardado = pedidoRepository.save(pedido);
+    eventoRepository.save(new EventoTrazabilidad(guardado, EstadoPedido.PENDIENTE,
+        "Reserva creada desde el carrito de compra"));
+    return PedidoResumenResponse.from(guardado);
   }
 }
 

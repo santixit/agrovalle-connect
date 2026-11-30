@@ -16,6 +16,7 @@
   <name>agrovalle-connect</name>
 
   <properties>
+    <checkstyle.config.location>checkstyle.xml</checkstyle.config.location>
     <java.version>17</java.version>
     <jacoco.minimum.line.coverage>0.60</jacoco.minimum.line.coverage>
   </properties>
@@ -77,7 +78,7 @@
         <artifactId>maven-checkstyle-plugin</artifactId>
         <version>3.4.0</version>
         <configuration>
-          <configLocation>checkstyle.xml</configLocation>
+          <configLocation>${checkstyle.config.location}</configLocation>
           <failOnViolation>true</failOnViolation>
         </configuration>
         <executions>
