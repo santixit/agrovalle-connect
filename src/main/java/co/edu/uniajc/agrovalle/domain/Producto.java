@@ -1,7 +1,7 @@
 package co.edu.uniajc.agrovalle.domain;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -64,8 +64,8 @@ public class Producto {
     this.estado = activo ? EstadoProducto.DISPONIBLE : EstadoProducto.AGOTADO;
   }
 
-  public Producto(Agricultor agricultor, Finca finca, String nombre, String categoria, String municipio,
-      BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
+  public Producto(Agricultor agricultor, Finca finca, String nombre, String categoria,
+      String municipio, BigDecimal cantidadKg, BigDecimal precioPorKg, LocalDate fechaCosecha) {
     this.nombre = nombre;
     this.categoria = categoria;
     if (finca == null) {

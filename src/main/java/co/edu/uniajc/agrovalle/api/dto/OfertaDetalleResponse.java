@@ -14,8 +14,8 @@ public record OfertaDetalleResponse(Long id, String nombre, String categoria,
     String nombreAgricultor = producto.getAgricultor() == null
         ? null : producto.getAgricultor().getNombre();
     String nombreFinca = producto.getFinca() == null ? null : producto.getFinca().getNombre();
-    return new OfertaDetalleResponse(producto.getId(), producto.getNombre(), producto.getCategoria(),
-        producto.getMunicipio(), producto.getCantidadKg(), producto.getPrecioPorKg(),
-        producto.getFechaCosecha(), nombreAgricultor, nombreFinca);
+    return new OfertaDetalleResponse(producto.getId(), producto.getNombre(),
+        producto.getCategoria(), producto.getMunicipio(), producto.getCantidadKg(),
+        producto.getPrecioPorKg(), producto.getFechaCosecha(), nombreAgricultor, nombreFinca);
   }
 }
