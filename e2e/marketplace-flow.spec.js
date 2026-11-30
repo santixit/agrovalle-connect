@@ -101,8 +101,7 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await contactForm.locator('[name="mensaje"]').fill('¿Tiene disponibilidad para esta semana?');
   await contactForm.getByRole('button', { name: 'Enviar mensaje' }).click();
   await expect(contactForm).toContainText('Mi cuenta');
-  await page.locator('#session-account-link').click();
-  await page.locator('#ver-contactos').click();
+  await page.locator('#buyer-conversations-link').click();
   await page.getByRole('button', { name: 'Abrir conversación' }).click();
   await page.locator('#buyer-chat-form [name="mensaje"]').fill('Quedo atento, gracias.');
   await page.locator('#buyer-chat-form button').click();

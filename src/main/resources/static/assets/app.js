@@ -148,6 +148,7 @@ function iniciarAgroValle() {
       byId('carrito-link').hidden = rol !== 'COMPRADOR';
       byId('buyer-orders-link').hidden = rol !== 'COMPRADOR';
       byId('buyer-favorites-link').hidden = rol !== 'COMPRADOR';
+      byId('buyer-conversations-link').hidden = rol !== 'COMPRADOR';
       byId('buyer-orders-preview').hidden = rol !== 'COMPRADOR';
       byId('ver-favoritos').hidden = rol !== 'COMPRADOR';
       byId('ver-contactos').hidden = rol !== 'COMPRADOR';
@@ -621,6 +622,9 @@ function iniciarAgroValle() {
     });
     byId('buyer-favorites-link').addEventListener('click', async (event) => {
       event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarFavoritos();
+    });
+    byId('buyer-conversations-link').addEventListener('click', async (event) => {
+      event.preventDefault(); window.location.hash = '#cuenta-panel'; await cargarContactos();
     });
     byId('ver-notificaciones').addEventListener('click', async () => {
       vistaActividad = 'notificaciones';
