@@ -89,7 +89,10 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await page.locator('#login-form [name="contrasena"]').fill(password);
   await page.locator('#login-form button[type="submit"]').click();
   await expect(page.locator('#auth-toast')).toHaveText('Sesión iniciada como COMPRADOR.');
-  await expect(page.locator('#inicio-seccion')).toBeVisible();
+  await expect(page.locator('#inicio-seccion')).toBeHidden();
+  await expect(page.locator('#catalogo-seccion')).toBeVisible();
+  await expect(page.locator('#buyer-orders-preview')).toBeVisible();
+  await expect(page.locator('#buyer-orders-link')).toBeVisible();
 
   const offer = page.locator('#catalogo article').filter({ hasText: productName });
   await expect(offer).toBeVisible();
@@ -109,8 +112,9 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   const reservationForm = offer.locator('.product-action-form');
   await reservationForm.locator('[name="cantidad"]').fill('101');
   await reservationForm.getByRole('button', { name: 'Confirmar reserva' }).click();
-  await expect(page.locator('#catalog-status'))
-    .toHaveText('Reserva creada. El agricultor debe confirmarla.');
+  await expect(page.locator('#actividad-status')).toHaveText('1 pedido(s) encontrado(s).');
+  await expect(page.locator('#actividad article')).toContainText('Pedido #');
+  await page.locator('.brand').click();
   await expect(page.locator('#catalogo article').filter({ hasText: productName }))
     .toContainText('49 kg disponibles');
 
@@ -126,6 +130,26 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await page.locator('#farmer-chat-form [name="mensaje"]').fill('Sí, tendremos cosecha el viernes.');
   await page.locator('#farmer-chat-form button').click();
   await expect(page.locator('#farmer-chat-messages')).toContainText('Sí, tendremos cosecha el viernes.');
+
+  await page.locator('#farmer-orders-link').click();
+  const farmerOrder = page.locator('#farmer-orders-list article').filter({ hasText: productName });
+  await expect(farmerOrder).toContainText('PENDIENTE');
+  await farmerOrder.getByRole('button', { name: 'Confirmar reserva' }).click();
+  await expect(page.locator('#farmer-orders-status')).toContainText('Reserva confirmada.');
+
+  await page.locator('#header-login').click();
+  await page.locator('#login-form [name="correo"]').fill(buyerEmail);
+  await page.locator('#login-form [name="contrasena"]').fill(password);
+  await page.locator('#login-form button[type="submit"]').click();
+  const buyerOrder = page.locator('#buyer-orders-list .buyer-order-card').filter({ hasText: productName });
+  await expect(buyerOrder).toContainText('Confirmada');
+  await buyerOrder.getByText('Ver actualizaciones del agricultor').click();
+  await expect(buyerOrder).toContainText('Reserva confirmada por el agricultor');
+
+  await page.locator('#header-login').click();
+  await page.locator('#login-form [name="correo"]').fill(farmerEmail);
+  await page.locator('#login-form [name="contrasena"]').fill(password);
+  await page.locator('#login-form button[type="submit"]').click();
 
   await page.locator('#farmer-products-link').click();
   const farmerOffer = page.locator('#farmer-products-list article').filter({ hasText: productName });
