@@ -1,14 +1,15 @@
 # Guion reproducible de demo — Sprint 3
 
-**Propósito:** demostrar HU-06, HU-02, HU-10 y HU-09 en staging con datos sintéticos. Este guion prepara la demo; no afirma que ya se haya ejecutado.
+**Actualizado:** 2026-11-30
+**Propósito:** ensayar en staging y preparar la demostración completa solicitada por la guía. El recorrido API en staging ya se ejecutó y está registrado en [su evidencia](evidencias/demo-staging-2026-11-30.md); la sustentación en vivo en producción sigue pendiente.
 
 ## Reglas antes de comenzar
 
-1. Usa solamente la URL pública de staging documentada en [deploy-staging.md](../../deploy-staging.md), nunca producción ni la base real de un agricultor.
-2. Abre Postman y crea una variable local baseUrl con la URL de staging. Guarda token y contraseña solo en el entorno local de Postman; no los pongas en Git, capturas o chat.
-3. Usa una cédula sintética, por ejemplo DEMO-SPRINT3-20261119-01, y un correo de prueba que controles. Si el valor ya existe porque la base conserva registros, usa otro sufijo.
-4. Anota el commit o la rama desplegada y la hora de la demo.
-5. En GitHub Projects, confirma quién hará la demostración y quién registrará la decisión del PO.
+1. Para el ensayo técnico usa la URL pública de staging documentada en [deploy-staging.md](../../deploy-staging.md). En la sustentación, la guía exige mostrar el servicio de producción: usa solo cuentas y datos sintéticos controlados por el equipo, nunca datos reales de agricultores o compradores.
+2. Abre Postman y crea una variable local `baseUrl` para el ambiente elegido. Guarda token y contraseña solo en el entorno local; no los pongas en Git, capturas o chat.
+3. En staging, usa una identidad sintética y correo de prueba. En producción, el equipo debe preparar y controlar sus propias cuentas de demostración antes de la sustentación; no reutilices credenciales personales ni datos de terceros.
+4. Antes de presentar, confirma el commit/revisión desplegada, disponibilidad del servicio y que las cuentas de demostración puedan iniciar sesión.
+5. Acuerden quién presenta y quién registra las preguntas y la decisión del PO por cada historia.
 
 ## 1. Crear una cuenta de agricultor de prueba
 
@@ -95,4 +96,4 @@ Antes de guardar, oculta el header Authorization, la contraseña, el token, corr
 
 ## Resultado esperado del recorrido
 
-El recorrido confirma la asociación agricultor–finca–parcela, publica una cosecha, permite consultar su detalle público y comprueba que el propietario puede retirarla del catálogo al marcarla agotada. La aceptación final depende de la decisión real del PO. La lista de cierre está en [checklist-inicio.md](checklist-inicio.md).
+Para cubrir la rúbrica completa, la sustentación debe continuar después de publicar la cosecha: el comprador consulta el catálogo filtrado, ve el detalle y reserva; el agricultor confirma y prepara el pedido, programa el despacho, lo marca en ruta y finalmente como entregado; el comprador comprueba el estado `ENTREGADO` y la trazabilidad. Cierra con el estado del pipeline, JaCoCo, métricas disponibles y sus límites. El recorrido técnico ya comprobado en staging está documentado en [demo-staging-2026-11-30.md](evidencias/demo-staging-2026-11-30.md); eso no acredita que la sustentación de producción ya se haya realizado. La aceptación final depende de la decisión real del PO. La lista de cierre está en [checklist-inicio.md](checklist-inicio.md).
