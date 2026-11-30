@@ -19,6 +19,7 @@ public class CatalogoProductoService {
     this.productoRepository = productoRepository;
   }
 
+  /** Busca ofertas activas con filtros opcionales de municipio y categoría. */
   public List<ProductoResponse> buscar(String municipio, String categoria) {
     String municipioNormalizado = normalizarFiltro(municipio);
     String categoriaNormalizada = normalizarFiltro(categoria);
@@ -41,6 +42,7 @@ public class CatalogoProductoService {
         .stream().map(ProductoResponse::from).toList();
   }
 
+  /** Recupera el detalle público de una oferta por su identificador. */
   public OfertaDetalleResponse consultarDetalle(Long id) {
     Producto producto = productoRepository.findById(id).filter(Producto::isActivo)
         .orElseThrow(() -> new ProductoNoEncontradoException(id));

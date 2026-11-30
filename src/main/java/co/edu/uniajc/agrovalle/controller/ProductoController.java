@@ -34,6 +34,7 @@ public class ProductoController {
   private final GestionProductoService gestionProductoService;
   private final TransferenciaProductoService transferenciaProductoService;
 
+  /** Conecta las consultas de catálogo, la gestión de ofertas y las transferencias. */
   public ProductoController(CatalogoProductoService catalogoProductoService,
       GestionProductoService gestionProductoService,
       TransferenciaProductoService transferenciaProductoService) {
@@ -54,6 +55,7 @@ public class ProductoController {
     return catalogoProductoService.buscarDelAgricultor(Long.valueOf(jwt.getSubject()));
   }
 
+  /** Publica una oferta a nombre del agricultor autenticado y devuelve HTTP 201. */
   @PostMapping
   public ResponseEntity<ProductoResponse> publicar(@AuthenticationPrincipal Jwt jwt,
       @Valid @RequestBody PublicarProductoRequest request) {
@@ -69,6 +71,7 @@ public class ProductoController {
     return ResponseEntity.ok(catalogoProductoService.consultarDetalle(id));
   }
 
+  /** Solicita el cambio de estado de una oferta del agricultor autenticado. */
   @PatchMapping("/{id}/estado")
   public ResponseEntity<ProductoResponse> actualizarEstado(@AuthenticationPrincipal Jwt jwt,
       @org.springframework.web.bind.annotation.PathVariable Long id,

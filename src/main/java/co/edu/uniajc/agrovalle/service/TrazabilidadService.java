@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Expone el historial cronológico de los pedidos del comprador. */
 @Service
 @Transactional(readOnly = true)
 public class TrazabilidadService {
@@ -19,6 +20,7 @@ public class TrazabilidadService {
     this.eventoRepository = eventoRepository;
   }
 
+  /** Comprueba que el pedido pertenece al comprador y devuelve sus eventos en orden temporal. */
   public List<EventoTrazabilidadResponse> consultar(Long usuarioId, Long pedidoId) {
     pedidoRepository.findByIdAndComprador_Usuario_Id(pedidoId, usuarioId)
         .orElseThrow(() -> new PedidoNoEncontradoException(pedidoId));

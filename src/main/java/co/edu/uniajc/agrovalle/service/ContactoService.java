@@ -20,6 +20,9 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Gestiona el contacto inicial sobre una oferta y el intercambio de mensajes entre participantes.
+ */
 @Service
 public class ContactoService {
   private final CompradorRepository compradorRepository;
@@ -28,6 +31,7 @@ public class ContactoService {
   private final MensajeContactoRepository mensajeRepository;
   private final ApplicationEventPublisher eventPublisher;
 
+  /** Reúne los repositorios de ofertas, participantes y mensajes con la publicación de eventos. */
   public ContactoService(CompradorRepository compradorRepository,
       ProductoRepository productoRepository, ContactoRepository contactoRepository,
       MensajeContactoRepository mensajeRepository, ApplicationEventPublisher eventPublisher) {
@@ -38,6 +42,7 @@ public class ContactoService {
     this.eventPublisher = eventPublisher;
   }
 
+  /** Abre una conversación sobre una oferta activa y guarda el primer mensaje del comprador. */
   @Transactional
   public ContactoResponse contactar(Long usuarioId, ContactoRequest request) {
     Comprador comprador = compradorRepository.findByUsuario_Id(usuarioId)
@@ -59,6 +64,7 @@ public class ContactoService {
     return ContactoResponse.from(guardado);
   }
 
+  /** Obtiene las conversaciones del usuario en el rol de agricultor o comprador. */
   @Transactional(readOnly = true)
   public List<ConversacionContactoResponse> listarMios(Long usuarioId) {
     List<Contacto> contactos = contactoRepository
@@ -69,6 +75,7 @@ public class ContactoService {
     return contactos.stream().map(ConversacionContactoResponse::from).toList();
   }
 
+  /** Comprueba la participación del usuario y devuelve los mensajes en orden de envío. */
   @Transactional
   public List<MensajeChatResponse> listarMensajes(Long usuarioId, Long contactoId) {
     Contacto contacto = obtenerContactoParticipante(usuarioId, contactoId);
@@ -76,6 +83,7 @@ public class ContactoService {
         .stream().map(MensajeChatResponse::from).toList();
   }
 
+  /** Guarda un mensaje en la conversación después de identificar al remitente como participante. */
   @Transactional
   public MensajeChatResponse enviarMensaje(Long usuarioId, Long contactoId,
       MensajeChatRequest request) {

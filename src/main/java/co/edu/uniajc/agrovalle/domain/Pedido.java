@@ -73,6 +73,7 @@ public class Pedido {
     return List.copyOf(detalles);
   }
 
+  /** Vincula la línea de producto con este pedido y la incorpora al detalle. */
   public void agregarDetalle(DetallePedido detalle) {
     if (detalle == null) {
       throw new IllegalArgumentException("El detalle del pedido es obligatorio");
@@ -81,6 +82,7 @@ public class Pedido {
     detalles.add(detalle);
   }
 
+  /** Asigna el nuevo estado del pedido y actualiza la fecha del cambio. */
   public void cambiarEstado(EstadoPedido nuevoEstado) {
     if (nuevoEstado == null) {
       throw new IllegalArgumentException("El estado del pedido es obligatorio");

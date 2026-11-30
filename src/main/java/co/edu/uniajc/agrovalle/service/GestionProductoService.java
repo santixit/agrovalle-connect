@@ -24,6 +24,7 @@ public class GestionProductoService {
   private final ParcelaRepository parcelaRepository;
   private final FincaRepository fincaRepository;
 
+  /** Reúne los repositorios que relacionan ofertas, agricultores, fincas y parcelas. */
   public GestionProductoService(ProductoRepository productoRepository,
       AgricultorRepository agricultorRepository, ParcelaRepository parcelaRepository,
       FincaRepository fincaRepository) {
@@ -33,6 +34,7 @@ public class GestionProductoService {
     this.fincaRepository = fincaRepository;
   }
 
+  /** Publica la oferta para el agricultor identificado y resuelve su ubicación de origen. */
   public ProductoResponse publicar(Long usuarioId, PublicarProductoRequest request) {
     Agricultor agricultor = buscarAgricultor(usuarioId);
     Parcela parcela = resolverParcela(agricultor, request);
@@ -40,6 +42,7 @@ public class GestionProductoService {
     return ProductoResponse.from(productoRepository.save(producto));
   }
 
+  /** Valida la titularidad y el cambio solicitado antes de actualizar el estado de la oferta. */
   public ProductoResponse actualizarEstado(Long usuarioId, Long productoId,
       EstadoProductoRequest request) {
     Agricultor agricultor = buscarAgricultor(usuarioId);

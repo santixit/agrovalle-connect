@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Expone las notificaciones que corresponden al usuario autenticado. */
 @RestController
 @RequestMapping("/api/v1/notificaciones")
 public class NotificacionController {

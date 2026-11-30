@@ -11,6 +11,9 @@ public record ProductoResponse(Long id, String nombre, String categoria,
     @JsonProperty("precio_por_kg") BigDecimal precioPorKg,
     @JsonProperty("fecha_cosecha") LocalDate fechaCosecha, String agricultor) {
 
+  /**
+   * Recoge los datos comerciales de la oferta y el nombre del agricultor cuando está disponible.
+   */
   public static ProductoResponse from(Producto producto) {
     return new ProductoResponse(producto.getId(), producto.getNombre(),
         producto.getCategoria(), producto.getMunicipio(), producto.getCantidadKg(),

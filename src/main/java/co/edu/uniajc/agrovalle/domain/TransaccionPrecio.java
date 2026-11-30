@@ -36,6 +36,7 @@ public class TransaccionPrecio {
 
   protected TransaccionPrecio() { }
 
+  /** Registra la cantidad y el precio por kilogramo del producto en la transacción. */
   public TransaccionPrecio(Producto producto, BigDecimal cantidadKg, BigDecimal precioPorKg) {
     this.producto = producto;
     this.cantidadKg = cantidadKg;

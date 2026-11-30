@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Expone la programación del despacho y el registro de su salida y entrega. */
 @RestController
 @RequestMapping("/api/v1/despachos")
 public class DespachoController {

@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import org.springframework.stereotype.Service;
 
+/** Aplica un descuento del cinco por ciento al precio unitario cuando el peso supera los 100 kg. */
 @Service
 public class DescuentoMayoristaService implements CalculadorDescuentoAgricola {
   private static final BigDecimal LIMITE_KILOS_DESCUENTO = new BigDecimal("100");

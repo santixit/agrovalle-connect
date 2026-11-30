@@ -15,6 +15,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
+/** Valida las credenciales de una cuenta y emite tokens de acceso. */
 @Service
 public class AutenticacionService {
 
@@ -23,6 +24,7 @@ public class AutenticacionService {
   private final PasswordEncoder passwordEncoder;
   private final JwtEncoder jwtEncoder;
 
+  /** Reúne la consulta de cuentas, la verificación de contraseñas y el emisor de tokens. */
   public AutenticacionService(UsuarioRepository usuarioRepository,
       PasswordEncoder passwordEncoder, JwtEncoder jwtEncoder) {
     this.usuarioRepository = usuarioRepository;
@@ -30,6 +32,7 @@ public class AutenticacionService {
     this.jwtEncoder = jwtEncoder;
   }
 
+  /** Comprueba las credenciales y devuelve un token Bearer con su vigencia en segundos. */
   public TokenResponse iniciarSesion(LoginRequest request) {
     Usuario usuario = usuarioRepository.findByCorreoIgnoreCase(request.correo().trim())
         .filter(Usuario::isActivo)

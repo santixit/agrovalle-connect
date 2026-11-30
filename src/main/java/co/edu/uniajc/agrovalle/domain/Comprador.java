@@ -48,6 +48,7 @@ public class Comprador {
     this(usuario, nombre, null, null, telefono, tipoComercio);
   }
 
+  /** Asocia los datos personales y de contacto del comprador con su cuenta. */
   public Comprador(Usuario usuario, String nombre, String tipoDocumento, String cedula,
       String telefono, String tipoComercio) {
     this.usuario = usuario;

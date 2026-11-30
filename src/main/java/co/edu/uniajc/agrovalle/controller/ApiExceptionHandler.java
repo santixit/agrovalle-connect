@@ -37,6 +37,7 @@ public class ApiExceptionHandler {
         .body(Map.of("error", exception.getMessage()));
   }
 
+  /** Devuelve HTTP 409 para correos duplicados y HTTP 400 para datos de cuenta inválidos. */
   @ExceptionHandler({CorreoDuplicadoException.class, DatosCuentaInvalidosException.class})
   public ResponseEntity<Map<String, String>> cuentaInvalida(RuntimeException exception) {
     HttpStatus status = exception instanceof CorreoDuplicadoException
@@ -110,6 +111,7 @@ public class ApiExceptionHandler {
     return ResponseEntity.badRequest().body(Map.of("error", exception.getMessage()));
   }
 
+  /** Devuelve HTTP 400 con un mensaje de validación para el cuerpo de la solicitud. */
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<Map<String, String>> datosInvalidos(
       MethodArgumentNotValidException exception) {

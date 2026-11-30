@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/** Consulta pedidos según la identidad del comprador o del agricultor y el estado del pedido. */
 public interface PedidoRepository extends JpaRepository<Pedido, Long> {
   Optional<Pedido> findByIdAndComprador_Usuario_Id(Long id, Long usuarioId);
 

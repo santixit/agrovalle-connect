@@ -36,6 +36,7 @@ public class DetallePedido {
 
   protected DetallePedido() { }
 
+  /** Conserva el producto, los kilogramos y el precio unitario acordados para el pedido. */
   public DetallePedido(Producto producto, BigDecimal cantidadKg, BigDecimal precioPorKg) {
     this.producto = producto;
     this.cantidadKg = cantidadKg;

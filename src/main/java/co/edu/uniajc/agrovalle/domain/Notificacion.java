@@ -41,6 +41,7 @@ public class Notificacion {
 
   protected Notificacion() { }
 
+  /** Crea un aviso dirigido a un usuario con el tipo y el texto indicados. */
   public Notificacion(Usuario usuario, TipoNotificacion tipo, String mensaje) {
     this.usuario = usuario;
     this.tipo = tipo;

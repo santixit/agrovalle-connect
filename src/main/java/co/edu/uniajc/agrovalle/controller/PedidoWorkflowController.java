@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Recibe las solicitudes del agricultor para confirmar y preparar pedidos. */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class PedidoWorkflowController {

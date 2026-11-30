@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/** Consulta el catálogo y permite bloquear ofertas al actualizar sus existencias. */
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
   @Lock(LockModeType.PESSIMISTIC_WRITE)

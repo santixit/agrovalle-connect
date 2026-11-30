@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Expone el inicio de sesión por correo y contraseña. */
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AutenticacionController {

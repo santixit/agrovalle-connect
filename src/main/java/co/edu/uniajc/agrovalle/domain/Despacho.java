@@ -55,6 +55,7 @@ public class Despacho {
 
   protected Despacho() { }
 
+  /** Programa la entrega de un pedido con su ruta, peso y costo de transporte. */
   public Despacho(Pedido pedido, LocalDate fechaProgramada, String franjaHoraria, String ruta,
       String municipioDestino, BigDecimal pesoTotalKg, BigDecimal costoFlete) {
     this.pedido = pedido;
@@ -106,6 +107,7 @@ public class Despacho {
     return creadoEn;
   }
 
+  /** Completa la entrega de un despacho programado o en ruta. */
   public void marcarEntregado() {
     if (estado != EstadoDespacho.PROGRAMADO && estado != EstadoDespacho.EN_RUTA) {
       throw new IllegalStateException("El despacho no puede marcarse como entregado");
@@ -113,6 +115,7 @@ public class Despacho {
     estado = EstadoDespacho.ENTREGADO;
   }
 
+  /** Registra la salida de un despacho que todavía está programado. */
   public void marcarEnRuta() {
     if (estado != EstadoDespacho.PROGRAMADO) {
       throw new IllegalStateException("Solo un despacho programado puede salir a ruta");

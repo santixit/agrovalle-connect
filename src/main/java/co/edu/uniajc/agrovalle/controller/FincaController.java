@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Gestiona las fincas del agricultor autenticado y el alta de sus parcelas. */
 @RestController
 @RequestMapping("/api/v1/fincas")
 public class FincaController {
@@ -41,6 +42,7 @@ public class FincaController {
     return fincaService.listar(Long.valueOf(jwt.getSubject()));
   }
 
+  /** Registra una parcela en la finca indicada para el agricultor autenticado. */
   @PostMapping("/{fincaId}/parcelas")
   public ResponseEntity<ParcelaResponse> crearParcela(@AuthenticationPrincipal Jwt jwt,
       @org.springframework.web.bind.annotation.PathVariable Long fincaId,

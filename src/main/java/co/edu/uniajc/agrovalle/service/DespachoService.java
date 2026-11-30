@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Coordina el transporte de un pedido, su trazabilidad y el registro de precios al entregarlo. */
 @Service
 public class DespachoService {
   private final PedidoRepository pedidoRepository;
@@ -21,6 +22,9 @@ public class DespachoService {
   private final TransaccionPrecioRepository transaccionPrecioRepository;
   private final CalculadorFleteService calculadorFleteService;
 
+  /**
+   * Conecta la gestión de pedidos y despachos con el cálculo de flete y el historial de precios.
+   */
   public DespachoService(PedidoRepository pedidoRepository,
       DespachoRepository despachoRepository, PedidoWorkflowService workflowService,
       TransaccionPrecioRepository transaccionPrecioRepository,
@@ -32,6 +36,7 @@ public class DespachoService {
     this.calculadorFleteService = calculadorFleteService;
   }
 
+  /** Calcula el flete y programa el despacho del pedido que corresponde al agricultor. */
   @Transactional
   public DespachoResponse programar(Long usuarioAgricultorId,
       ProgramarDespachoRequest request) {
@@ -56,6 +61,7 @@ public class DespachoService {
     return DespachoResponse.from(despacho);
   }
 
+  /** Registra la entrega y conserva los precios de los productos del pedido. */
   @Transactional
   public DespachoResponse marcarEntregado(Long usuarioAgricultorId, Long pedidoId) {
     Pedido pedido = pedidoRepository.findById(pedidoId)
@@ -78,6 +84,7 @@ public class DespachoService {
     return DespachoResponse.from(despachoRepository.save(despacho));
   }
 
+  /** Registra la salida a ruta y actualiza el estado del pedido correspondiente. */
   @Transactional
   public DespachoResponse marcarEnRuta(Long usuarioAgricultorId, Long pedidoId) {
     Pedido pedido = pedidoRepository.findById(pedidoId)

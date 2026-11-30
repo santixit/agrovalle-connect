@@ -17,6 +17,7 @@ public class CalculadorFleteService {
         estrategia -> normalizar(estrategia.getMunicipio()), Function.identity()));
   }
 
+  /** Calcula el flete para el peso indicado con la estrategia del municipio de destino. */
   public BigDecimal calcular(String municipio, BigDecimal pesoKg) {
     if (municipio == null || municipio.isBlank()) {
       throw new IllegalArgumentException("El municipio de destino es obligatorio");

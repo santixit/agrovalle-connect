@@ -35,6 +35,7 @@ public class MensajeContacto {
 
   protected MensajeContacto() { }
 
+  /** Asocia el contenido de un mensaje con su conversación y su remitente. */
   public MensajeContacto(Contacto contacto, Usuario remitente, String contenido) {
     this.contacto = contacto;
     this.remitente = remitente;

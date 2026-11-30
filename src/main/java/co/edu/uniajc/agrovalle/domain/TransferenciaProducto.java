@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
+/** Registro histórico del cambio de responsabilidad sobre un producto. */
 @Entity
 @Table(name = "transferencias_producto")
 public class TransferenciaProducto {
@@ -36,6 +37,9 @@ public class TransferenciaProducto {
 
   protected TransferenciaProducto() { }
 
+  /**
+   * Vincula el producto con los agricultores anterior y nuevo en el momento de la transferencia.
+   */
   public TransferenciaProducto(Producto producto, Agricultor agricultorAnterior,
       Agricultor agricultorNuevo) {
     if (producto == null || agricultorAnterior == null || agricultorNuevo == null

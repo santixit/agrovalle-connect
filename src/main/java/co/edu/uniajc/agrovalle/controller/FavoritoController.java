@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Permite al comprador guardar, consultar y quitar ofertas favoritas. */
 @RestController
 @RequestMapping("/api/v1/favoritos")
 public class FavoritoController {

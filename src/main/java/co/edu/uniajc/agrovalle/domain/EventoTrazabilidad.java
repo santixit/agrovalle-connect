@@ -38,6 +38,7 @@ public class EventoTrazabilidad {
 
   protected EventoTrazabilidad() { }
 
+  /** Registra el estado y la descripción del cambio ocurrido en un pedido. */
   public EventoTrazabilidad(Pedido pedido, EstadoPedido estado, String descripcion) {
     this.pedido = pedido;
     this.estado = estado;

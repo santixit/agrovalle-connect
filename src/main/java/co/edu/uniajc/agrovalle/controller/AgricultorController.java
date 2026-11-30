@@ -24,6 +24,7 @@ public class AgricultorController {
     this.agricultorService = agricultorService;
   }
 
+  /** Registra al agricultor y devuelve la ubicación HTTP de su perfil. */
   @PostMapping("/auth/register")
   public ResponseEntity<AgricultorResponse> registrar(
       @Valid @RequestBody RegistroAgricultorRequest request) {

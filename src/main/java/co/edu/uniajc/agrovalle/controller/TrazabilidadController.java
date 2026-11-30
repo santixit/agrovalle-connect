@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Permite consultar los cambios de estado registrados para un pedido. */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class TrazabilidadController {

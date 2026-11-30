@@ -41,6 +41,7 @@ public class Finca {
 
   protected Finca() { }
 
+  /** Identifica la finca del agricultor por su nombre, municipio y dirección. */
   public Finca(Agricultor agricultor, String nombre, String municipio, String direccion) {
     this.agricultor = agricultor;
     this.nombre = nombre;

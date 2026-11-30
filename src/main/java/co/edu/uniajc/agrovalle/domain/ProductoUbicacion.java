@@ -12,6 +12,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+/** Representa la procedencia de la oferta mediante una parcela o un municipio independiente. */
 @Entity
 @Table(name = "producto_ubicacion")
 public class ProductoUbicacion {
@@ -45,6 +46,7 @@ public class ProductoUbicacion {
     this.municipioSinFinca = municipioSinFinca;
   }
 
+  /** Asocia la oferta a una parcela para obtener su municipio y su responsable actual. */
   public static ProductoUbicacion enParcela(Producto producto, Parcela parcela) {
     if (parcela == null) {
       throw new IllegalArgumentException("La parcela es obligatoria");
@@ -52,6 +54,7 @@ public class ProductoUbicacion {
     return new ProductoUbicacion(producto, parcela, null, null);
   }
 
+  /** Asocia la oferta al agricultor y exige un municipio para la ubicación independiente. */
   public static ProductoUbicacion sinFinca(Producto producto, Agricultor agricultor,
       String municipio) {
     if (municipio == null || municipio.isBlank()) {
@@ -92,6 +95,7 @@ public class ProductoUbicacion {
     return agricultorSinFinca;
   }
 
+  /** Cambia el titular directo de una oferta cuya ubicación es independiente de una parcela. */
   public void transferirTitularSinFinca(Agricultor agricultorNuevo) {
     if (parcela != null) {
       throw new IllegalStateException("El titular se administra desde la parcela");

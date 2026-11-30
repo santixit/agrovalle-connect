@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Recibe reservas individuales y de carrito del comprador autenticado. */
 @RestController
 @RequestMapping("/api/v1/reservas")
 public class ReservaController {
@@ -25,6 +26,7 @@ public class ReservaController {
     this.reservaService = reservaService;
   }
 
+  /** Reserva la cantidad solicitada de una oferta y devuelve la ubicación de la reserva. */
   @PostMapping
   public ResponseEntity<ReservaResponse> reservar(@AuthenticationPrincipal Jwt jwt,
       @Valid @RequestBody ReservaRequest request) {
@@ -33,6 +35,7 @@ public class ReservaController {
         .body(response);
   }
 
+  /** Reserva los productos del carrito y devuelve los pedidos creados. */
   @PostMapping("/carrito")
   public ResponseEntity<CarritoReservaResponse> reservarCarrito(
       @AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ReservaCarritoRequest request) {

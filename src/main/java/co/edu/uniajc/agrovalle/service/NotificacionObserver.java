@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+/** Convierte eventos de contacto y de pedido en avisos para sus destinatarios. */
 @Component
 public class NotificacionObserver {
   private final UsuarioRepository usuarioRepository;
@@ -31,6 +32,7 @@ public class NotificacionObserver {
         guardarNotificacion(usuario, event));
   }
 
+  /** Genera el aviso para el comprador cuando cambia el estado de su pedido. */
   @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
   @Transactional(propagation = Propagation.REQUIRES_NEW)
   public void alCambiarPedido(PedidoEstadoCambiadoEvent event) {

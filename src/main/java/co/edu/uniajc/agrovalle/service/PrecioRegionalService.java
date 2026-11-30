@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Calcula precios de referencia por categoría a partir de las transacciones recientes. */
 @Service
 @Transactional(readOnly = true)
 public class PrecioRegionalService {
@@ -21,6 +22,7 @@ public class PrecioRegionalService {
     this.repository = repository;
   }
 
+  /** Devuelve el promedio por kilogramo en COP o un promedio nulo si no hay transacciones. */
   public PrecioRegionalResponse consultar(String categoria) {
     List<TransaccionPrecio> transacciones = repository.buscarRecientesPorCategoria(
         categoria.trim(), LocalDateTime.now().minusHours(24), PageRequest.of(0, MAX_TRANSACCIONES));

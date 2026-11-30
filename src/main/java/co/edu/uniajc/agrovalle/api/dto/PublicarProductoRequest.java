@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/** Datos de cosecha, precio, cantidad y ubicación para publicar una oferta. */
 public record PublicarProductoRequest(
     @NotBlank(message = "Escribe el nombre del producto")
     @Size(max = 120, message = "El nombre del producto no puede superar 120 caracteres")
