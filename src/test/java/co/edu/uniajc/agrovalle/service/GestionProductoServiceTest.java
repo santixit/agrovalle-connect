@@ -1,6 +1,7 @@
 package co.edu.uniajc.agrovalle.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
@@ -350,6 +351,42 @@ class GestionProductoServiceTest {
                                                 7L, 20L, new EstadoProductoRequest(EstadoProducto.DISPONIBLE)));
 
                 assertEquals(EstadoProducto.PAUSADO, mango.getEstado());
+                verify(productoRepository, never()).save(any(Producto.class));
+        }
+
+        @Test
+        void retirarPublicacionOcultaLaOfertaYConservaElRegistro() {
+                Agricultor ana = new Agricultor("Ana Ruiz", "TEST-1", "Dagua");
+                ReflectionTestUtils.setField(ana, "id", 12L);
+                Producto mango = Producto.sinFinca(
+                                ana, "Dagua", "Mango", "Frutas", BigDecimal.TEN,
+                                BigDecimal.ONE, LocalDate.now());
+                when(agricultorRepository.findByUsuario_Id(7L)).thenReturn(Optional.of(ana));
+                when(productoRepository.buscarParaActualizar(20L)).thenReturn(Optional.of(mango));
+                when(productoRepository.save(mango)).thenReturn(mango);
+
+                gestionProductoService.retirarPublicacion(7L, 20L);
+
+                assertEquals(EstadoProducto.PAUSADO, mango.getEstado());
+                assertFalse(mango.isActivo());
+                verify(productoRepository).save(mango);
+        }
+
+        @Test
+        void retirarPublicacionRechazaOfertaDeOtroAgricultor() {
+                Agricultor propietaria = new Agricultor("Ana Ruiz", "TEST-1", "Dagua");
+                ReflectionTestUtils.setField(propietaria, "id", 12L);
+                Agricultor solicitante = new Agricultor("Luis Pérez", "TEST-2", "Palmira");
+                ReflectionTestUtils.setField(solicitante, "id", 13L);
+                Producto mango = Producto.sinFinca(
+                                propietaria, "Dagua", "Mango", "Frutas", BigDecimal.TEN,
+                                BigDecimal.ONE, LocalDate.now());
+                when(agricultorRepository.findByUsuario_Id(7L)).thenReturn(Optional.of(solicitante));
+                when(productoRepository.buscarParaActualizar(20L)).thenReturn(Optional.of(mango));
+
+                assertThrows(OfertaNoPropiaException.class,
+                                () -> gestionProductoService.retirarPublicacion(7L, 20L));
+
                 verify(productoRepository, never()).save(any(Producto.class));
         }
 

@@ -24,14 +24,16 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
   @Query("select p from Producto p join p.ubicacion u left join u.parcela parcela "
       + "left join parcela.agricultorResponsableActual responsable "
       + "left join u.agricultorSinFinca independiente "
-      + "where responsable.usuario.id = :usuarioId or independiente.usuario.id = :usuarioId "
+      + "where (responsable.usuario.id = :usuarioId or independiente.usuario.id = :usuarioId) "
+      + "and p.activo = true "
       + "order by p.creadoEn desc")
   List<Producto> buscarDelAgricultor(@Param("usuarioId") Long usuarioId);
 
   @Query("select p from Producto p join p.ubicacion u left join u.parcela parcela "
       + "left join parcela.agricultorResponsableActual responsable "
       + "left join u.agricultorSinFinca independiente "
-      + "where responsable.usuario.id = :usuarioId or independiente.usuario.id = :usuarioId "
+      + "where (responsable.usuario.id = :usuarioId or independiente.usuario.id = :usuarioId) "
+      + "and p.activo = true "
       + "order by p.creadoEn desc")
   List<Producto> findByAgricultor_Usuario_IdOrderByCreadoEnDesc(
       @Param("usuarioId") Long usuarioId);

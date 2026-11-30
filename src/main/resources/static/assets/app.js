@@ -581,6 +581,49 @@ function iniciarAgroValle() {
       byId('farmer-publish-form').hidden = vista !== 'publicar';
       byId('farmer-farms-view').hidden = vista !== 'fincas';
     }
+    async function cargarProductosAgricultor() {
+      cambiarVistaAgricultor('productos');
+      tell('farmer-products-status', 'Cargando tus cosechas…');
+      try {
+        const productos = await request('/productos/mias');
+        const cards = productos.map((producto) => {
+          const card = document.createElement('article'); card.className = 'card';
+          const title = document.createElement('h3'); title.textContent = producto.nombre;
+          const details = document.createElement('p');
+          details.textContent = `${producto.categoria} · ${producto.municipio}`;
+          const quantity = document.createElement('p');
+          quantity.textContent = `${producto.cantidad_kg ?? 'Disponibilidad por confirmar'} kg · ${formatCop(producto.precio_por_kg)}/kg`;
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.className = 'secondary';
+          remove.textContent = 'Eliminar publicación';
+          remove.addEventListener('click', async () => {
+            const confirmed = window.confirm(
+              'La cosecha dejará de aparecer en el catálogo. Las reservas y conversaciones existentes se conservarán. ¿Deseas continuar?');
+            if (!confirmed) return;
+            remove.disabled = true;
+            try {
+              await request(`/productos/${producto.id}`, { method: 'DELETE' });
+              await buscar();
+              await cargarPanelAgricultor();
+              await cargarProductosAgricultor();
+              tell('farmer-products-status', 'Publicación retirada del catálogo. Se conservaron las reservas y conversaciones.');
+            } catch (error) {
+              tell('farmer-products-status', error.message);
+              remove.disabled = false;
+            }
+          });
+          card.append(title, details, quantity, remove);
+          return card;
+        });
+        byId('farmer-products-list').replaceChildren(...cards);
+        tell('farmer-products-status', productos.length
+          ? `${productos.length} cosecha(s) publicada(s).`
+          : 'No tienes cosechas activas en el catálogo.');
+      } catch (error) {
+        byId('farmer-products-list').replaceChildren();
+        tell('farmer-products-status', error.message);
+      }
+    }
     async function cargarContactos() {
       vistaActividad = 'contactos';
       try {
@@ -745,6 +788,7 @@ function iniciarAgroValle() {
       event.preventDefault();
       const action = link.dataset.dashboardAction;
       if (action === 'contactos') await cargarContactos();
+      else if (action === 'productos') await cargarProductosAgricultor();
       else if (action === 'pedidos') await cargarPedidos();
       else if (['resumen', 'publicar', 'fincas'].includes(action)) cambiarVistaAgricultor(action);
       else if (action === 'catalogo') {
