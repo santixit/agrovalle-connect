@@ -231,6 +231,15 @@ summary { cursor: pointer; color: var(--forest); font-weight: 700; }
 .buyer-order-steps li.is-complete::before, .buyer-order-steps li.is-current::before { border-color: var(--leaf); background: var(--leaf); box-shadow: inset 0 0 0 2px #fffefa; }
 .buyer-order-steps li.is-complete:not(:last-child)::after { background: var(--leaf); }
 .order-cancelled { margin: 0; padding: .6rem .75rem; border-radius: 8px; background: #fbefec; color: #8b4034; font-size: .85rem; font-weight: 700; }
+.farmer-order-card { align-content: start; gap: .75rem; }
+.farmer-order-card > .actions { margin: 0; }
+.dispatch-next-step { margin: 0; padding: .65rem .8rem; border-left: 3px solid var(--sun); border-radius: 0 8px 8px 0; background: #faf5e9; color: #5e5a48; font-size: .82rem; }
+.dispatch-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: .7rem; padding: .85rem; border: 1px solid #dfe3d5; border-radius: 11px; background: #f8f8f1; }
+.dispatch-form label { min-width: 0; font-size: .8rem; }
+.dispatch-form input { min-width: 0; min-height: 2.55rem; background: #fffefa; font-size: .84rem; }
+.dispatch-form button, .dispatch-form .dispatch-status { grid-column: 1 / -1; }
+.dispatch-form button { width: 100%; }
+.dispatch-form .dispatch-status { min-height: 0; }
 .order-history { padding-top: .55rem; border-top: 1px solid #ebe8dc; }
 .order-history summary { font-size: .8rem; }
 .order-history-events { display: grid; gap: .4rem; margin-top: .65rem; }
@@ -414,6 +423,8 @@ body[data-view="registro"] #registro-details { display: block; margin: 0; paddin
   .buyer-orders-heading { align-items: start; flex-direction: column; }
   .buyer-orders-all { align-self: start; }
   .buyer-order-steps { grid-template-columns: repeat(6, minmax(62px, 1fr)); overflow-x: auto; }
+  .dispatch-form { grid-template-columns: 1fr; }
+  .dispatch-form button, .dispatch-form .dispatch-status { grid-column: 1; }
 }
 
 @media (max-width: 560px) {

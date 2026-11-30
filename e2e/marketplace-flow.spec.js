@@ -132,9 +132,9 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
 
   await page.locator('#farmer-orders-link').click();
   const farmerOrder = page.locator('#farmer-orders-list article').filter({ hasText: productName });
-  await expect(farmerOrder).toContainText('PENDIENTE');
+  await expect(farmerOrder).toContainText('Reserva recibida');
   await farmerOrder.getByRole('button', { name: 'Confirmar reserva' }).click();
-  await expect(farmerOrder).toContainText('CONFIRMADO');
+  await expect(farmerOrder).toContainText('Confirmada');
 
   await page.locator('#header-login').click();
   await page.locator('#login-form [name="correo"]').fill(buyerEmail);
@@ -144,6 +144,37 @@ test('agricultor y comprador publican, reservan y conversan desde el navegador',
   await expect(buyerOrder).toContainText('Confirmada');
   await buyerOrder.getByText('Ver actualizaciones del agricultor').click();
   await expect(buyerOrder).toContainText('Reserva confirmada por el agricultor');
+
+  await page.locator('#header-login').click();
+  await page.locator('#login-form [name="correo"]').fill(farmerEmail);
+  await page.locator('#login-form [name="contrasena"]').fill(password);
+  await page.locator('#login-form button[type="submit"]').click();
+
+  await page.locator('#farmer-orders-link').click();
+  await farmerOrder.getByRole('button', { name: 'Iniciar preparación' }).click();
+  await expect(farmerOrder).toContainText('En preparación');
+  await farmerOrder.getByRole('button', { name: 'Programar despacho' }).click();
+  const dispatchForm = farmerOrder.locator('.dispatch-form');
+  await dispatchForm.locator('[name="fecha_programada"]')
+    .fill(new Date(Date.now() + 86_400_000).toISOString().slice(0, 10));
+  await dispatchForm.locator('[name="franjaHoraria"]').fill('8:00 a. m. - 12:00 p. m.');
+  await dispatchForm.locator('[name="municipio_destino"]').selectOption('Dagua');
+  await dispatchForm.locator('[name="ruta"]').fill('Ruta de prueba');
+  await dispatchForm.getByRole('button', { name: 'Programar despacho' }).click();
+  await expect(farmerOrder).toContainText('Despacho programado');
+  await farmerOrder.getByRole('button', { name: 'Marcar salida a ruta' }).click();
+  await expect(farmerOrder).toContainText('En ruta');
+  await farmerOrder.getByRole('button', { name: 'Marcar entrega completada' }).click();
+  await expect(farmerOrder).toContainText('Entregada');
+
+  await page.locator('#header-login').click();
+  await page.locator('#login-form [name="correo"]').fill(buyerEmail);
+  await page.locator('#login-form [name="contrasena"]').fill(password);
+  await page.locator('#login-form button[type="submit"]').click();
+  const deliveredOrder = page.locator('#buyer-orders-list .buyer-order-card').filter({ hasText: productName });
+  await expect(deliveredOrder).toContainText('Entregada');
+  await deliveredOrder.getByText('Ver actualizaciones del agricultor').click();
+  await expect(deliveredOrder).toContainText('Entrega completada');
 
   await page.locator('#header-login').click();
   await page.locator('#login-form [name="correo"]').fill(farmerEmail);
