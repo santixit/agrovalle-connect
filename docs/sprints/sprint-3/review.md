@@ -1,7 +1,7 @@
 # Sprint 3 — revisión del incremento de validación
 
 **Actualizado:** 2026-12-01
-**Estado:** CI, readiness y despliegues de la revisión final aprobados; se verificó el recorrido API en staging con datos sintéticos. En producción, Postman confirmó el cambio a `AGOTADO` y que la oferta ya no aparece en el catálogo. La presentación formal al PO y su decisión siguen pendientes. Este documento no se presenta como acta de una ceremonia celebrada.
+**Estado:** CI, readiness y despliegues de la revisión final aprobados; se verificó el recorrido API en staging con datos sintéticos. En producción, Postman confirmó HU-09 (cambio a `AGOTADO` y exclusión del catálogo) y HU-10 (detalle de oferta, 200 OK). La presentación formal al PO y su decisión siguen pendientes. Este documento no se presenta como acta de una ceremonia celebrada.
 
 ## Resultado automatizado disponible
 
@@ -14,7 +14,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 | HU-02 — publicar cosecha | Pruebas de autenticación, publicación, fecha pasada y escenario integrado; `AgrovalleConnectApplicationTests`. | CI final aprobada; resultado individual por método no publicado. | Cosecha sintética publicada en staging; falta demo en producción. | No registrada; no se declara aceptada. |
 | HU-06 — registrar finca | `FincaRepositoryTests` (2/2) y `AgrovalleConnectApplicationTests` (28/28; incluye `fincaOfertaReservaDespachoTrazabilidadYFavoritos`). | CI aprobada para `644a9cdd`; resultado por clase publicado en [evidencia JUnit HU-06](evidencias/junit-HU-06-2026-11-30.md); el workflow no conserva XML Surefire por método. | Finca/parcela sintéticas en staging; en producción, `POST /api/v1/fincas` respondió 201 ([captura y detalle](evidencias/demo-produccion-HU-06-2026-12-01.md)); falta verificar el GET de listado y la demo completa. | Pendiente; no se declara aceptada. |
 | HU-09 — cambiar estado | `GestionProductoServiceTest` (20/20; incluye rechazo a otra propiedad y falta de inventario) y `AgrovalleConnectApplicationTests` (28/28; incluye flujo integrado de estado, catálogo y pedido). | CI aprobada para `644a9cdd`; resultado por clase publicado en [evidencia JUnit HU-09](evidencias/junit-HU-09-2026-11-30.md); no se conservó XML Surefire por método. | Staging documentado ([recorrido](evidencias/demo-staging-2026-11-30.md)). En producción, Postman confirmó `PATCH /api/v1/productos/2/estado` = 200 y el filtro `GET /api/v1/productos?municipio=Dagua&categoria=Frutas` = 200 con `[]`; [captura del catálogo](evidencias/05-hu09-produccion-catalogo.png). La captura del PATCH requiere censura antes de publicarse. | Pendiente; no se declara aceptada. |
-| HU-10 — consultar detalle | Prueba de detalle inactivo y escenario integrado de datos/privacidad. | CI final aprobada; resultado individual por método no publicado. | Detalle y filtro consultados en staging; falta demo en producción. | No registrada; no se declara aceptada. |
+| HU-10 — consultar detalle | `OfertaDetalleResponseTest` (2/2), `CatalogoProductoServiceTest` (5/5) y `AgrovalleConnectApplicationTests` (28/28; escenario integrado verifica detalle, relaciones y privacidad). | CI aprobada para `644a9cdd`; [resultado JUnit HU-10](evidencias/junit-HU-10-2026-11-30.md). | Detalle disponible en staging; en producción `GET /api/v1/productos/1` respondió 200 el 2026-12-01. La captura de Postman contiene un nombre completo y no se publica sin censura. | PO pendiente; no se declara aceptada. |
 
 ## Comparación con el criterio de cierre
 
@@ -24,7 +24,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 | Checkstyle, JaCoCo y E2E del estado final | **Cumplido** | [Workflow 46507629190](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190), CI aprobada para `644a9cd`. |
 | Readiness de staging y producción | **Cumplida** | Workflow confirmó readiness/base/Flyway y servicio UP con la revisión probada. |
 | Recorrido técnico por API en staging | **Cumplido** | [Evidencia sintética](evidencias/demo-staging-2026-11-30.md). |
-| Demo en vivo en producción | **Parcial** | HU-06 tiene evidencia de `POST /api/v1/fincas` = 201 con finca sintética ([captura](evidencias/01-hu06-finca-produccion-post.png)); falta el GET del listado. HU-09 tiene `PATCH` = 200 y filtro de catálogo = `[]` ([captura del catálogo](evidencias/05-hu09-produccion-catalogo.png)); falta publicar captura censurada del PATCH y presentar el flujo al PO. |
+| Demo en vivo en producción | **Parcial** | HU-06 tiene evidencia de `POST /api/v1/fincas` = 201 con finca sintética ([captura](evidencias/01-hu06-finca-produccion-post.png)); falta el GET del listado. HU-09 tiene `PATCH` = 200 y filtro de catálogo = `[]` ([captura del catálogo](evidencias/05-hu09-produccion-catalogo.png)); falta publicar captura censurada del PATCH. HU-10 respondió `GET /api/v1/productos/1` = 200; falta publicar captura censurada del detalle y presentar el flujo al PO. |
 | Decisión del PO por cada HU | **No registrada** | Registrar `Aceptada` o `Requiere cambios`, fecha y comentario tras la demo. |
 
 ## Conclusión
