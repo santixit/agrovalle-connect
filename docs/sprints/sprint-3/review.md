@@ -1,6 +1,6 @@
 # Sprint 3 — revisión del incremento de validación
 
-**Actualizado:** 2026-11-30
+**Actualizado:** 2026-12-01
 **Estado:** CI, readiness y despliegues de la revisión final aprobados; se verificó el recorrido API en staging con datos sintéticos. La demo en vivo en producción y la aceptación del PO siguen pendientes. Este documento no se presenta como acta de una ceremonia celebrada.
 
 ## Resultado automatizado disponible
@@ -12,7 +12,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 | Historia | Pruebas en código / alcance | Resultado técnico disponible | Demo en staging | Decisión funcional del PO |
 |---|---|---|---|---|
 | HU-02 — publicar cosecha | Pruebas de autenticación, publicación, fecha pasada y escenario integrado; `AgrovalleConnectApplicationTests`. | CI final aprobada; resultado individual por método no publicado. | Cosecha sintética publicada en staging; falta demo en producción. | No registrada; no se declara aceptada. |
-| HU-06 — registrar finca | Escenario integrado y `FincaRepositoryTests`. | CI final aprobada; resultado individual por método no publicado. | Finca y parcela sintéticas registradas en staging; falta demo en producción. | No registrada; no se declara aceptada. |
+| HU-06 — registrar finca | `FincaRepositoryTests` (2/2) y `AgrovalleConnectApplicationTests` (28/28; incluye `fincaOfertaReservaDespachoTrazabilidadYFavoritos`). | CI aprobada para `644a9cdd`; resultado por clase publicado en [evidencia JUnit HU-06](evidencias/junit-HU-06-2026-11-30.md); el workflow no conserva XML Surefire por método. | Finca y parcela sintéticas registradas en staging; recorrido documentado el 2026-11-30. Falta demo en vivo en producción. | Pendiente; no se declara aceptada. |
 | HU-09 — cambiar estado | Pruebas de rechazo a otro propietario, inventario agotado y escenario integrado. | CI final aprobada; resultado individual por método no publicado. | Oferta y pedido sintéticos completados en staging; falta demo en producción. | No registrada; no se declara aceptada. |
 | HU-10 — consultar detalle | Prueba de detalle inactivo y escenario integrado de datos/privacidad. | CI final aprobada; resultado individual por método no publicado. | Detalle y filtro consultados en staging; falta demo en producción. | No registrada; no se declara aceptada. |
 
