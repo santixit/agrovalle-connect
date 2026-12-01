@@ -1,6 +1,6 @@
 # Checklist de cierre — Sprint 3
 
-**Actualizado:** 2026-11-30. Los estados describen evidencia disponible y no reconstruyen una reunión.
+**Actualizado:** 2026-12-01. Los estados describen evidencia disponible y no reconstruyen una reunión.
 
 ## Estado por criterio
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | Alcance HU-02, HU-06, HU-09 y HU-10 | Definido | Selección explícita del usuario; ver [planificación](planning.md). |
 | Pruebas automatizadas seleccionadas | Cumplido según resultado comunicado | Maven: `BUILD SUCCESS`, 37 pruebas, 0 fallos, 0 errores, 0 omitidas. Revisar el reporte Surefire para detalle por método. |
-| Mapeo BDD ↔ JUnit por HU | Documentado en el plan; falta adjuntar el reporte individual | Usar los nombres de método indicados en `planning.md` y conservar `target/surefire-reports`. |
+| Mapeo BDD ↔ JUnit por HU | Parcial: HU-06 tiene resultado JUnit por clase publicado; falta publicar el resultado individual de las demás HUs. | Ver [evidencia JUnit de HU-06](evidencias/junit-HU-06-2026-11-30.md). CI conserva el resumen en logs y artefacto JaCoCo, no XML Surefire. |
 | Checkstyle / JaCoCo / E2E para el commit que se presentará | **Cumplido** | [Workflow 46507629190](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190): build, tests, Checkstyle, JaCoCo y Playwright pasaron para `644a9cd`. |
 | Readiness de staging y producción | **Cumplida** | El workflow confirmó staging/base/Flyway y servicio UP en producción para el commit probado. |
 | Demo técnica por API en staging con datos sintéticos | **Cumplida** | [Recorrido registrado](evidencias/demo-staging-2026-11-30.md); el comprador vio `ENTREGADO` con seis eventos. |
@@ -30,7 +30,7 @@ El fragmento es la transcripción local compartida por el usuario y está conser
 | HU | Resultado JUnit agregado | Demo | Aceptación PO | Estado que puede afirmarse |
 |---|---|---|---|---|
 | HU-02 | CI aprobada; resultado individual no publicado | API de cosecha en staging; falta demo en producción | No registrada | Aceptación funcional no acreditada |
-| HU-06 | CI aprobada; resultado individual no publicado | API de finca en staging; falta demo en producción | No registrada | Aceptación funcional no acreditada |
+| HU-06 | `FincaRepositoryTests` 2/2 y `AgrovalleConnectApplicationTests` 28/28; [resultado JUnit](evidencias/junit-HU-06-2026-11-30.md) | API de finca disponible; recorrido sintético de staging documentado; falta demo en producción | No registrada; pendiente tras la demo | Aceptación del PO pendiente |
 | HU-09 | CI aprobada; resultado individual no publicado | Estado y pedido en staging; falta demo en producción | No registrada | Aceptación funcional no acreditada |
 | HU-10 | CI aprobada; resultado individual no publicado | Detalle API en staging; falta demo en producción | No registrada | Aceptación funcional no acreditada |
 
