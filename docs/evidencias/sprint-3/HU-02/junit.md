@@ -58,5 +58,5 @@ La respuesta 201 demuestra que el endpoint aceptó esta solicitud y creó el pro
 - Demo del endpoint en producción: realizada, HTTP 201 Created.
 - Archivo de captura censurada: incluido junto a este documento.
 - SHA exacto del despliegue de producción: pendiente de verificar en Render.
-- Decisión explícita del Product Owner: pendiente.
-- Estado recomendado: En validación hasta que el Product Owner revise las evidencias, registre su decisión y el equipo complete o justifique los casos de aceptación aún no acreditados.
+- Decisión explícita del Product Owner: ACEPTADA; comunicada en esta conversación el 2026-12-01. El nombre o usuario del PO no fue indicado explícitamente.
+- Estado actual: Aceptada por el PO con las observaciones de cobertura descritas arriba. El Issue #9 permanece abierto mientras el PR #97 espera revisión e integración; actualizar a Done después de cumplir ese DoD.
