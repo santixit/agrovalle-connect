@@ -12,7 +12,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 | Historia | Pruebas en código / alcance | Resultado técnico disponible | Demo en staging | Decisión funcional del PO |
 |---|---|---|---|---|
 | HU-02 — publicar cosecha | Pruebas de autenticación, publicación, fecha pasada y escenario integrado; `AgrovalleConnectApplicationTests`. | CI final aprobada; resultado individual por método no publicado. | Cosecha sintética publicada en staging; falta demo en producción. | No registrada; no se declara aceptada. |
-| HU-06 — registrar finca | `FincaRepositoryTests` (2/2) y `AgrovalleConnectApplicationTests` (28/28; incluye `fincaOfertaReservaDespachoTrazabilidadYFavoritos`). | CI aprobada para `644a9cdd`; resultado por clase publicado en [evidencia JUnit HU-06](evidencias/junit-HU-06-2026-11-30.md); el workflow no conserva XML Surefire por método. | Finca y parcela sintéticas registradas en staging; recorrido documentado el 2026-11-30. Falta demo en vivo en producción. | Pendiente; no se declara aceptada. |
+| HU-06 — registrar finca | `FincaRepositoryTests` (2/2) y `AgrovalleConnectApplicationTests` (28/28; incluye `fincaOfertaReservaDespachoTrazabilidadYFavoritos`). | CI aprobada para `644a9cdd`; resultado por clase publicado en [evidencia JUnit HU-06](evidencias/junit-HU-06-2026-11-30.md); el workflow no conserva XML Surefire por método. | Finca/parcela sintéticas en staging; en producción, `POST /api/v1/fincas` respondió 201 ([captura y detalle](evidencias/demo-produccion-HU-06-2026-12-01.md)); falta verificar el GET de listado y la demo completa. | Pendiente; no se declara aceptada. |
 | HU-09 — cambiar estado | Pruebas de rechazo a otro propietario, inventario agotado y escenario integrado. | CI final aprobada; resultado individual por método no publicado. | Oferta y pedido sintéticos completados en staging; falta demo en producción. | No registrada; no se declara aceptada. |
 | HU-10 — consultar detalle | Prueba de detalle inactivo y escenario integrado de datos/privacidad. | CI final aprobada; resultado individual por método no publicado. | Detalle y filtro consultados en staging; falta demo en producción. | No registrada; no se declara aceptada. |
 
@@ -24,7 +24,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 | Checkstyle, JaCoCo y E2E del estado final | **Cumplido** | [Workflow 46507629190](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190), CI aprobada para `644a9cd`. |
 | Readiness de staging y producción | **Cumplida** | Workflow confirmó readiness/base/Flyway y servicio UP con la revisión probada. |
 | Recorrido técnico por API en staging | **Cumplido** | [Evidencia sintética](evidencias/demo-staging-2026-11-30.md). |
-| Demo en vivo en producción | **Pendiente** | Mostrar el flujo en la sesión de 15 minutos; no se cargaron datos de prueba en producción. |
+| Demo en vivo en producción | **Parcial** | HU-06 tiene evidencia de `POST /api/v1/fincas` = 201 con finca sintética ([captura](evidencias/01-hu06-finca-produccion-post.png)); falta comprobar el GET del listado y presentar el flujo completo. |
 | Decisión del PO por cada HU | **No registrada** | Registrar `Aceptada` o `Requiere cambios`, fecha y comentario tras la demo. |
 
 ## Conclusión
