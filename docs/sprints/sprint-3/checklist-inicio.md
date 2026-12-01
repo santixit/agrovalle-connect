@@ -12,7 +12,7 @@
 | Checkstyle / JaCoCo / E2E para el commit que se presentará | **Cumplido** | [Workflow 46507629190](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190): build, tests, Checkstyle, JaCoCo y Playwright pasaron para `644a9cd`. |
 | Readiness de staging y producción | **Cumplida** | El workflow confirmó staging/base/Flyway y servicio UP en producción para el commit probado. |
 | Demo técnica por API en staging con datos sintéticos | **Cumplida** | [Recorrido registrado](evidencias/demo-staging-2026-11-30.md); el comprador vio `ENTREGADO` con seis eventos. |
-| Demo en vivo en producción durante la sustentación | **Parcial** | HU-06: `POST /api/v1/fincas` respondió 201 ([evidencia](evidencias/demo-produccion-HU-06-2026-12-01.md)); falta `GET /api/v1/fincas`. HU-09: `PATCH` 200 y filtro del catálogo vacío ([evidencia](evidencias/05-hu09-produccion-catalogo.png)). HU-10: `GET /api/v1/productos/1` respondió 200; falta una captura censurada y la presentación formal al PO. |
+| Demo en vivo en producción durante la sustentación | **Parcial** | HU-06: `POST /api/v1/fincas` respondió 201 ([evidencia](evidencias/demo-produccion-HU-06-2026-12-01.md)); falta `GET /api/v1/fincas`. HU-09: `PATCH` 200 y filtro del catálogo vacío ([evidencia](evidencias/05-hu09-produccion-catalogo.png)). HU-10: `GET /api/v1/productos/1` respondió 200 ([captura Postman, Tests 3/3](evidencias/06-hu10-produccion-detalle-postman.jpg)); falta la presentación formal al PO. |
 | Aceptación del PO por HU | No registrada | Después de la demo, registrar decisión `Aceptada` o `Requiere cambios`, fecha, responsable y comentario en la matriz de review. |
 | Sincronización tablero / review / DoD | Por hacer después de la decisión PO | Actualizar tarjetas para que no contradigan la review. |
 
@@ -32,7 +32,7 @@ El fragmento es la transcripción local compartida por el usuario y está conser
 | HU-02 | CI aprobada; resultado individual no publicado | API de cosecha en staging; falta demo en producción | No registrada | Aceptación funcional no acreditada |
 | HU-06 | `FincaRepositoryTests` 2/2 y `AgrovalleConnectApplicationTests` 28/28; [resultado JUnit](evidencias/junit-HU-06-2026-11-30.md) | Staging documentado; `POST` de finca en producción = 201; falta GET de listado y demo completa | No registrada; pendiente tras la demo | Aceptación del PO pendiente |
 | HU-09 | `GestionProductoServiceTest` 20/20 y `AgrovalleConnectApplicationTests` 28/28; [resultado JUnit](evidencias/junit-HU-09-2026-11-30.md) | Cambio de estado, catálogo y pedido verificados en staging; demo en producción pendiente | No registrada | Aceptación del PO pendiente |
-| HU-10 | `OfertaDetalleResponseTest` 2/2, `CatalogoProductoServiceTest` 5/5 y `AgrovalleConnectApplicationTests` 28/28; [informe JUnit](evidencias/junit-HU-10-2026-11-30.md) | Detalle disponible en staging; producción devolvió 200 para `GET /api/v1/productos/1`; captura censurada por guardar | No registrada | Aceptación del PO pendiente |
+| HU-10 | `OfertaDetalleResponseTest` 2/2, `CatalogoProductoServiceTest` 5/5 y `AgrovalleConnectApplicationTests` 28/28; [informe JUnit](evidencias/junit-HU-10-2026-11-30.md) | Detalle disponible en staging; producción devolvió 200 para `GET /api/v1/productos/1`; captura Postman enlazada (Tests 3/3) | No registrada | Aceptación del PO pendiente |
 
 ## Criterio para declarar cerrado el sprint
 
