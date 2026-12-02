@@ -7,6 +7,11 @@
 
 La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS`** y está en [resultado-maven-2026-11-19.md](evidencias/resultado-maven-2026-11-19.md). La [CI del commit etiquetado](https://github.com/santixit/agrovalle-connect/actions/runs/46507629190) acredita Build/tests/Checkstyle/JaCoCo y el flujo Playwright; también aprobó staging, producción y coincidencia de revisión. La [demo API de staging](evidencias/demo-staging-2026-11-30.md) se completó con estado final `ENTREGADO` y seis eventos. Esto no sustituye una demo en vivo durante la sustentación; la aceptación del PO se registra por separado en la matriz.
 
+
+## Estado verificado en GitHub Projects
+
+El 2026-12-01 se revisó la vista Backlog del tablero [AgroValle-Kamba](https://github.com/users/santixit/projects/3). Las tarjetas HU-02 (#9), HU-06 (#13), HU-09 (#16) y HU-10 (#7) aparecían en la columna **Done**. Esta comprobación acredita la columna observada en esa fecha; no reemplaza evidencias técnicas faltantes ni la revisión requerida del PR documental.
+
 ## Matriz de revisión por historia
 
 | Historia | Pruebas en código / alcance | Resultado técnico disponible | Demo en staging | Decisión funcional del PO |
@@ -29,7 +34,7 @@ La salida Maven compartida reportó **37 pruebas ejecutadas, 0 fallos, 0 errores
 
 ## Conclusión
 
-La evidencia actual permite afirmar que la suite Maven comunicada y el workflow final pasaron, que staging completó un recorrido API sintético y que producción sirve la revisión etiquetada. El PO confirmó que las cuatro HU están aceptadas y la matriz enlaza las decisiones. Sprint 3 todavía requiere completar dos artefactos de demo seguros (GET de listado HU-06 y censura de la captura PATCH HU-09) y verificar que el Project board y la documentación reflejen el mismo estado antes de declararlo cerrado.
+La evidencia disponible confirma que la suite Maven comunicada y el workflow final pasaron, que staging completó un recorrido API sintético, que producción sirve la revisión etiquetada y que las cuatro HU fueron aceptadas por el PO. El tablero fue verificado el 2026-12-01: las cuatro tarjetas aparecían en Done. Para declarar completos todos los artefactos de demo todavía faltan la evidencia de `GET /api/v1/fincas` (HU-06) y una captura segura del `PATCH` de HU-09. El PR #99 también requiere la revisión independiente configurada en GitHub antes de poder integrarse.
 
 ## Referencias
 
