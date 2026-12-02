@@ -18,4 +18,4 @@
 
 ## Estado de integración
 
-El PO aceptó la historia. El PR #97 está integrado en la rama principal y el Issue #9 aparece cerrado como completado desde 2026-12-01. La columna personalizada de GitHub Projects debe confirmarse en el tablero; el cierre del Issue por sí solo no permite inferir ese campo. El SHA exacto desplegado en Render y algunos casos negativos siguen descritos como límites de evidencia.
+El PO aceptó la historia. El PR #97 está integrado en la rama principal y el Issue #9 aparece cerrado como completado desde 2026-12-01. El 2026-12-01 se comprobó que la tarjeta HU-02 (#9) aparece en `Done` en [GitHub Projects](https://github.com/users/santixit/projects/3). El SHA exacto desplegado en Render y algunos casos negativos siguen descritos como límites de evidencia.
