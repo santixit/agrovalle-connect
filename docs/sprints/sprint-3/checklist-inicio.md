@@ -14,7 +14,7 @@
 | Demo técnica por API en staging con datos sintéticos | **Cumplida** | [Recorrido registrado](evidencias/demo-staging-2026-11-30.md); el comprador vio `ENTREGADO` con seis eventos. |
 | Demo en vivo en producción durante la sustentación | **Parcial** | HU-02: `POST /api/v1/productos` = 201 ([captura](../../evidencias/sprint-3/HU-02/produccion-postman.png)). HU-06: `POST /api/v1/fincas` = 201 ([registro](evidencias/demo-produccion-HU-06-2026-12-01.md)); falta `GET /api/v1/fincas`. HU-09: `PATCH` = 200 y filtro = `200 []`; la captura PATCH contiene un nombre personal y debe censurarse antes de subirse. HU-10: `GET /api/v1/productos/1` = 200 ([captura Postman, Tests 3/3](evidencias/06-hu10-produccion-detalle-postman.jpg)). Aceptación PO de las cuatro HU registrada.
 | Aceptación del PO por HU | **Cumplida: las cuatro HU están aceptadas** | [HU-02](../../evidencias/sprint-3/HU-02/aceptacion-po.md), [HU-06](evidencias/aceptacion-po-HU-06-2026-12-01.md), [HU-09](evidencias/aceptacion-po-HU-09-2026-12-01.md), [HU-10](evidencias/aceptacion-po-HU-10-2026-12-01.md). En HU-06/HU-09 la fecha original no se indicó; se conserva la confirmación del PO del 2026-12-01.
-| Sincronización tablero / review / DoD | **Parcial: Issues cerrados; Project board no verificado** | Issues #7, #9, #13 y #16 aparecen cerrados. Confirmar que las cuatro tarjetas tengan estado `Done` y que la review final siga enlazada en el tablero; el conector disponible no expone lectura/escritura de los campos de Projects.
+| Sincronización de Issues y tablero | **Verificada el 2026-12-01; PR documental pendiente de revisión** | Issues #7, #9, #13 y #16 están cerrados. La vista Backlog de [AgroValle-Kamba](https://github.com/users/santixit/projects/3) mostró HU-02 (#9), HU-06 (#13), HU-09 (#16) y HU-10 (#7) en `Done`. El PR #99 sigue abierto y requiere la revisión independiente configurada. |
 
 ## Evidencia Maven comunicada
 
@@ -36,4 +36,4 @@ El fragmento es la transcripción local compartida por el usuario y está conser
 
 ## Criterio para declarar cerrado el sprint
 
-El cierre documental procede cuando CI del commit final pasa, la demo en vivo en producción tiene evidencia segura, el PO decide cada HU y el tablero refleja la misma decisión. El PO confirmó las cuatro HU como aceptadas; Sprint 3 permanece **en validación** hasta incorporar la evidencia segura pendiente de HU-06/HU-09 y verificar estado Done de las tarjetas en GitHub Projects.
+El PO confirmó que las cuatro HU están aceptadas y el tablero fue comprobado el 2026-12-01 con las cuatro tarjetas en `Done`. La CI del commit `e4c8aeb` pasó (run 219). Sprint 3 todavía no tiene todos los artefactos técnicos de demo: falta guardar la respuesta del `GET /api/v1/fincas` de HU-06 y una captura del PATCH de HU-09 que no exponga datos personales. Además, el PR #99 continúa pendiente de la revisión independiente exigida por GitHub.
