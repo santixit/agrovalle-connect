@@ -12,6 +12,11 @@
 - La captura de Postman muestra **3/3 aserciones aprobadas** y oculta el cuerpo de respuesta que contenía un nombre personal: [evidencia Postman de producción](06-hu10-produccion-detalle-postman.jpg).
 - La evidencia de CI reporta `OfertaDetalleResponseTest` **2/2**, `CatalogoProductoServiceTest` **5/5** y `AgrovalleConnectApplicationTests` **28/28**: [reporte JUnit HU-10](junit-HU-10-2026-11-30.md).
 
+
+## Estado verificado en GitHub Projects
+
+El 2026-12-01 se revisó la vista Backlog del tablero [AgroValle-Kamba](https://github.com/users/santixit/projects/3). Las tarjetas HU-02 (#9), HU-06 (#13), HU-09 (#16) y HU-10 (#7) aparecían en la columna **Done**. Esta comprobación acredita la columna observada en esa fecha; no reemplaza evidencias técnicas faltantes ni la revisión requerida del PR documental.
+
 ## Observaciones
 
 El PO comunicó la decisión explícita **Aceptada**. No comunicó observaciones adicionales. Este registro documenta la decisión informada; no afirma que se haya celebrado una ceremonia presencial ni que el nombre completo del PO se haya verificado.
