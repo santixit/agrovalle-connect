@@ -18,4 +18,4 @@
 
 ## Estado de integración
 
-El PO aceptó la historia. El Issue #9 permanece abierto hasta que el PR #97 sea revisado e integrado, tal como exige la Definition of Done de la propia historia. Después de integrar el PR, el equipo puede cerrar el Issue y reflejar Done en el tablero. La configuración de la columna personalizada de GitHub Projects debe confirmarse allí.
+El PO aceptó la historia. El PR #97 está integrado en la rama principal y el Issue #9 aparece cerrado como completado desde 2026-12-01. El 2026-12-01 se comprobó que la tarjeta HU-02 (#9) aparece en `Done` en [GitHub Projects](https://github.com/users/santixit/projects/3). El SHA exacto desplegado en Render y algunos casos negativos siguen descritos como límites de evidencia.
